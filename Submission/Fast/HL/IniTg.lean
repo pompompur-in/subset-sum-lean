@@ -21,11 +21,11 @@ def iniEF : Ex := .bin .div (.bin .mul (.k 8) (.r 2000)) (.k 5)
 def iniEL : Ex := .bin .div (.bin .mul (.k 8) (.r 2000)) (.k 5)
 def iniELc : Ex := .bin .add (.bin .mul (.k 2) (.r 2000)) (.k 1)
 def iniECw : Ex := .bin .add (.bin .mul (.r 2000) (.r 2202)) (.k 1)
-def iniEL0 : Ex := .bin .add (.bin .div (.bin .mul (.k 5003) (.r 2000)) (.k 10000)) (.k 1)
+def iniEL0 : Ex := .bin .add (.bin .div (.bin .mul (.k 5125) (.r 2000)) (.k 10000)) (.k 1)
 def iniEK0 : Ex := .bin .add iniEL0 iniEKp
-def iniECap : Ex := iniP2 (.bin .add (.bin .div (.bin .mul (.k 4999) (.r 2000)) (.k 10000)) (.k 1))
-def iniENc : Ex := iniP2 (.bin .add (.bin .div (.bin .mul (.k 4873) (.r 2000)) (.k 10000)) (.k 1))
-def iniEEx : Ex := .bin .add (.bin .add (.bin .add (.bin .add (.bin .div (.bin .mul (.k 4999) (.r 2000)) (.k 10000))
+def iniECap : Ex := iniP2 (.bin .add (.bin .div (.bin .mul (.k 4940) (.r 2000)) (.k 10000)) (.k 1))
+def iniENc : Ex := iniP2 (.bin .add (.bin .div (.bin .mul (.k 4930) (.r 2000)) (.k 10000)) (.k 1))
+def iniEEx : Ex := .bin .add (.bin .add (.bin .add (.bin .add (.bin .div (.bin .mul (.k 4940) (.r 2000)) (.k 10000))
   (.k 1)) (.bin .add (.bin .div (.bin .mul (.k 4) (.r 2000)) (.k 1048576)) (.k 1))) (.r 2206)) (.k 2)
 def iniECL : Ex := .bin .mul (.bin .mul (.r 2209) (iniP2 (.bin .add (.bin .div (.r 2000) (.k 1048576)) (.k 1))))
   (iniP2 iniEEx)
@@ -57,7 +57,7 @@ def iniL : List (ℕ × Ex) :=
    (1801, iniECw)]
 
 /-- The prime-stage bound `R`. -/
-def iniR0 (n : ℕ) : ℕ := 2 ^ ((5003 * n / 10000 + 1 + (Nat.log2 n + 3)) / 2 + 1)
+def iniR0 (n : ℕ) : ℕ := 2 ^ ((5125 * n / 10000 + 1 + (Nat.log2 n + 3)) / 2 + 1)
 
 /-- The alias-stage bound `R`. -/
 def iniRa (n : ℕ) : ℕ := 2 ^ (iniLk n / 2 + 1)
@@ -71,7 +71,7 @@ structure IniTg (E : Env) (n t S : ℕ) (τ : St) : Prop where
   t_vn : τ.reg 1122 = n
   t_Rq : τ.reg 1102 = Rmax (iniD n) ^ (n / iniD n)
   t_Kb : τ.reg 1106 = n
-  t_N : τ.reg 1202 = 2 ^ (4873 * n / 10000 + 1)
+  t_N : τ.reg 1202 = 2 ^ (4930 * n / 10000 + 1)
   t_K : τ.reg 1204 = n
   t_Lc : τ.reg 904 = 2 * n + 1
   t_MM : τ.reg 1218 = 2 ^ (2 * n)
@@ -81,18 +81,18 @@ structure IniTg (E : Env) (n t S : ℕ) (τ : St) : Prop where
   t_np : τ.reg 1208 = nPat (n / iniD n) (iniD n)
   t_br : τ.reg 903 = Rmax (iniD n) * (n / iniD n * iniD n)
   t_kr : τ.reg 908 = n
-  t_cap : τ.reg 1411 = 2 ^ (4999 * n / 10000 + 1)
-  t_H : τ.reg 1412 = n / 2000
+  t_cap : τ.reg 1411 = 2 ^ (4940 * n / 10000 + 1)
+  t_H : τ.reg 1412 = n / 50
   t_T : τ.reg 1413 = 0
   t_tt : τ.reg 1414 = 0
   t_oN : τ.reg 1315 = n
   t_pN : τ.reg 1320 = n
   t_pK : τ.reg 1321 = n ^ 2
-  t_pm : τ.reg 1330 = 2 * (n / 2000)
-  t_pH : τ.reg 1361 = n / 2000 + 1
+  t_pm : τ.reg 1330 = 2 * (n / 50)
+  t_pH : τ.reg 1361 = n / 50 + 1
   t_pLc : τ.reg 1362 = n
-  t_sA : τ.reg 1901 = 2 ^ (47 * (2 * (n / 2000)) / 100)
-  t_sB : τ.reg 1902 = 2 ^ (47 * (2 * (n / 2000)) / 100 + (Nat.log2 n + 3))
+  t_sA : τ.reg 1901 = 2 ^ (47 * (2 * (n / 50)) / 100)
+  t_sB : τ.reg 1902 = 2 ^ (47 * (2 * (n / 50)) / 100 + (Nat.log2 n + 3))
   t_sR : τ.reg 1903 = iniRa n
   t_sW1 : τ.reg 1904 = 2 * n
   t_sW2 : τ.reg 1905 = iniW2 n t S
@@ -120,8 +120,8 @@ structure IniTg (E : Env) (n t S : ℕ) (τ : St) : Prop where
   t_VL : τ.reg 1804 = Nat.log2 (30 * n) + 1
   t_VK : τ.reg 1805 = n
   t_Vn : τ.reg 1806 = n
-  t_tA : τ.reg 1807 = 2 ^ (5003 * n / 10000 + 1)
-  t_tB : τ.reg 1808 = 2 ^ (5003 * n / 10000 + 1 + (Nat.log2 n + 3))
+  t_tA : τ.reg 1807 = 2 ^ (5125 * n / 10000 + 1)
+  t_tB : τ.reg 1808 = 2 ^ (5125 * n / 10000 + 1 + (Nat.log2 n + 3))
   t_tR : τ.reg 1809 = iniR0 n
   t_tK : τ.reg 1810 = n ^ 2
   t_tN : τ.reg 1801 = n * (30 * n) + 1
@@ -166,8 +166,8 @@ theorem ini_ev_FH (σ : St) (hw : 1 ≤ E.w) : ev E σ iniEFH = 2 ^ (E.w - 1) :=
 theorem iniTg_den (σ : St) (n t S : ℕ) (F : IniFit E n t S) (hCL : (SS.Fast.Numbers.par n).capL < 2 ^ E.w)
     (r0 : σ.reg 2000 = n) (r5 : σ.reg 2005 = t) (r1 : σ.reg 2201 = Nat.log2 n) (r2 : σ.reg 2202 = 30 * n)
     (r3 : σ.reg 2203 = Nat.log2 (30 * n)) (r4 : σ.reg 2204 = S) (rd : σ.reg 2205 = iniD n)
-    (rq : σ.reg 2206 = n / iniD n) (rp : σ.reg 2209 = nPat (n / iniD n) (iniD n)) (rm : σ.reg 2210 = 2 * (n / 2000))
-    (rh : σ.reg 2211 = n / 2000) (rh1 : σ.reg 2212 = n / 2000 + 1) :
+    (rq : σ.reg 2206 = n / iniD n) (rp : σ.reg 2209 = nPat (n / iniD n) (iniD n)) (rm : σ.reg 2210 = 2 * (n / 50))
+    (rh : σ.reg 2211 = n / 50) (rh1 : σ.reg 2212 = n / 50 + 1) :
     den E (iniAsgL iniL) σ = (.ok (iniSetL E σ σ iniL), iniCostL iniL) ∧ IniTg E n t S (iniSetL E σ σ iniL) := by
   have ok : iniOkL (iniL.map Prod.fst) iniL = true := by decide +kernel
   have nd : (iniL.map Prod.fst).Nodup := by decide +kernel
@@ -204,16 +204,16 @@ theorem iniTg_den (σ : St) (n t S : ℕ) (F : IniFit E n t S) (hCL : (SS.Fast.N
   have v_d : ev E σ (.r 2205) = iniD n := ev_r' rd (by omega)
   have v_q : ev E σ (.r 2206) = n / iniD n := ev_r' rq (lt_of_le_of_lt (Nat.div_le_self _ _) hnw)
   have v_p : ev E σ (.r 2209) = nPat (n / iniD n) (iniD n) := ev_r' rp F.nP
-  have v_m : ev E σ (.r 2210) = 2 * (n / 2000) := ev_r' rm (by omega)
-  have v_h : ev E σ (.r 2211) = n / 2000 := ev_r' rh (by omega)
-  have v_h1 : ev E σ (.r 2212) = n / 2000 + 1 := ev_r' rh1 (by omega)
+  have v_m : ev E σ (.r 2210) = 2 * (n / 50) := ev_r' rm (by omega)
+  have v_h : ev E σ (.r 2211) = n / 50 := ev_r' rh (by omega)
+  have v_h1 : ev E σ (.r 2212) = n / 50 + 1 := ev_r' rh1 (by omega)
   have v_k : ∀ v ≤ 2 ^ 30, ev E σ (.k v) = v := fun v hv => ev_k (hk v hv)
   -- the shared pieces
-  have v_Lp : ev E σ iniELp = 47 * (2 * (n / 2000)) / 100 :=
+  have v_Lp : ev E σ iniELp = 47 * (2 * (n / 50)) / 100 :=
     ev_div (ev_mul (v_k 47 (by norm_num)) v_m (h6 _ (le_trans (by omega) (ini_cn (c := 47) hn64 (by norm_num)))))
       (v_k 100 (by norm_num))
   have v_Kp : ev E σ iniEKp = Nat.log2 n + 3 := ev_add v_1 (v_k 3 (by norm_num)) (by omega)
-  have v_Lk : ev E σ iniELk = iniLk n := ev_add v_Lp v_Kp (hsm _ (show 47 * (2 * (n / 2000)) / 100 + (Nat.log2 n + 3) ≤ 2 * n by omega))
+  have v_Lk : ev E σ iniELk = iniLk n := ev_add v_Lp v_Kp (hsm _ (show 47 * (2 * (n / 50)) / 100 + (Nat.log2 n + 3) ≤ 2 * n by omega))
   have hLk : iniLk n ≤ 2 * n := by unfold iniLk; omega
   have v_F : ev E σ iniEF = 8 * n / 5 :=
     ev_div (ev_mul (v_k 8 (by norm_num)) v_0 (h6 _ (ini_cn hn64 (by norm_num)))) (v_k 5 (by norm_num))
@@ -223,21 +223,21 @@ theorem iniTg_den (σ : St) (n t S : ℕ) (F : IniFit E n t S) (hCL : (SS.Fast.N
   have v_Lc : ev E σ iniELc = 2 * n + 1 := ev_add v_2n (v_k 1 (by norm_num)) hLcw
   have v_Cw : ev E σ iniECw = n * (30 * n) + 1 :=
     ev_add (ev_mul v_0 v_2 (h6 _ (by omega))) (v_k 1 (by norm_num)) (h6 _ hCw6)
-  have v_L0 : ev E σ iniEL0 = 5003 * n / 10000 + 1 :=
-    ev_add (ev_div (ev_mul (v_k 5003 (by norm_num)) v_0 (h6 _ (ini_cn hn64 (by norm_num)))) (v_k 10000 (by norm_num)))
+  have v_L0 : ev E σ iniEL0 = 5125 * n / 10000 + 1 :=
+    ev_add (ev_div (ev_mul (v_k 5125 (by norm_num)) v_0 (h6 _ (ini_cn hn64 (by norm_num)))) (v_k 10000 (by norm_num)))
       (v_k 1 (by norm_num)) (hsm _ (by omega))
-  have v_K0 : ev E σ iniEK0 = 5003 * n / 10000 + 1 + (Nat.log2 n + 3) := ev_add v_L0 v_Kp (hsm _ (show 5003 * n / 10000 + 1 + (Nat.log2 n + 3) ≤ 2 * n by omega))
-  have v_X : ev E σ (.bin .add (.bin .div (.bin .mul (.k 4999) (.r 2000)) (.k 10000)) (.k 1)) = 4999 * n / 10000 + 1 :=
-    ev_add (ev_div (ev_mul (v_k 4999 (by norm_num)) v_0 (h6 _ (ini_cn hn64 (by norm_num)))) (v_k 10000 (by norm_num)))
+  have v_K0 : ev E σ iniEK0 = 5125 * n / 10000 + 1 + (Nat.log2 n + 3) := ev_add v_L0 v_Kp (hsm _ (show 5125 * n / 10000 + 1 + (Nat.log2 n + 3) ≤ 2 * n by omega))
+  have v_X : ev E σ (.bin .add (.bin .div (.bin .mul (.k 4940) (.r 2000)) (.k 10000)) (.k 1)) = 4940 * n / 10000 + 1 :=
+    ev_add (ev_div (ev_mul (v_k 4940 (by norm_num)) v_0 (h6 _ (ini_cn hn64 (by norm_num)))) (v_k 10000 (by norm_num)))
       (v_k 1 (by norm_num)) (hsm _ (by omega))
   have v_Y : ev E σ (.bin .add (.bin .div (.bin .mul (.k 4) (.r 2000)) (.k 1048576)) (.k 1)) = 4 * n / 2 ^ 20 + 1 :=
     ev_add (ev_div (ev_mul (v_k 4 (by norm_num)) v_0 (h6 _ (ini_cn hn64 (by norm_num)))) (v_k 1048576 (by norm_num)))
       (v_k 1 (by norm_num)) (hsm _ (by omega))
   -- capL
   have hCLe : (SS.Fast.Numbers.par n).capL = nPat (n / iniD n) (iniD n) * 2 ^ (n / 2 ^ 20 + 1) *
-      2 ^ (4999 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / iniD n + 2) := by
+      2 ^ (4940 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / iniD n + 2) := by
     rw [SS.Fast.Numbers.par_capL]; rfl
-  generalize hX : 4999 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / iniD n + 2 = X at hCLe
+  generalize hX : 4940 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / iniD n + 2 = X at hCLe
   have hA1 : 1 ≤ nPat (n / iniD n) (iniD n) * 2 ^ (n / 2 ^ 20 + 1) := le_trans hnP1 (Nat.le_mul_of_pos_right _
     (by positivity))
   have hXw : 2 ^ X < 2 ^ E.w := lt_of_le_of_lt (by rw [hCLe]; exact Nat.le_mul_of_pos_left _ (by omega)) hCL
@@ -289,7 +289,7 @@ theorem iniTg_den (σ : St) (n t S : ℕ) (F : IniFit E n t S) (hCL : (SS.Fast.N
     have v_s1 : ev E σ (.bin .sub (.r 2000) (.bin .div (.r 2000) (.k 2))) = n - n / 2 :=
       ev_sub v_0 (ev_div v_0 (v_k 2 (by norm_num))) (by omega) hnw
     exact ini_ev_p2 (ev_sub v_s1 (ev_div v_0 (v_k 111 (by norm_num))) (by omega) (by omega)) (hP _ (by omega))
-  have hR0 : (5003 * n / 10000 + 1 + (Nat.log2 n + 3)) / 2 + 1 ≤ 2 * n := by omega
+  have hR0 : (5125 * n / 10000 + 1 + (Nat.log2 n + 3)) / 2 + 1 ≤ 2 * n := by omega
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -300,7 +300,7 @@ theorem iniTg_den (σ : St) (n t S : ℕ) (F : IniFit E n t S) (hCL : (SS.Fast.N
   · exact V _ _ _ rfl v_0 hnw
   · exact V _ _ _ rfl v_Rq F.Rq
   · exact V _ _ _ rfl v_0 hnw
-  · exact V _ _ _ rfl (ini_ev_p2 (ev_add (ev_div (ev_mul (v_k 4873 (by norm_num)) v_0 (h6 _ (ini_cn hn64 (by norm_num))))
+  · exact V _ _ _ rfl (ini_ev_p2 (ev_add (ev_div (ev_mul (v_k 4930 (by norm_num)) v_0 (h6 _ (ini_cn hn64 (by norm_num))))
       (v_k 10000 (by norm_num))) (v_k 1 (by norm_num)) (hsm _ (by omega))) (hP _ (by omega))) (hP _ (by omega))
   · exact V _ _ _ rfl v_0 hnw
   · exact V _ _ _ rfl v_Lc hLcw

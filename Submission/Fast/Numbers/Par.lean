@@ -20,52 +20,52 @@ def par (n : ℕ) : Par where
   Nv := 30 * n
   Lv := Nat.log2 (30 * n) + 1
   Kv := n
-  L0 := 5003 * n / 10000 + 1
+  L0 := 5125 * n / 10000 + 1
   k0 := Nat.log2 n + 3
   K0 := n ^ 2
   q := n / dN n
   d := dN n
   s := n % dN n
   Kc := n
-  Nc := 2 ^ (4873 * n / 10000 + 1)
+  Nc := 2 ^ (4930 * n / 10000 + 1)
   MM := 2 ^ (2 * n)
-  m := 2 * (n / 2000)
-  h := n / 2000
-  L' := 47 * (2 * (n / 2000)) / 100
+  m := 2 * (n / 50)
+  h := n / 50
+  L' := 47 * (2 * (n / 50)) / 100
   k' := Nat.log2 n + 3
   Ka := n ^ 2
-  cap := 2 ^ (4999 * n / 10000 + 1)
+  cap := 2 ^ (4940 * n / 10000 + 1)
   Ntr := n ^ 6
   capL := (Cc (dN n) * (Cc (dN n) * Cc (dN n))) ^ (n / dN n) * 2 ^ (n / 2 ^ 20 + 1) *
-    2 ^ (4999 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2)
+    2 ^ (4940 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2)
   capD := (Cc (dN n) * (Cc (dN n) * Cc (dN n))) ^ (n / dN n) * 2 ^ (n / 2 ^ 20 + 1) *
-    2 ^ (4999 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2)
+    2 ^ (4940 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2)
 
 theorem par_Kp (n : ℕ) : (par n).Kp = n := rfl
 theorem par_cap0 (n : ℕ) : (par n).cap0 = 2 ^ (n - n / 2 - n / 111) := rfl
 theorem par_Nv (n : ℕ) : (par n).Nv = 30 * n := rfl
 theorem par_Lv (n : ℕ) : (par n).Lv = Nat.log2 (30 * n) + 1 := rfl
 theorem par_Kv (n : ℕ) : (par n).Kv = n := rfl
-theorem par_L0 (n : ℕ) : (par n).L0 = 5003 * n / 10000 + 1 := rfl
+theorem par_L0 (n : ℕ) : (par n).L0 = 5125 * n / 10000 + 1 := rfl
 theorem par_k0 (n : ℕ) : (par n).k0 = Nat.log2 n + 3 := rfl
 theorem par_K0 (n : ℕ) : (par n).K0 = n ^ 2 := rfl
 theorem par_q (n : ℕ) : (par n).q = n / dN n := rfl
 theorem par_d (n : ℕ) : (par n).d = dN n := rfl
 theorem par_s (n : ℕ) : (par n).s = n % dN n := rfl
 theorem par_Kc (n : ℕ) : (par n).Kc = n := rfl
-theorem par_Nc (n : ℕ) : (par n).Nc = 2 ^ (4873 * n / 10000 + 1) := rfl
+theorem par_Nc (n : ℕ) : (par n).Nc = 2 ^ (4930 * n / 10000 + 1) := rfl
 theorem par_MM (n : ℕ) : (par n).MM = 2 ^ (2 * n) := rfl
-theorem par_m (n : ℕ) : (par n).m = 2 * (n / 2000) := rfl
-theorem par_h (n : ℕ) : (par n).h = n / 2000 := rfl
-theorem par_Lp (n : ℕ) : (par n).L' = 47 * (2 * (n / 2000)) / 100 := rfl
+theorem par_m (n : ℕ) : (par n).m = 2 * (n / 50) := rfl
+theorem par_h (n : ℕ) : (par n).h = n / 50 := rfl
+theorem par_Lp (n : ℕ) : (par n).L' = 47 * (2 * (n / 50)) / 100 := rfl
 theorem par_kp (n : ℕ) : (par n).k' = Nat.log2 n + 3 := rfl
 theorem par_Ka (n : ℕ) : (par n).Ka = n ^ 2 := rfl
-theorem par_cap (n : ℕ) : (par n).cap = 2 ^ (4999 * n / 10000 + 1) := rfl
+theorem par_cap (n : ℕ) : (par n).cap = 2 ^ (4940 * n / 10000 + 1) := rfl
 theorem par_Ntr (n : ℕ) : (par n).Ntr = n ^ 6 := rfl
 theorem par_capL (n : ℕ) : (par n).capL = (Cc (dN n) * (Cc (dN n) * Cc (dN n))) ^ (n / dN n) *
-    2 ^ (n / 2 ^ 20 + 1) * 2 ^ (4999 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2) := rfl
+    2 ^ (n / 2 ^ 20 + 1) * 2 ^ (4940 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2) := rfl
 theorem par_capD (n : ℕ) : (par n).capD = (Cc (dN n) * (Cc (dN n) * Cc (dN n))) ^ (n / dN n) *
-    2 ^ (n / 2 ^ 20 + 1) * 2 ^ (4999 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2) := rfl
+    2 ^ (n / 2 ^ 20 + 1) * 2 ^ (4940 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2) := rfl
 
 theorem dN_pos (n : ℕ) : 0 < dN n := by unfold dN; positivity
 

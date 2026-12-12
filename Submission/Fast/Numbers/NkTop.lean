@@ -1,7 +1,7 @@
 import Submission.Fast.Numbers.NkAl
 
 /-!
-# The setup-stage side conditions: `SuNP` and `sp_main` at `par n`
+# The setup-stage side conditions: `SuNP` and `sp_main` at `par n` (Fork K)
 
 `nkK n b` is the full parameter record. `nk_SuNP` builds `SuNP` from the layout of `e`, the bound on the
 noise registers `E.ρ`, and the field `v_Z` (the decoder range, handled elsewhere). `nk_sp_plain` gives the
@@ -51,49 +51,49 @@ theorem nk_dcF {x g : ℕ} (hx : x ≤ 2 ^ g) : dcF x ≤ 2 * g + 16 := by
 section
 variable {n : ℕ}
 
-theorem nk_Fmax (hn : 2 ^ 100 ≤ n) : nkFmax n ≤ 2 ^ (n / 1000 + (4999 * n / 10000 + 1)) :=
+theorem nk_Fmax (hn : 2 ^ 100 ≤ n) : nkFmax n ≤ 2 ^ (n / 1000 + (4940 * n / 10000 + 1)) :=
   nk_mul (nk_Ntr n hn) (nk_cap_le n)
 
-theorem nk_nFmax (hn : 2 ^ 100 ≤ n) : n * nkFmax n ≤ 2 ^ (n / 500 + 4999 * n / 10000 + 2) := by
+theorem nk_nFmax (hn : 2 ^ 100 ≤ n) : n * nkFmax n ≤ 2 ^ (n / 500 + 4940 * n / 10000 + 2) := by
   have := nk_logn n hn
   exact nk_mono (nk_mul (nk_log n) (nk_Fmax hn)) (by omega)
 
-theorem nk_W2 (hn : 2 ^ 100 ≤ n) (b : ℕ) : nkW2 n b ≤ 2 ^ (n / 500 + b + 2) := by
+theorem nk_W2 (hn : 2 ^ 100 ≤ n) (b : ℕ) : nkW2 n b ≤ 2 ^ (n / 25 + b + 2) := by
   have hlog := nk_logn n hn
   have hLk := nk_Lk n hn
-  have h2 : 2 ^ ((par n).L' + (par n).k') ≤ 2 ^ (n / 500 + b + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
-  have h3 : n * ((n * (par n).Nv + 1) * 2 ^ b) ≤ 2 ^ (n / 500 + b + 1) :=
+  have h2 : 2 ^ ((par n).L' + (par n).k') ≤ 2 ^ (n / 25 + b + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
+  have h3 : n * ((n * (par n).Nv + 1) * 2 ^ b) ≤ 2 ^ (n / 25 + b + 1) :=
     nk_mono (nk_mul (nk_log n) (nk_Cw n hn b)) (by omega)
   unfold nkW2; exact nk_add h2 h3
 
 theorem nk_WW (hn : 2 ^ 100 ≤ n) (b : ℕ) {P W2 : ℕ} (hP : P ∈ primeSet (par n).L0 (par n).k0)
-    (hW2 : W2 ≤ 2 ^ (n / 500 + b + 2)) :
-    P * (2 * n) + W2 ≤ 2 ^ (5004 * n / 10000 + n / 500 + b + 6) := by
+    (hW2 : W2 ≤ 2 ^ (n / 25 + b + 2)) :
+    P * (2 * n) + W2 ≤ 2 ^ (5126 * n / 10000 + n / 25 + b + 6) := by
   have hPb := nk_P n hn hP
   have hlog := nk_logn n hn
-  have h1 : P * (2 * n) ≤ 2 ^ (5004 * n / 10000 + n / 500 + b + 4) :=
+  have h1 : P * (2 * n) ≤ 2 ^ (5126 * n / 10000 + n / 25 + b + 4) :=
     nk_mono (nk_mul hPb (show 2 * n ≤ 2 ^ (Nat.log2 n + 2) by rw [pow_succ]; have := nk_log n; omega)) (by omega)
-  have h2 : W2 ≤ 2 ^ (5004 * n / 10000 + n / 500 + b + 4) := nk_mono hW2 (by omega)
-  rw [show 5004 * n / 10000 + n / 500 + b + 6 = (5004 * n / 10000 + n / 500 + b + 4) + 2 by omega, pow_add _ _ 2]
+  have h2 : W2 ≤ 2 ^ (5126 * n / 10000 + n / 25 + b + 4) := nk_mono hW2 (by omega)
+  rw [show 5126 * n / 10000 + n / 25 + b + 6 = (5126 * n / 10000 + n / 25 + b + 4) + 2 by omega, pow_add _ _ 2]
   omega
 
 theorem nk_W (hn : 2 ^ 100 ≤ n) (b : ℕ) {P : ℕ} (hP : P ∈ primeSet (par n).L0 (par n).k0) :
-    P * (2 * n) + nkW2 n b ≤ 2 ^ (5004 * n / 10000 + n / 500 + b + 6) := by
+    P * (2 * n) + nkW2 n b ≤ 2 ^ (5126 * n / 10000 + n / 25 + b + 6) := by
   have hlog := nk_logn n hn
   have hPb := nk_P n hn hP
   have hLk := nk_Lk n hn
   have hn2 := nk_log n
-  set e := 5004 * n / 10000 + n / 500 + b + 4
+  set e := 5126 * n / 10000 + n / 25 + b + 4
   have h1 : P * (2 * n) ≤ 2 ^ e :=
     nk_mono (nk_mul hPb (show 2 * n ≤ 2 ^ (Nat.log2 n + 2) by rw [pow_succ]; omega)) (by omega)
   have h2 : 2 ^ ((par n).L' + (par n).k') ≤ 2 ^ e := Nat.pow_le_pow_right (by norm_num) (by omega)
   have h3 : n * ((n * (par n).Nv + 1) * 2 ^ b) ≤ 2 ^ e := nk_mono (nk_mul hn2 (nk_Cw n hn b)) (by omega)
   unfold nkW2
-  rw [show 5004 * n / 10000 + n / 500 + b + 6 = e + 2 by omega, pow_add 2 e 2]; omega
+  rw [show 5126 * n / 10000 + n / 25 + b + 6 = e + 2 by omega, pow_add 2 e 2]; omega
 
 variable (n)
 
-theorem nk_SuNPW (hn : 2 ^ 100 ≤ n) (b W2 : ℕ) (hW2 : W2 ≤ 2 ^ (n / 500 + b + 2)) (E : Impl.Env) (hw : 4 * n + 4 * b + 4 ≤ E.w) (hA1 : 1 ≤ E.A)
+theorem nk_SuNPW (hn : 2 ^ 100 ≤ n) (b W2 : ℕ) (hW2 : W2 ≤ 2 ^ (n / 25 + b + 2)) (E : Impl.Env) (hw : 4 * n + 4 * b + 4 ≤ E.w) (hA1 : 1 ≤ E.A)
     (hA : E.A ≤ 2 ^ 12) {P : ℕ} [NeZero P] (hP : P ∈ primeSet (par n).L0 (par n).k0)
     (e : Fin n ≃ Co (par n).q (par n).d (par n).s)
     (hlay : ∀ (j : Fin (par n).q) (i : Fin (par n).d), (e.symm (.inl (j, i))).val = j.val * (par n).d + i.val)
@@ -148,7 +148,7 @@ theorem nk_SuNPW (hn : 2 ^ 100 ≤ n) (b W2 : ℕ) (hW2 : W2 ≤ 2 ^ (n / 500 + 
       have h1 : n + dcF (n * nkFmax n) + 4 ≤ 2 ^ (3 * n) :=
         le_trans (show n + dcF (n * nkFmax n) + 4 ≤ 3 * n by omega) (nk_self _)
       have h2 : 4 * (n * nkFmax n) ≤ 2 ^ (3 * n) :=
-        nk_mono (show 4 * (n * nkFmax n) ≤ 2 ^ (2 + (n / 500 + 4999 * n / 10000 + 2)) from
+        nk_mono (show 4 * (n * nkFmax n) ≤ 2 ^ (2 + (n / 500 + 4940 * n / 10000 + 2)) from
           nk_mul (by norm_num) hnF) (by omega)
       have := nk_add h1 h2; omega
     exact nk_pwA hA this (by omega)
@@ -198,7 +198,7 @@ theorem nk_sp_plain (hn : 2 ^ 100 ≤ n) (b : ℕ) {w A : ℕ} (hw : 4 * n + 4 *
       omega
     omega
   have hRB := nk_RB ((par n).L0 + (par n).k0)
-  have hL0 : (par n).L0 + (par n).k0 ≤ 5004 * n / 10000 := by
+  have hL0 : (par n).L0 + (par n).k0 ≤ 5126 * n / 10000 := by
     rw [par_L0, par_k0]; omega
   have hW2 := nk_W2 hn b
   have hcap0 : (par n).cap0 ≤ 2 ^ n := by rw [par_cap0]; exact Nat.pow_le_pow_right (by norm_num) (by omega)
@@ -224,7 +224,7 @@ theorem nk_sp_plain (hn : 2 ^ 100 ≤ n) (b : ℕ) {w A : ℕ} (hw : 4 * n + 4 *
     have e1 : 2 * n < w := by omega
     exact nk_pw h e1
   have c4 : nkW2 n b < 2 ^ w := by
-    have e1 : n / 500 + b + 2 < w := by omega
+    have e1 : n / 25 + b + 2 < w := by omega
     exact nk_pw hW2 e1
   have c5 : ∑ j ∈ range n, aN j < n * 2 ^ b := by
     have h0 : 0 < n := by omega

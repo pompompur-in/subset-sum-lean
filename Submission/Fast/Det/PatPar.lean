@@ -17,22 +17,22 @@ variable {q d : ℕ} (s : ℕ)
 
 /-- Numerator and denominator of `αq` (unreduced). -/
 def aQ (pt : Pat q d) : ℕ :=
-  if 10000 * Wz pt ≤ 4988 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ) then 1 else 4988 * 2 ^ 20 * nn (q := q) (d := d) s
+  if 10000 * Wz pt ≤ 4750 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ) then 1 else 4750 * 2 ^ 20 * nn (q := q) (d := d) s
 def bQ (pt : Pat q d) : ℕ :=
-  if 10000 * Wz pt ≤ 4988 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ) then 1 else 10000 * (Wz pt).toNat
+  if 10000 * Wz pt ≤ 4750 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ) then 1 else 10000 * (Wz pt).toNat
 
 theorem bQ_pos (pt : Pat q d) : 0 < bQ s pt := by
   unfold bQ; split_ifs with h
   · norm_num
   · push_neg at h
     have : 0 < Wz pt := by
-      have : (0 : ℤ) ≤ 4988 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ) := by positivity
+      have : (0 : ℤ) ≤ 4750 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ) := by positivity
       omega
     omega
 
 theorem αq_eq (pt : Pat q d) : αq s pt = (aQ s pt : ℚ) / bQ s pt := by
-  have hΓ : (Γq : ℚ) * 2 ^ 20 = 4988 * 2 ^ 20 / 10000 := by norm_num [Γq]
-  by_cases h : 10000 * Wz pt ≤ 4988 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ)
+  have hΓ : (Γq : ℚ) * 2 ^ 20 = 4750 * 2 ^ 20 / 10000 := by norm_num [Γq]
+  by_cases h : 10000 * Wz pt ≤ 4750 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ)
   · have ha : aQ s pt = 1 := if_pos h
     have hb : bQ s pt = 1 := if_pos h
     rw [ha, hb]
@@ -40,16 +40,16 @@ theorem αq_eq (pt : Pat q d) : αq s pt = (aQ s pt : ℚ) / bQ s pt := by
     rw [if_pos]
     · norm_num
     · rw [hΓ]
-      have : ((10000 * Wz pt : ℤ) : ℚ) ≤ ((4988 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ) : ℤ) : ℚ) := by
+      have : ((10000 * Wz pt : ℤ) : ℚ) ≤ ((4750 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ) : ℤ) : ℚ) := by
         exact_mod_cast h
       push_cast at this
       rw [div_mul_eq_mul_div, le_div_iff₀ (by norm_num)]; linarith
-  · have ha : aQ s pt = 4988 * 2 ^ 20 * nn (q := q) (d := d) s := if_neg h
+  · have ha : aQ s pt = 4750 * 2 ^ 20 * nn (q := q) (d := d) s := if_neg h
     have hb : bQ s pt = 10000 * (Wz pt).toNat := if_neg h
     rw [ha, hb]
     push_neg at h
     have hW : 0 < Wz pt := by
-      have : (0 : ℤ) ≤ 4988 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ) := by positivity
+      have : (0 : ℤ) ≤ 4750 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ) := by positivity
       omega
     unfold αq
     rw [if_neg]
@@ -58,7 +58,7 @@ theorem αq_eq (pt : Pat q d) : αq s pt = (aQ s pt : ℚ) / bQ s pt := by
       have : (Wz pt : ℚ) ≠ 0 := by exact_mod_cast hW.ne'
       field_simp; ring
     · rw [hΓ]
-      have : ((4988 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ) : ℤ) : ℚ) < ((10000 * Wz pt : ℤ) : ℚ) := by
+      have : ((4750 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ) : ℤ) : ℚ) < ((10000 * Wz pt : ℤ) : ℚ) := by
         exact_mod_cast h
       push_cast at this
       rw [div_mul_eq_mul_div, le_div_iff₀ (by norm_num)]; linarith
@@ -88,7 +88,7 @@ theorem cdiv_eq (x : ℤ) (y : ℕ) (hy : 0 < y) : ⌈(x : ℚ) / y⌉ = cdiv x 
 
 /-- `eB` as an integer ceiling. -/
 def eBz (pt : Pat q d) : ℤ :=
-  cdiv (11 * (nn (q := q) (d := d) s : ℤ) * bQ s pt * 2 ^ 20 + 10000 * aQ s pt * (TD pt - TA pt))
+  cdiv (190 * (nn (q := q) (d := d) s : ℤ) * bQ s pt * 2 ^ 20 + 10000 * aQ s pt * (TD pt - TA pt))
     (10000 * bQ s pt * 2 ^ 20)
 
 theorem eB_eq (pt : Pat q d) : eB s pt = (eBz s pt).toNat := by
@@ -99,7 +99,7 @@ theorem eB_eq (pt : Pat q d) : eB s pt = (eBz s pt).toNat := by
   rw [αq_eq]
   have : (bQ s pt : ℚ) ≠ 0 := by exact_mod_cast hb.ne'
   push_cast
-  rw [show ηq - τq = (11 : ℚ) / 10000 by norm_num [ηq, τq]]
+  rw [show ηq - τq = (190 : ℚ) / 10000 by norm_num [ηq, τq]]
   field_simp; ring
 
 /-- `eR` as an integer ceiling. -/
@@ -181,18 +181,18 @@ theorem loPass_iff (b : Co q d s → ZMod P) (ω : LI q d → Option (ZMod P)) (
   rw [← sum_div]; push_cast; rfl
 
 theorem samp_iff (pt : Pat q d) :
-    Samp s pt ↔ 10000 * (aQ s pt : ℤ) * Uz pt < 11 * 2 ^ 20 * nn (q := q) (d := d) s * bQ s pt := by
+    Samp s pt ↔ 10000 * (aQ s pt : ℤ) * Uz pt < 190 * 2 ^ 20 * nn (q := q) (d := d) s * bQ s pt := by
   unfold Samp
   rw [αq_eq]
   have hb : (0 : ℚ) < bQ s pt := by exact_mod_cast bQ_pos s pt
-  rw [show Δq = (11 : ℚ) / 10000 by norm_num [Δq], div_mul_eq_mul_div, div_lt_iff₀ hb]
+  rw [show Δq = (190 : ℚ) / 10000 by norm_num [Δq], div_mul_eq_mul_div, div_lt_iff₀ hb]
   constructor
   · intro h
-    have : ((10000 * (aQ s pt : ℤ) * Uz pt : ℤ) : ℚ) < ((11 * 2 ^ 20 * nn (q := q) (d := d) s * bQ s pt : ℤ) : ℚ) := by
+    have : ((10000 * (aQ s pt : ℤ) * Uz pt : ℤ) : ℚ) < ((190 * 2 ^ 20 * nn (q := q) (d := d) s * bQ s pt : ℤ) : ℚ) := by
       push_cast; nlinarith
     exact_mod_cast this
   · intro h
-    have : ((10000 * (aQ s pt : ℤ) * Uz pt : ℤ) : ℚ) < ((11 * 2 ^ 20 * nn (q := q) (d := d) s * bQ s pt : ℤ) : ℚ) := by
+    have : ((10000 * (aQ s pt : ℤ) * Uz pt : ℤ) : ℚ) < ((190 * 2 ^ 20 * nn (q := q) (d := d) s * bQ s pt : ℤ) : ℚ) := by
       exact_mod_cast h
     push_cast at this; nlinarith
 

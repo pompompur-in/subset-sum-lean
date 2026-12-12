@@ -70,7 +70,7 @@ theorem sum_lt_Cc (f : ℕ → ℕ) (hf : ∀ j, f j < Cc d) (k : ℕ) : ∑ j �
 def VD (pt : Pat q d) (j : ℕ) : Prop :=
   An pt j ≤ Dn pt j ∧ En pt j ≤ Dn pt j ∧ 2 ^ 25 * d ≤ Dn pt j ∧ Dn pt j ≤ 2 ^ 25 * d + 2 ^ 20 * d
 /-- The block test of `TabOK`. -/
-def VT (pt : Pat q d) (j : ℕ) : Prop := Dn pt j + 2 ^ 25 * d ≤ 567045 * d + An pt j + En pt j
+def VT (pt : Pat q d) (j : ℕ) : Prop := Dn pt j + 2 ^ 25 * d ≤ 545000 * d + An pt j + En pt j
 
 instance (pt : Pat q d) : DecidablePred (VD pt) := fun j => by unfold VD; infer_instance
 instance (pt : Pat q d) : DecidablePred (VT pt) := fun j => by unfold VT; infer_instance
@@ -111,13 +111,13 @@ theorem tabok_iff (pt : Pat q d) : TabOK pt ↔ ∀ j < q, VT pt j := by
   · intro h j hj
     have h1 := h ⟨j, hj⟩
     simp only [SD_eq, SA_eq, SE_eq, Fin.val_mk] at h1
-    have : ((Dn pt j + 2 ^ 25 * d : ℕ) : ℤ) ≤ ((567045 * d + An pt j + En pt j : ℕ) : ℤ) := by push_cast; linarith
+    have : ((Dn pt j + 2 ^ 25 * d : ℕ) : ℤ) ≤ ((545000 * d + An pt j + En pt j : ℕ) : ℤ) := by push_cast; linarith
     exact_mod_cast this
   · intro h j
-    have h1 : ((Dn pt j + 2 ^ 25 * d : ℕ) : ℤ) ≤ ((567045 * d + An pt j + En pt j : ℕ) : ℤ) := by
+    have h1 : ((Dn pt j + 2 ^ 25 * d : ℕ) : ℤ) ≤ ((545000 * d + An pt j + En pt j : ℕ) : ℤ) := by
       exact_mod_cast h j.val j.isLt
     push_cast at h1
-    show SD pt j - SA pt j - SE pt j ≤ 567045 * d
+    show SD pt j - SA pt j - SE pt j ≤ 545000 * d
     simp only [SD_eq, SA_eq, SE_eq]; linarith
 
 instance (pt : Pat q d) : Decidable (Valid pt) := decidable_of_iff _ (valid_iff pt).symm
@@ -185,9 +185,9 @@ set_option maxHeartbeats 2000000 in
 theorem decB_step {E : Env} {q d : ℕ} (aPD aPA aPE : ℕ) (pt : Pat q d) (σ0 : St)
     (h12 : aPD ≠ aPA) (h13 : aPD ≠ aPE) (h23 : aPA ≠ aPE)
     (hCc : σ0.reg rCc = Cc d) (hC2 : σ0.reg rC2 = Cc d * Cc d) (hM3 : σ0.reg rM3 = M3 d)
-    (hOff : σ0.reg rOff = 2 ^ 25 * d) (hTop : σ0.reg rTop = 2 ^ 25 * d + 2 ^ 20 * d) (hK5 : σ0.reg rK5 = 567045 * d)
+    (hOff : σ0.reg rOff = 2 ^ 25 * d) (hTop : σ0.reg rTop = 2 ^ 25 * d + 2 ^ 20 * d) (hK5 : σ0.reg rK5 = 545000 * d)
     (hMw : M3 d < 2 ^ E.w) (hpw : (Det.ePat q d pt).val < 2 ^ E.w)
-    (hSw : q * Cc d + 2 ^ 25 * d + 2 ^ 20 * d + 567045 * d + 2 * Cc d < 2 ^ E.w) (hA : E.A * q ≤ 2 ^ (E.w - 1))
+    (hSw : q * Cc d + 2 ^ 25 * d + 2 ^ 20 * d + 545000 * d + 2 * Cc d < 2 ^ E.w) (hA : E.A * q ≤ 2 ^ (E.w - 1))
     (k : ℕ) (hk : k < q) (τ : St) (hI : DecI aPD aPA aPE pt σ0 k τ) :
     Runs E (decB aPD aPA aPE) (τ.set rJ k) fun τ' c => c ≤ 200 ∧ DecI aPD aPA aPE pt σ0 (k + 1) τ' := by
   obtain ⟨hcur, hsd, hsa, hse, hval, htab, harr, hfr, hoth, hpos⟩ := hI
@@ -297,11 +297,11 @@ theorem DecI.setJ {q d aPD aPA aPE : ℕ} {pt : Pat q d} {σ0 τ : St} {k : ℕ}
 theorem decLoop_run {E : Env} {q d : ℕ} (aPD aPA aPE : ℕ) (pt : Pat q d) (σ1 : St)
     (h12 : aPD ≠ aPA) (h13 : aPD ≠ aPE) (h23 : aPA ≠ aPE)
     (hQ : σ1.reg rQ = q) (hCc : σ1.reg rCc = Cc d) (hC2 : σ1.reg rC2 = Cc d * Cc d) (hM3 : σ1.reg rM3 = M3 d)
-    (hOff : σ1.reg rOff = 2 ^ 25 * d) (hTop : σ1.reg rTop = 2 ^ 25 * d + 2 ^ 20 * d) (hK5 : σ1.reg rK5 = 567045 * d)
+    (hOff : σ1.reg rOff = 2 ^ 25 * d) (hTop : σ1.reg rTop = 2 ^ 25 * d + 2 ^ 20 * d) (hK5 : σ1.reg rK5 = 545000 * d)
     (hCur : σ1.reg rCur = (Det.ePat q d pt).val) (hSD : σ1.reg rSD = 0) (hSA : σ1.reg rSA = 0) (hSE : σ1.reg rSE = 0)
     (hV : σ1.reg rVal = 1) (hT : σ1.reg rTab = 1)
     (hMw : M3 d < 2 ^ E.w) (hpw : (Det.ePat q d pt).val < 2 ^ E.w)
-    (hSw : q * Cc d + 2 ^ 25 * d + 2 ^ 20 * d + 567045 * d + 2 * Cc d < 2 ^ E.w) (hA : E.A * q ≤ 2 ^ (E.w - 1)) :
+    (hSw : q * Cc d + 2 ^ 25 * d + 2 ^ 20 * d + 545000 * d + 2 * Cc d < 2 ^ E.w) (hA : E.A * q ≤ 2 ^ (E.w - 1)) :
     Runs E (.rep rJ rQ (decB aPD aPA aPE)) σ1 fun τ c => c ≤ q * 203 + 3 ∧ DecI aPD aPA aPE pt σ1 q τ := by
   have hqw : q < 2 ^ E.w := lt_of_le_of_lt (Nat.le_mul_of_pos_right _ (Cc_pos d)) (by omega)
   refine runs_rep (by rw [hQ]; exact hqw) 200 (DecI aPD aPA aPE pt σ1) ?_ ?_ ?_
@@ -320,7 +320,7 @@ def setupC : Cm :=
   (.seq (.asg rC2 (.bin .mul (.r rCc) (.r rCc))) (.seq (.asg rM3 (.bin .mul (.r rCc) (.r rC2)))
   (.seq (.asg rOff (.bin .mul (.k (2 ^ 25)) (.r rD)))
   (.seq (.asg rTop (.bin .add (.r rOff) (.bin .mul (.k (2 ^ 20)) (.r rD))))
-  (.seq (.asg rK5 (.bin .mul (.k 567045) (.r rD))) (.seq (.asg rCur (.r rPat))
+  (.seq (.asg rK5 (.bin .mul (.k 545000) (.r rD))) (.seq (.asg rCur (.r rPat))
   (.seq (.asg rSD (.k 0)) (.seq (.asg rSA (.k 0)) (.seq (.asg rSE (.k 0))
   (.seq (.asg rVal (.k 1)) (.asg rTab (.k 1))))))))))))
 
@@ -340,7 +340,7 @@ structure DecOut {q d : ℕ} (aPD aPA aPE : ℕ) (pt : Pat q d) (σ τ : St) : P
   m3 : τ.reg rM3 = M3 d
   off : τ.reg rOff = 2 ^ 25 * d
   top : τ.reg rTop = 2 ^ 25 * d + 2 ^ 20 * d
-  k5 : τ.reg rK5 = 567045 * d
+  k5 : τ.reg rK5 = 545000 * d
   frame : ∀ y, (y < 704 ∨ 720 < y) → τ.reg y = σ.reg y
   oth : ∀ b i, b ≠ aPD → b ≠ aPA → b ≠ aPE → τ.arr b i = σ.arr b i
   pos : τ.pos = σ.pos
@@ -354,7 +354,7 @@ theorem decC_run {E : Env} {q d : ℕ} (aPD aPA aPE : ℕ) (pt : Pat q d) (σ : 
     (h12 : aPD ≠ aPA) (h13 : aPD ≠ aPE) (h23 : aPA ≠ aPE)
     (hQ : σ.reg rQ = q) (hD : σ.reg rD = d) (hP : σ.reg rPat = (Det.ePat q d pt).val)
     (hMw : M3 d < 2 ^ E.w) (hpw : (Det.ePat q d pt).val < 2 ^ E.w)
-    (hSw : q * Cc d + 2 ^ 25 * d + 2 ^ 20 * d + 567045 * d + 2 * Cc d < 2 ^ E.w) (hA : E.A * q ≤ 2 ^ (E.w - 1))
+    (hSw : q * Cc d + 2 ^ 25 * d + 2 ^ 20 * d + 545000 * d + 2 * Cc d < 2 ^ E.w) (hA : E.A * q ≤ 2 ^ (E.w - 1))
     (hw : 30 ≤ E.w) :
     Runs E (decC aPD aPA aPE) σ fun τ c => c ≤ q * 203 + 400 ∧ DecOut aPD aPA aPE pt σ τ := by
   have h30 : (2 : ℕ) ^ 30 ≤ 2 ^ E.w := Nat.pow_le_pow_right (by norm_num) hw
@@ -389,7 +389,7 @@ theorem decC_run {E : Env} {q d : ℕ} (aPD aPA aPE : ℕ) (pt : Pat q d) (σ : 
     (by simp) (by simp) (by simp) (by simp) (by simp) (by simp) (by simp) (by simp) hMw hpw hSw hA).mono ?_
   intro τ c ⟨hc, hI⟩
   have k1 := cc_lt_pow 27 (2 ^ 26) (by norm_num); have k2 := cc_lt_pow 26 (2 ^ 25) (by norm_num)
-  have k3 := cc_lt_pow 21 (2 ^ 20) (by norm_num); have k4 := cc_lt_pow 20 567045 (by norm_num)
+  have k3 := cc_lt_pow 21 (2 ^ 20) (by norm_num); have k4 := cc_lt_pow 20 545000 (by norm_num)
   obtain ⟨_, hsd, hsa, hse, hval, htab, harr, hfr, hoth, hpos⟩ := hI
   refine ⟨by simp only [ecost_r, ecost_k, ecost_bin, cc_zero, cc_one]; omega, ?_⟩
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩

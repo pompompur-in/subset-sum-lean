@@ -1,9 +1,9 @@
 import Submission.Fast.Numbers.NkPat
 
 /-!
-# The checksum-stage side conditions `GH`, `GH2` at `par n`
+# The checksum-stage side conditions `GH`, `GH2` at `par n` (Fork K)
 
-Parameter choices: `L = F = 8n/5` (earlier `L = log₂ n + 6`, `F = 2L`), `Lc = 2n + 1`, `Kb = n`, `HB = 2^(⌊0.4999n⌋+3)`.
+Parameter choices: `L = F = 8n/5` (Fork N; earlier `L = log₂ n + 6`, `F = 2L`), `Lc = 2n + 1`, `Kb = n`, `HB = 2^(⌊0.494n⌋+3)`.
 Everything holds for `2^100 ≤ n`, `4n + 4 ≤ w`, `1 ≤ A ≤ 2^12`, except `GH.lay`, which is a layout
 choice of the equivalence `e`.
 -/
@@ -67,8 +67,8 @@ theorem nk_aQ (pt : Pat (par n).q (par n).d) : Det.aQ (par n).s pt ≤ 2 ^ (n + 
   · exact Nat.one_le_two_pow
   · rw [nn_par, pow_add, mul_comm (2 ^ n)]
     have := nk_self n
-    have h : 4988 * 2 ^ 20 ≤ 2 ^ 33 := by norm_num
-    calc 4988 * 2 ^ 20 * n ≤ 2 ^ 33 * 2 ^ n := Nat.mul_le_mul h this
+    have h : 4750 * 2 ^ 20 ≤ 2 ^ 33 := by norm_num
+    calc 4750 * 2 ^ 20 * n ≤ 2 ^ 33 * 2 ^ n := Nat.mul_le_mul h this
 
 variable {n}
 
@@ -91,7 +91,7 @@ theorem nk_GH2 (hn : 2 ^ 100 ≤ n) (E : Impl.Env) (hw : 4 * n + 4 ≤ E.w) {P :
   · intro pt; exact nk_pw (hBQ pt) (by omega)
   · intro pt; exact nk_pw (nk_mul (nk_aQ n pt) hPb') (by omega)
   · intro pt
-    have h5 : n + 41 + 5004 * n / 10000 ≤ 2 * n + 2 := by omega
+    have h5 : n + 41 + 5126 * n / 10000 ≤ 2 * n + 2 := by omega
     have := bitsFor_le (show 1 ≤ 2 * n + 2 by omega) (nk_mono (nk_mul (nk_bQ n (par n).s pt) hPb) h5)
     omega
   · intro pt; have := hbit pt; omega
@@ -128,7 +128,7 @@ theorem nk_GH (hn : 2 ^ 100 ≤ n) (E : Impl.Env) (hw : 4 * n + 4 ≤ E.w) (hA1 
   case aqd => exact nk_pwA hA (le_trans hqd hnn) (by omega)
   case aq => exact nk_pwA hA hqn (by omega)
   case pP =>
-    have : 2 ^ 10 * (P * P + P) ≤ 2 ^ (10 + (5004 * n / 10000 + 5004 * n / 10000 + 1)) :=
+    have : 2 ^ 10 * (P * P + P) ≤ 2 ^ (10 + (5126 * n / 10000 + 5126 * n / 10000 + 1)) :=
       nk_mul (le_refl _) (nk_add (nk_mul hPb hPb) (nk_mono hPb (by omega)))
     exact nk_pw this (by omega)
   case bB =>
@@ -150,8 +150,8 @@ theorem nk_GH (hn : 2 ^ 100 ≤ n) (E : Impl.Env) (hw : 4 * n + 4 ≤ E.w) (hA1 
     have h1 : (par n).q * Cc (par n).d ≤ 2 ^ (n + n) := nk_mul hqn hCcn
     have h2 : 2 ^ 25 * (par n).d ≤ 2 ^ (n + n) := nk_mono (nk_mul (le_refl (2 ^ 25)) hdn) (by omega)
     have h3 : 2 ^ 20 * (par n).d ≤ 2 ^ (n + n) := nk_mono (nk_mul (le_refl (2 ^ 20)) hdn) (by omega)
-    have h4 : 567045 * (par n).d ≤ 2 ^ (n + n) :=
-      nk_mono (nk_mul (show 567045 ≤ 2 ^ 20 by norm_num) hdn) (by omega)
+    have h4 : 545000 * (par n).d ≤ 2 ^ (n + n) :=
+      nk_mono (nk_mul (show 545000 ≤ 2 ^ 20 by norm_num) hdn) (by omega)
     have h5 : Cc (par n).d ≤ 2 ^ (n + n) := nk_mono hCcn (by omega)
     have h8 : 8 * 2 ^ (n + n) ≤ 2 ^ (n + n + 3) := le_of_eq (by rw [pow_add 2 (n + n) 3]; ring)
     exact nk_pw (show _ ≤ 2 ^ (n + n + 3) by omega) (by omega)
@@ -172,8 +172,8 @@ theorem nk_GH (hn : 2 ^ 100 ≤ n) (E : Impl.Env) (hw : 4 * n + 4 ≤ E.w) (hA1 
   case MMw => rw [par_MM]; exact nk_pw (le_refl _) (by omega)
   case Bd =>
     rw [par_Nc]
-    have : 2 ^ (4873 * n / 10000 + 1) * ((par n).capL * (par n).capL * 2 ^ (nkF n + 1)) ≤
-        2 ^ (4873 * n / 10000 + 1 + ((n / 2 + 8 + (n / 2 + 8)) + (nkF n + 1))) :=
+    have : 2 ^ (4930 * n / 10000 + 1) * ((par n).capL * (par n).capL * 2 ^ (nkF n + 1)) ≤
+        2 ^ (4930 * n / 10000 + 1 + ((n / 2 + 8 + (n / 2 + 8)) + (nkF n + 1))) :=
       nk_mul (le_refl _) (nk_mul (nk_mul hCL hCL) (le_refl _))
     exact nk_pw2 this (by unfold nkF; omega)
   case CDw => exact nk_pw (nk_capD n hn) (by omega)

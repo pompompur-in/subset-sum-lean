@@ -16,11 +16,11 @@ namespace SS.Fast.Det
 
 /-! ## Occurring patterns satisfy `TabOK` -/
 
-def tabOk2 : Bool := (List.range 512).all fun a => decide (Dz a - Az a - Ez a ≤ 567045)
+def tabOk2 : Bool := (List.range 512).all fun a => decide (Dz a - Az a - Ez a ≤ 545000)
 
 theorem tabOk2_true : tabOk2 = true := by decide +kernel
 
-theorem DAE_le (a : ℕ) (ha : a < 512) : Dz a - Az a - Ez a ≤ 567045 := by
+theorem DAE_le (a : ℕ) (ha : a < 512) : Dz a - Az a - Ez a ≤ 545000 := by
   have h := tabOk2_true
   unfold tabOk2 at h
   rw [List.all_eq_true] at h
@@ -34,7 +34,7 @@ theorem tabOK_patOf (x : Co q d s → ZMod P) : TabOK (patOf x) := by
   unfold bsum
   rw [← sum_sub_distrib, ← sum_sub_distrib]
   have : ∑ i, (Dz (arc 512 (blk x j i)) - Az (arc 512 (blk x j i)) - Ez (arc 512 (blk x j i))) ≤
-      ∑ _i : Fin d, (567045 : ℤ) := sum_le_sum fun i _ => DAE_le _ (arc_lt' _)
+      ∑ _i : Fin d, (545000 : ℤ) := sum_le_sum fun i _ => DAE_le _ (arc_lt' _)
   simpa [mul_comm] using this
 
 theorem Vt_zero_of_not (b φ : Co q d s → ZMod P) (ω : LI q d → Option (ZMod P)) (ρ : ZMod P) (pt : Pat q d)

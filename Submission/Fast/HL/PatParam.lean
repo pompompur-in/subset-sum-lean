@@ -27,30 +27,30 @@ theorem Wz_eq : Wz pt = 2 * (sDn pt : ℤ) - sAn pt - sEn pt := by
 theorem Uz_eq : Uz pt = (sAn pt : ℤ) + sEn pt - sDn pt - q * (2 ^ 25 * d) := by
   unfold Uz; rw [TD_eq, TA_eq, TE_eq]; ring
 
-theorem aQ_cond : 10000 * Wz pt ≤ 4988 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ) ↔
-    20000 * sDn pt ≤ 4988 * 2 ^ 20 * nn (q := q) (d := d) s + 10000 * (sAn pt + sEn pt) := by
+theorem aQ_cond : 10000 * Wz pt ≤ 4750 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ) ↔
+    20000 * sDn pt ≤ 4750 * 2 ^ 20 * nn (q := q) (d := d) s + 10000 * (sAn pt + sEn pt) := by
   rw [Wz_eq]; omega
 
-theorem aQ_eq : aQ s pt = if 20000 * sDn pt ≤ 4988 * 2 ^ 20 * nn (q := q) (d := d) s + 10000 * (sAn pt + sEn pt)
-    then 1 else 4988 * 2 ^ 20 * nn (q := q) (d := d) s := by
+theorem aQ_eq : aQ s pt = if 20000 * sDn pt ≤ 4750 * 2 ^ 20 * nn (q := q) (d := d) s + 10000 * (sAn pt + sEn pt)
+    then 1 else 4750 * 2 ^ 20 * nn (q := q) (d := d) s := by
   unfold aQ; exact if_congr (aQ_cond s pt) rfl rfl
 
-theorem bQ_eq : bQ s pt = if 20000 * sDn pt ≤ 4988 * 2 ^ 20 * nn (q := q) (d := d) s + 10000 * (sAn pt + sEn pt)
+theorem bQ_eq : bQ s pt = if 20000 * sDn pt ≤ 4750 * 2 ^ 20 * nn (q := q) (d := d) s + 10000 * (sAn pt + sEn pt)
     then 1 else 10000 * (2 * sDn pt - (sAn pt + sEn pt)) := by
   unfold bQ
   refine if_congr (aQ_cond s pt) rfl ?_
   rw [Wz_eq]; congr 1; omega
 
 theorem samp_nat : Samp s pt ↔ 10000 * aQ s pt * (sAn pt + sEn pt) <
-    11 * 2 ^ 20 * nn (q := q) (d := d) s * bQ s pt + 10000 * aQ s pt * (sDn pt + q * (2 ^ 25 * d)) := by
+    190 * 2 ^ 20 * nn (q := q) (d := d) s * bQ s pt + 10000 * aQ s pt * (sDn pt + q * (2 ^ 25 * d)) := by
   rw [samp_iff, Uz_eq]
   constructor
   · intro h
-    have : ((10000 * aQ s pt * (sAn pt + sEn pt) : ℕ) : ℤ) < ((11 * 2 ^ 20 * nn (q := q) (d := d) s * bQ s pt +
+    have : ((10000 * aQ s pt * (sAn pt + sEn pt) : ℕ) : ℤ) < ((190 * 2 ^ 20 * nn (q := q) (d := d) s * bQ s pt +
       10000 * aQ s pt * (sDn pt + q * (2 ^ 25 * d)) : ℕ) : ℤ) := by push_cast; linarith
     exact_mod_cast this
   · intro h
-    have : ((10000 * aQ s pt * (sAn pt + sEn pt) : ℕ) : ℤ) < ((11 * 2 ^ 20 * nn (q := q) (d := d) s * bQ s pt +
+    have : ((10000 * aQ s pt * (sAn pt + sEn pt) : ℕ) : ℤ) < ((190 * 2 ^ 20 * nn (q := q) (d := d) s * bQ s pt +
       10000 * aQ s pt * (sDn pt + q * (2 ^ 25 * d)) : ℕ) : ℤ) := by exact_mod_cast h
     push_cast at this; linarith
 
@@ -65,13 +65,13 @@ theorem cdiv_toNat (x1 x2 y : ℕ) (hy : 0 < y) :
     omega
 
 theorem eB_nat : eB s pt =
-    if 10000 * aQ s pt * sAn pt < 11 * nn (q := q) (d := d) s * bQ s pt * 2 ^ 20 + 10000 * aQ s pt * sDn pt then
-      (11 * nn (q := q) (d := d) s * bQ s pt * 2 ^ 20 + 10000 * aQ s pt * sDn pt - 10000 * aQ s pt * sAn pt +
+    if 10000 * aQ s pt * sAn pt < 190 * nn (q := q) (d := d) s * bQ s pt * 2 ^ 20 + 10000 * aQ s pt * sDn pt then
+      (190 * nn (q := q) (d := d) s * bQ s pt * 2 ^ 20 + 10000 * aQ s pt * sDn pt - 10000 * aQ s pt * sAn pt +
         10000 * bQ s pt * 2 ^ 20 - 1) / (10000 * bQ s pt * 2 ^ 20) else 0 := by
   rw [eB_eq]; unfold eBz
   have hb := bQ_pos s pt
-  have e : 11 * (nn (q := q) (d := d) s : ℤ) * bQ s pt * 2 ^ 20 + 10000 * aQ s pt * (TD pt - TA pt) =
-      ((11 * nn (q := q) (d := d) s * bQ s pt * 2 ^ 20 + 10000 * aQ s pt * sDn pt : ℕ) : ℤ) -
+  have e : 190 * (nn (q := q) (d := d) s : ℤ) * bQ s pt * 2 ^ 20 + 10000 * aQ s pt * (TD pt - TA pt) =
+      ((190 * nn (q := q) (d := d) s * bQ s pt * 2 ^ 20 + 10000 * aQ s pt * sDn pt : ℕ) : ℤ) -
         ((10000 * aQ s pt * sAn pt : ℕ) : ℤ) := by
     rw [TD_eq, TA_eq]; push_cast; ring
   rw [e, cdiv_toNat _ _ _ (by positivity)]
@@ -110,16 +110,16 @@ end ParMath
 
 def parB : Cm :=
   .seq (.asg rT (.bin .mul (.k 20000) (.r rSD)))
-  (.seq (.asg rT2 (.bin .add (.bin .mul (.k (4988 * 2 ^ 20)) (.r rNn)) (.bin .mul (.k 10000) (.bin .add (.r rSA) (.r rSE)))))
-  (.seq (.ite (.r rT2) (.r rT) (.asg rAQ (.bin .mul (.k (4988 * 2 ^ 20)) (.r rNn))) (.asg rAQ (.k 1)))
+  (.seq (.asg rT2 (.bin .add (.bin .mul (.k (4750 * 2 ^ 20)) (.r rNn)) (.bin .mul (.k 10000) (.bin .add (.r rSA) (.r rSE)))))
+  (.seq (.ite (.r rT2) (.r rT) (.asg rAQ (.bin .mul (.k (4750 * 2 ^ 20)) (.r rNn))) (.asg rAQ (.k 1)))
   (.seq (.ite (.r rT2) (.r rT) (.asg rBQ (.bin .mul (.k 10000) (.bin .sub (.bin .mul (.k 2) (.r rSD))
       (.bin .add (.r rSA) (.r rSE))))) (.asg rBQ (.k 1)))
   (.seq (.asg rSmp (.k 0))
   (.seq (.ite (.bin .mul (.bin .mul (.k 10000) (.r rAQ)) (.bin .add (.r rSA) (.r rSE)))
-      (.bin .add (.bin .mul (.bin .mul (.k (11 * 2 ^ 20)) (.r rNn)) (.r rBQ))
+      (.bin .add (.bin .mul (.bin .mul (.k (190 * 2 ^ 20)) (.r rNn)) (.r rBQ))
         (.bin .mul (.bin .mul (.k 10000) (.r rAQ)) (.bin .add (.r rSD) (.bin .mul (.r rQ) (.r rOff)))))
       (.asg rSmp (.k 1)) .skip)
-  (.seq (.asg rT (.bin .add (.bin .mul (.bin .mul (.k (11 * 2 ^ 20)) (.r rNn)) (.r rBQ))
+  (.seq (.asg rT (.bin .add (.bin .mul (.bin .mul (.k (190 * 2 ^ 20)) (.r rNn)) (.r rBQ))
       (.bin .mul (.bin .mul (.k 10000) (.r rAQ)) (.r rSD))))
   (.seq (.asg rT2 (.bin .mul (.bin .mul (.k 10000) (.r rAQ)) (.r rSA)))
   (.seq (.asg rT3 (.bin .mul (.bin .mul (.k 10000) (.r rBQ)) (.k (2 ^ 20))))
@@ -159,9 +159,9 @@ theorem parB_run {E : Env} {q d : ℕ} (s : ℕ) (pt : Pat q d) (σ : St)
   have hNG : N + 1 ≤ (N + 1) * (G + 1) := Nat.le_mul_of_pos_right _ (by omega)
   have hGN : G + 1 ≤ (N + 1) * (G + 1) := Nat.le_mul_of_pos_left _ (by omega)
   have hqo := hqo'; have hqG := hqG'
-  have hAQv : (if 4988 * 2 ^ 20 * N + 10000 * (sAn pt + sEn pt) < 20000 * sDn pt then 4988 * 2 ^ 20 * N else 1) =
+  have hAQv : (if 4750 * 2 ^ 20 * N + 10000 * (sAn pt + sEn pt) < 20000 * sDn pt then 4750 * 2 ^ 20 * N else 1) =
       aQ s pt := by rw [hAQv']; split_ifs <;> first | rfl | omega
-  have hBQv : (if 4988 * 2 ^ 20 * N + 10000 * (sAn pt + sEn pt) < 20000 * sDn pt then
+  have hBQv : (if 4750 * 2 ^ 20 * N + 10000 * (sAn pt + sEn pt) < 20000 * sDn pt then
       10000 * (2 * sDn pt - (sAn pt + sEn pt)) else 1) = bQ s pt := by rw [hBQv']; split_ifs <;> first | rfl | omega
   clear hAQv' hBQv' hqo' hqG'
   have m1 := Nat.mul_le_mul hAQ (add_le_add hsA hsE)
@@ -193,14 +193,14 @@ theorem parB_run {E : Env} {q d : ℕ} (s : ℕ) (pt : Pat q d) (σ : St)
   refine runs_asg_seq (by okt []; bnd) ?_
   refine runs_iteA_seq (by okt [hNn, hSD, hSA, hSE, hQ, hOff, hAQv, hBQv]; bnd) (by okt [hNn, hSD, hSA, hSE, hQ, hOff, hAQv, hBQv]; bnd) (fun h => by
     okth [hNn, hSD, hSA, hSE, hQ, hOff, hAQv, hBQv] h
-    have := Nat.sub_le (11 * 2 ^ 20 * N * bQ s pt + 10000 * aQ s pt * sDn pt) (10000 * aQ s pt * sAn pt)
+    have := Nat.sub_le (190 * 2 ^ 20 * N * bQ s pt + 10000 * aQ s pt * sDn pt) (10000 * aQ s pt * sAn pt)
     bnd) ?_
   okt [hNn, hSD, hSA, hSE, hQ, hOff, hAQv, hBQv]
   refine runs_skip ?_
   have k1 := cc_lt_pow 15 20000 (by norm_num)
-  have k2 := cc_lt_pow 33 (4988 * 2 ^ 20) (by norm_num)
+  have k2 := cc_lt_pow 33 (4750 * 2 ^ 20) (by norm_num)
   have k3 := cc_lt_pow 14 10000 (by norm_num)
-  have k4 := cc_lt_pow 24 (11 * 2 ^ 20) (by norm_num)
+  have k4 := cc_lt_pow 28 (190 * 2 ^ 20) (by norm_num)
   have k5 := cc_lt_pow 21 (2 ^ 20) (by norm_num)
   have k6 := cc_lt_pow 2 2 (by norm_num)
   have k7 := cc_lt_pow 0 0 (by norm_num)
@@ -215,7 +215,7 @@ theorem parB_run {E : Env} {q d : ℕ} (s : ℕ) (pt : Pat q d) (σ : St)
     by_cases hc : Samp s pt
     · rw [if_pos hc, if_pos (hs.1 hc)]
     · rw [if_neg hc, if_neg (fun h => hc (hs.2 h))]
-  · have e1 : 11 * N * bQ s pt * 2 ^ 20 = 11 * 2 ^ 20 * N * bQ s pt := by ring
+  · have e1 : 190 * N * bQ s pt * 2 ^ 20 = 190 * 2 ^ 20 * N * bQ s pt := by ring
     rw [eB_nat, hN, e1]
 
 /-! ## `Bz` and `Hc` -/

@@ -21,16 +21,16 @@ theorem hNL_par (n : ℕ) : (par n).Nv + 1 ≤ 2 ^ (par n).Lv := by
 theorem hL2_par (n : ℕ) (hn : n ≠ 0) : 2 ^ (par n).Lv ≤ 2 * ((par n).Nv + 1) := by
   rw [par_Nv, par_Lv, pow_succ]; have := Nat.log2_self_le (show 30 * n ≠ 0 by omega); omega
 
-theorem L0_ge_real (n : ℕ) : 5003 / 10000 * (n : ℝ) ≤ (par n).L0 := by
+theorem L0_ge_real (n : ℕ) : 5125 / 10000 * (n : ℝ) ≤ (par n).L0 := by
   rw [par_L0]
-  have : 5003 * n < 10000 * (5003 * n / 10000 + 1) := by omega
-  have : (5003 : ℝ) * n < 10000 * ((5003 * n / 10000 + 1 : ℕ) : ℝ) := by exact_mod_cast this
+  have : 5125 * n < 10000 * (5125 * n / 10000 + 1) := by omega
+  have : (5125 : ℝ) * n < 10000 * ((5125 * n / 10000 + 1 : ℕ) : ℝ) := by exact_mod_cast this
   linarith
 
-theorem L0k0_le_real (n : ℕ) (hn : 2 ^ 20 ≤ n) : (((par n).L0 + (par n).k0 : ℕ) : ℝ) ≤ 501 / 1000 * n + 1 := by
-  have h1 := log2_small n hn
-  have h2 : 10000 * ((par n).L0 + (par n).k0) ≤ 5010 * n + 10000 := by rw [par_L0, par_k0]; omega
-  have h3 : ((10000 * ((par n).L0 + (par n).k0) : ℕ) : ℝ) ≤ ((5010 * n + 10000 : ℕ) : ℝ) := by exact_mod_cast h2
+theorem L0k0_le_real (n : ℕ) (hn : 2 ^ 20 ≤ n) : (((par n).L0 + (par n).k0 : ℕ) : ℝ) ≤ 513 / 1000 * n + 1 := by
+  have h1 := log2_small5 n hn
+  have h2 : 10000 * ((par n).L0 + (par n).k0) ≤ 5130 * n + 10000 := by rw [par_L0, par_k0]; omega
+  have h3 : ((10000 * ((par n).L0 + (par n).k0) : ℕ) : ℝ) ≤ ((5130 * n + 10000 : ℕ) : ℝ) := by exact_mod_cast h2
   push_cast at h3 ⊢; linarith
 
 theorem hP40_par (n : ℕ) (hn : 2 ^ 20 ≤ n) : ∀ P ∈ primeSet (par n).L0 (par n).k0, 2 ^ 40 ≤ P := by
@@ -96,11 +96,11 @@ theorem hMM_par (n : ℕ) (hn : 2 ^ 20 ≤ n) (P : ℕ) [NeZero P]
   -- the cap
   have hα0 := αq_nonneg (s := (par n).s) pt
   have hα1 := αq_le_one (s := (par n).s) pt
-  have hU : -((Uz pt : ℝ)) ≤ 567045 * (par n).d * (par n).q := by
-    have : -(Uz pt) ≤ 567045 * (par n).d * (par n).q := by
+  have hU : -((Uz pt : ℝ)) ≤ 545000 * (par n).d * (par n).q := by
+    have : -(Uz pt) ≤ 545000 * (par n).d * (par n).q := by
       unfold Uz TD TA TE
       rw [← sum_add_distrib, ← sum_sub_distrib]
-      have : ∑ j, (SD pt j - (SA pt j + SE pt j)) ≤ ∑ _j : Fin (par n).q, (567045 * (par n).d : ℤ) :=
+      have : ∑ j, (SD pt j - (SA pt j + SE pt j)) ≤ ∑ _j : Fin (par n).q, (545000 * (par n).d : ℤ) :=
         sum_le_sum fun j _ => by have := ht j; linarith
       rw [sum_const, card_univ, Fintype.card_fin] at this
       simp only [nsmul_eq_mul] at this
@@ -111,17 +111,17 @@ theorem hMM_par (n : ℕ) (hn : 2 ^ 20 ≤ n) (P : ℕ) [NeZero P]
   have hqd := qd_le n
   have hqdR : ((par n).q : ℝ) * (par n).d ≤ n := by exact_mod_cast hqd
   have hq := q_le n
-  have hαU : -((αq (par n).s pt : ℝ) * (Uz pt : ℝ) / 2 ^ 20) ≤ 567045 / 2 ^ 20 * n := by
+  have hαU : -((αq (par n).s pt : ℝ) * (Uz pt : ℝ) / 2 ^ 20) ≤ 545000 / 2 ^ 20 * n := by
     have ha0 : (0 : ℝ) ≤ αq (par n).s pt := by exact_mod_cast hα0
     have ha1 : (αq (par n).s pt : ℝ) ≤ 1 := by exact_mod_cast hα1
     rcases le_or_gt 0 (Uz pt : ℝ) with h | h
     · have : 0 ≤ (αq (par n).s pt : ℝ) * (Uz pt : ℝ) := mul_nonneg ha0 h
       have : (0 : ℝ) ≤ n := by linarith
-      have : 0 ≤ 567045 / 2 ^ 20 * (n : ℝ) := by positivity
+      have : 0 ≤ 545000 / 2 ^ 20 * (n : ℝ) := by positivity
       have : (0 : ℝ) ≤ (αq (par n).s pt : ℝ) * (Uz pt : ℝ) / 2 ^ 20 := by positivity
       linarith
     · have h2 : -((αq (par n).s pt : ℝ) * (Uz pt : ℝ)) ≤ -(Uz pt : ℝ) := by nlinarith
-      have h3 : -(Uz pt : ℝ) ≤ 567045 * n := by nlinarith
+      have h3 : -(Uz pt : ℝ) ≤ 545000 * n := by nlinarith
       have : -((αq (par n).s pt : ℝ) * (Uz pt : ℝ) / 2 ^ 20) = -((αq (par n).s pt : ℝ) * (Uz pt : ℝ)) / 2 ^ 20 := by
         ring
       rw [this, div_le_iff₀ (by norm_num)]; nlinarith
@@ -132,30 +132,30 @@ theorem hMM_par (n : ℕ) (hn : 2 ^ 20 ≤ n) (P : ℕ) [NeZero P]
     unfold capM
     rw [nn_par, εq_real]
     have hexp : -((αq (par n).s pt : ℝ) * (Uz pt : ℝ) / 2 ^ 20) + 4 * ((εq : ℚ) : ℝ) * (par n).q * (par n).d +
-        (par n).q ≤ 567045 / 2 ^ 20 * n + 4 / 2 ^ 20 * n + 1 / 2 ^ 20 * n := by
+        (par n).q ≤ 545000 / 2 ^ 20 * n + 4 / 2 ^ 20 * n + 1 / 2 ^ 20 * n := by
       rw [εq_real]
       have : (0 : ℝ) ≤ (par n).q := Nat.cast_nonneg _
       nlinarith
-    have hP2 : (2 : ℝ) * P ≤ 2 ^ ((501 / 1000 : ℝ) * n + 2) := by
-      have : (ηq : ℝ) = 501 / 1000 := by norm_num [ηq]
+    have hP2 : (2 : ℝ) * P ≤ 2 ^ ((513 / 1000 : ℝ) * n + 2) := by
+      have : (ηq : ℝ) = 513 / 1000 := by norm_num [ηq]
       rw [this] at hP
       rw [Real.rpow_add (by norm_num), Real.rpow_two]
-      have h2 : (2 : ℝ) ^ ((501 / 1000 : ℝ) * n + 1) = 2 ^ ((501 / 1000 : ℝ) * n) * 2 := by
+      have h2 : (2 : ℝ) ^ ((513 / 1000 : ℝ) * n + 1) = 2 ^ ((513 / 1000 : ℝ) * n) * 2 := by
         rw [Real.rpow_add (by norm_num), Real.rpow_one]
       rw [h2] at hP; nlinarith
     have hE : (2 : ℝ) ^ (-((αq (par n).s pt : ℝ) * (Uz pt : ℝ) / 2 ^ 20) + 4 * ((εq : ℚ) : ℝ) * (par n).q *
-        (par n).d + (par n).q) ≤ 2 ^ (567045 / 2 ^ 20 * (n : ℝ) + 4 / 2 ^ 20 * n + 1 / 2 ^ 20 * n) :=
+        (par n).d + (par n).q) ≤ 2 ^ (545000 / 2 ^ 20 * (n : ℝ) + 4 / 2 ^ 20 * n + 1 / 2 ^ 20 * n) :=
       Real.rpow_le_rpow_of_exponent_le (by norm_num) hexp
     have hε : (2 : ℝ) ^ (1 / 2 ^ 20 * (n : ℝ)) = (2 : ℝ) ^ (1 / 2 ^ 20 * (n : ℝ)) := rfl
     calc (Fintype.card (Pat (par n).q (par n).d) : ℝ) * (2 : ℝ) ^ (1 / 2 ^ 20 * (n : ℝ)) *
           (2 * P * 2 ^ (-((αq (par n).s pt : ℝ) * (Uz pt : ℝ) / 2 ^ 20) + 4 * (1 / 2 ^ 20) * (par n).q *
             (par n).d + (par n).q))
         ≤ (2 : ℝ) ^ (e45 * n) * (2 : ℝ) ^ (1 / 2 ^ 20 * (n : ℝ)) *
-          (2 ^ ((501 / 1000 : ℝ) * n + 2) * 2 ^ (567045 / 2 ^ 20 * (n : ℝ) + 4 / 2 ^ 20 * n + 1 / 2 ^ 20 * n)) := by
+          (2 ^ ((513 / 1000 : ℝ) * n + 2) * 2 ^ (545000 / 2 ^ 20 * (n : ℝ) + 4 / 2 ^ 20 * n + 1 / 2 ^ 20 * n)) := by
           rw [εq_real] at hE
           apply mul_le_mul (mul_le_mul_of_nonneg_right hcard (by positivity))
             (mul_le_mul hP2 hE (by positivity) (by positivity)) (by positivity) (by positivity)
-      _ = (2 : ℝ) ^ ((e45 + 1 / 2 ^ 20 + 501 / 1000 + 567050 / 2 ^ 20) * n + 2) := by
+      _ = (2 : ℝ) ^ ((e45 + 1 / 2 ^ 20 + 513 / 1000 + 545005 / 2 ^ 20) * n + 2) := by
           rw [← Real.rpow_add (by norm_num), ← Real.rpow_add (by norm_num), ← Real.rpow_add (by norm_num)]
           congr 1; ring
       _ ≤ (2 : ℝ) ^ (2 * n) := by
@@ -196,19 +196,19 @@ theorem αq_den_le {q d : ℕ} (s : ℕ) (pt : Pat q d) : (αq s pt).den ≤ max
     have hW : (Wz pt : ℚ) ≠ 0 := by intro h0; rw [h0] at h; linarith
     have hW' : Wz pt ≠ 0 := by exact_mod_cast hW
     have e : Γq * 2 ^ 20 * nn (q := q) (d := d) s / Wz pt =
-        Rat.divInt (4988 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ)) (10000 * Wz pt) := by
+        Rat.divInt (4750 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ)) (10000 * Wz pt) := by
       rw [Rat.divInt_eq_div]; push_cast; unfold Γq; ring
     rw [e]
-    have hd := Rat.den_dvd (4988 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ)) (10000 * Wz pt)
-    have hpos : (0 : ℤ) < ((Rat.divInt (4988 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ)) (10000 * Wz pt)).den : ℤ) := by
+    have hd := Rat.den_dvd (4750 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ)) (10000 * Wz pt)
+    have hpos : (0 : ℤ) < ((Rat.divInt (4750 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ)) (10000 * Wz pt)).den : ℤ) := by
       exact_mod_cast Rat.den_pos _
     have hle := Int.le_of_dvd (by positivity) ((dvd_abs _ _).mpr hd)
     rw [abs_mul] at hle
-    have : ((Rat.divInt (4988 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ)) (10000 * Wz pt)).den) ≤
+    have : ((Rat.divInt (4750 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ)) (10000 * Wz pt)).den) ≤
         10000 * (Wz pt).natAbs := by
       have h2 : |(Wz pt)| = ((Wz pt).natAbs : ℤ) := Int.abs_eq_natAbs _
       rw [h2, abs_of_pos (by norm_num : (0 : ℤ) < 10000)] at hle
-      have h3 : (((Rat.divInt (4988 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ)) (10000 * Wz pt)).den : ℕ) : ℤ) ≤
+      have h3 : (((Rat.divInt (4750 * 2 ^ 20 * (nn (q := q) (d := d) s : ℤ)) (10000 * Wz pt)).den : ℕ) : ℤ) ≤
           ((10000 * (Wz pt).natAbs : ℕ) : ℤ) := by rw [Nat.cast_mul, Nat.cast_ofNat]; exact hle
       exact_mod_cast h3
     exact le_max_of_le_right this

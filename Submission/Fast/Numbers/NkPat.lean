@@ -1,10 +1,10 @@
 import Submission.Fast.Numbers.NkBase
 
 /-!
-# Per-pattern exponents
+# Per-pattern exponents (Fork K)
 
 For a valid pattern the label probability satisfies `α (TD - TA) ≤ Γ 2^20 n`, so the base exponent is
-`0.0011 n ≤ eB ≤ 0.4999 n + 1`. Hence `Hc P Bz + Bz ≤ 2^(⌊0.4999 n⌋ + 3)`.
+`0.019 n ≤ eB ≤ 0.494 n + 1`. Hence `Hc P Bz + Bz ≤ 2^(⌊0.494 n⌋ + 3)`.
 -/
 
 open Finset SS.Fast.Checksum SS.Fast.Impl.HL
@@ -43,39 +43,39 @@ theorem nk_α_TD {pt : Pat q d} (hV : Checksum.Valid pt) :
     exact mul_le_mul_of_nonneg_left (by rw [hW]; linarith) h0
 
 theorem nk_eB_le {pt : Pat q d} (hV : Checksum.Valid pt) :
-    eB s pt ≤ 4999 * nn (q := q) (d := d) s / 10000 + 1 := by
+    eB s pt ≤ 4940 * nn (q := q) (d := d) s / 10000 + 1 := by
   obtain ⟨_, h2⟩ := nk_α_TD s hV
   unfold eB
   rw [Int.toNat_le, Int.ceil_le]
   simp only [Int.cast_sub, Nat.cast_pow, Nat.cast_ofNat, Int.cast_natCast]
   set N := nn (q := q) (d := d) s
-  have hN : 4999 * N < 10000 * (4999 * N / 10000 + 1) := by omega
-  have hN' : (4999 : ℚ) * N < 10000 * ((4999 * N / 10000 + 1 : ℕ) : ℚ) := by exact_mod_cast hN
-  generalize ((4999 * N / 10000 + 1 : ℕ) : ℚ) = X at *
+  have hN : 4940 * N < 10000 * (4940 * N / 10000 + 1) := by omega
+  have hN' : (4940 : ℚ) * N < 10000 * ((4940 * N / 10000 + 1 : ℕ) : ℚ) := by exact_mod_cast hN
+  generalize ((4940 * N / 10000 + 1 : ℕ) : ℚ) = X at *
   unfold ηq τq Γq at *
-  have : αq s pt * ((TD pt : ℚ) - TA pt) / 2 ^ 20 ≤ 4988 / 10000 * N := by
+  have : αq s pt * ((TD pt : ℚ) - TA pt) / 2 ^ 20 ≤ 4750 / 10000 * N := by
     rw [div_le_iff₀ (by positivity)]; linarith
   linarith
 
 theorem nk_eB_ge {pt : Pat q d} (hV : Checksum.Valid pt) :
-    11 * nn (q := q) (d := d) s / 10000 ≤ eB s pt := by
+    190 * nn (q := q) (d := d) s / 10000 ≤ eB s pt := by
   obtain ⟨h1, _⟩ := nk_α_TD s hV
   set N := nn (q := q) (d := d) s
-  have hN : ((11 * N / 10000 : ℕ) : ℚ) * 10000 ≤ 11 * N := by
-    have : 11 * N / 10000 * 10000 ≤ 11 * N := Nat.div_mul_le_self _ _
+  have hN : ((190 * N / 10000 : ℕ) : ℚ) * 10000 ≤ 190 * N := by
+    have : 190 * N / 10000 * 10000 ≤ 190 * N := Nat.div_mul_le_self _ _
     exact_mod_cast this
   unfold eB
   try simp only [Int.cast_sub, Nat.cast_pow, Nat.cast_ofNat]
-  have hv : ((11 * N / 10000 : ℕ) : ℚ) ≤ (ηq - τq) * N + αq s pt * ((TD pt : ℚ) - TA pt) / 2 ^ 20 := by
+  have hv : ((190 * N / 10000 : ℕ) : ℚ) ≤ (ηq - τq) * N + αq s pt * ((TD pt : ℚ) - TA pt) / 2 ^ 20 := by
     unfold ηq τq
     have : 0 ≤ αq s pt * ((TD pt : ℚ) - TA pt) / 2 ^ 20 := by positivity
     linarith
   have hc := le_trans hv (Int.le_ceil _)
   have h0 : (0 : ℤ) ≤ ⌈(ηq - τq) * N + αq s pt * ((TD pt : ℚ) - TA pt) / 2 ^ 20⌉ := by
-    have : (0 : ℚ) ≤ ((11 * N / 10000 : ℕ) : ℚ) := by positivity
+    have : (0 : ℚ) ≤ ((190 * N / 10000 : ℕ) : ℚ) := by positivity
     exact_mod_cast le_trans this hc
   rw [Int.le_toNat h0]
-  have : (((11 * N / 10000 : ℕ) : ℤ) : ℚ) ≤ ((⌈(ηq - τq) * N + αq s pt * ((TD pt : ℚ) - TA pt) / 2 ^ 20⌉ : ℤ) : ℚ) := by
+  have : (((190 * N / 10000 : ℕ) : ℤ) : ℚ) ≤ ((⌈(ηq - τq) * N + αq s pt * ((TD pt : ℚ) - TA pt) / 2 ^ 20⌉ : ℤ) : ℚ) := by
     rw [Int.cast_natCast]; exact hc
   exact Int.cast_le.mp this
 
@@ -112,13 +112,13 @@ theorem nk_prodRz (pt : Pat q d) : ∏ j, Rz s pt j ≤ 2 ^ (2 * (q * d)) := by
 end
 
 /-- The high-digit bound used for `HB`. -/
-def nkHB (n : ℕ) : ℕ := 2 ^ (4999 * n / 10000 + 3)
+def nkHB (n : ℕ) : ℕ := 2 ^ (4940 * n / 10000 + 3)
 
 section
 variable (n : ℕ)
 
 theorem nk_eB_par (hn : 2 ^ 100 ≤ n) (pt : Pat (par n).q (par n).d) (hV : Checksum.Valid pt) :
-    11 * n / 10000 ≤ eB (par n).s pt ∧ eB (par n).s pt ≤ 4999 * n / 10000 + 1 := by
+    190 * n / 10000 ≤ eB (par n).s pt ∧ eB (par n).s pt ≤ 4940 * n / 10000 + 1 := by
   have a := nk_eB_ge (par n).s hV
   have b := nk_eB_le (par n).s hV
   rw [nn_par] at a b; exact ⟨a, b⟩
@@ -128,19 +128,19 @@ theorem nk_zH (hn : 2 ^ 100 ≤ n) {P : ℕ} (hP : P ∈ primeSet (par n).L0 (pa
     Hc P (Bz (par n).s pt) + Bz (par n).s pt ≤ nkHB n := by
   obtain ⟨h1, h2⟩ := nk_eB_par n hn pt hV
   have hH := nk_Hc (e := eB (par n).s pt) (nk_P n hn hP)
-  have hB : Bz (par n).s pt ≤ 2 ^ (4999 * n / 10000 + 1) := Nat.pow_le_pow_right (by norm_num) h2
-  have hE : 2 ^ (5004 * n / 10000 - eB (par n).s pt) ≤ 2 ^ (4999 * n / 10000 + 1) :=
+  have hB : Bz (par n).s pt ≤ 2 ^ (4940 * n / 10000 + 1) := Nat.pow_le_pow_right (by norm_num) h2
+  have hE : 2 ^ (5126 * n / 10000 - eB (par n).s pt) ≤ 2 ^ (4940 * n / 10000 + 1) :=
     Nat.pow_le_pow_right (by norm_num) (by omega)
   unfold nkHB Bz at *
-  have : 2 ^ (4999 * n / 10000 + 3) = 4 * 2 ^ (4999 * n / 10000 + 1) := by
-    rw [show 4999 * n / 10000 + 3 = 4999 * n / 10000 + 1 + 2 by omega, pow_add]; ring
-  rw [this]; have := Nat.one_le_two_pow (n := 4999 * n / 10000 + 1); omega
+  have : 2 ^ (4940 * n / 10000 + 3) = 4 * 2 ^ (4940 * n / 10000 + 1) := by
+    rw [show 4940 * n / 10000 + 3 = 4940 * n / 10000 + 1 + 2 by omega, pow_add]; ring
+  rw [this]; have := Nat.one_le_two_pow (n := 4940 * n / 10000 + 1); omega
 
 theorem nk_zB (hn : 2 ^ 100 ≤ n) {P w : ℕ} (hw : 4 * n + 4 ≤ w) (hP : P ∈ primeSet (par n).L0 (par n).k0)
     (pt : Pat (par n).q (par n).d) (hV : Checksum.Valid pt) : P + 2 ^ eB (par n).s pt < 2 ^ w := by
   obtain ⟨_, h2⟩ := nk_eB_par n hn pt hV
-  have := nk_add (nk_mono (nk_P n hn hP) (le_refl (5004 * n / 10000)))
-    (nk_mono (le_refl (2 ^ eB (par n).s pt)) (show eB (par n).s pt ≤ 5004 * n / 10000 by omega))
+  have := nk_add (nk_mono (nk_P n hn hP) (le_refl (5126 * n / 10000)))
+    (nk_mono (le_refl (2 ^ eB (par n).s pt)) (show eB (par n).s pt ≤ 5126 * n / 10000 by omega))
   exact nk_pw this (by omega)
 
 theorem nk_zK (hn : 2 ^ 100 ≤ n) {P w : ℕ} (hw : 4 * n + 4 ≤ w) (hP : P ∈ primeSet (par n).L0 (par n).k0)
@@ -148,7 +148,7 @@ theorem nk_zK (hn : 2 ^ 100 ≤ n) {P w : ℕ} (hw : 4 * n + 4 ≤ w) (hP : P �
     Hc P (Bz (par n).s pt) * Rmax (par n).d ^ (par n).q * Bz (par n).s pt < 2 ^ w := by
   have hB : 0 < Bz (par n).s pt := by unfold Bz; positivity
   have h1 := nk_Hc_mul (P := P) hB
-  have h2 : P + Bz (par n).s pt ≤ 2 ^ (5004 * n / 10000 + 1) := by
+  have h2 : P + Bz (par n).s pt ≤ 2 ^ (5126 * n / 10000 + 1) := by
     have := nk_zB n hn (le_refl _) hP pt hV
     obtain ⟨_, h2⟩ := nk_eB_par n hn pt hV
     unfold Bz
@@ -157,7 +157,7 @@ theorem nk_zK (hn : 2 ^ 100 ≤ n) {P w : ℕ} (hw : 4 * n + 4 ≤ w) (hP : P �
     unfold Rmax; rw [← pow_mul]; apply Nat.pow_le_pow_right (by norm_num)
     have := qd_le n; nlinarith
   have : Hc P (Bz (par n).s pt) * Rmax (par n).d ^ (par n).q * Bz (par n).s pt ≤
-      2 ^ (5004 * n / 10000 + 1 + 2 * n) := by
+      2 ^ (5126 * n / 10000 + 1 + 2 * n) := by
     calc _ = Hc P (Bz (par n).s pt) * Bz (par n).s pt * Rmax (par n).d ^ (par n).q := by ring
       _ ≤ _ := nk_mul (le_trans h1 h2) h3
   exact nk_pw this (by omega)

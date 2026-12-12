@@ -5,7 +5,7 @@ import Submission.Fast.Checksum.Sizes
 
 * `|J(k)|² = ∏_i |1 + e(x_i)|²`.
 * Domination: in the sampling branch (`α U < Δ`),
-  `2^{-α Σu} ≤ 2^{-Δ n} (2^{10 Δ s} ∏_p 2^{10(Δ - u_p)} + ∏_p 2^{10(a v_p - u_p)})`, `a = Δ/Γ`.
+  `2^{-α Σu} ≤ 2^{-Δ n} (2^{9 Δ s} ∏_p 2^{9(Δ - u_p)} + ∏_p 2^{9(a v_p - u_p)})`, `a = Δ/Γ`.
 * Phase moment: for uniform `φ`, `E_φ ∏_p |1+e(x_p)|² f(arc x_p) ∏_t |1+e(x_t)|² ≤ M^{qd} 4^s` when
   `avg_x |1+e(x)|² f(arc x) ≤ M`.
 -/
@@ -37,16 +37,16 @@ noncomputable def uR (a : ℕ) : ℝ := At a + Et a - Dt a
 noncomputable def vR (a : ℕ) : ℝ := 2 * Dt a - At a - Et a
 
 /-- The two moment weights. -/
-noncomputable def f1 (a : ℕ) : ℝ := (2 : ℝ) ^ (10 * ((11 : ℝ) / 10000 - uR a))
-noncomputable def f2 (a : ℕ) : ℝ := (2 : ℝ) ^ (10 * ((11 : ℝ) / 4988 * vR a - uR a))
+noncomputable def f1 (a : ℕ) : ℝ := (2 : ℝ) ^ (9 * ((19 : ℝ) / 1000 - uR a))
+noncomputable def f2 (a : ℕ) : ℝ := (2 : ℝ) ^ (9 * ((1 : ℝ) / 25 * vR a - uR a))
 
 /-- The real domination inequality. -/
 theorem dom_real (n S0 Su Sv α : ℝ) (hn : n = S0 + s) (hS0 : 0 ≤ S0) (hs : (0 : ℝ) ≤ s)
-    (hα : (Sv ≤ 4988 / 10000 * n ∧ α = 1) ∨
-      (4988 / 10000 * n < Sv ∧ α = 4988 / 10000 * n / Sv))
-    (hsamp : α * Su < 11 / 10000 * n) :
-    -(α * Su) ≤ -(11 / 10000 * n) + 10 * (11 / 10000 * s) + 10 * (11 / 10000 * S0 - Su) ∨
-      -(α * Su) ≤ -(11 / 10000 * n) + 10 * (11 / 4988 * Sv - Su) := by
+    (hα : (Sv ≤ 4750 / 10000 * n ∧ α = 1) ∨
+      (4750 / 10000 * n < Sv ∧ α = 4750 / 10000 * n / Sv))
+    (hsamp : α * Su < 19 / 1000 * n) :
+    -(α * Su) ≤ -(19 / 1000 * n) + 9 * (19 / 1000 * s) + 9 * (19 / 1000 * S0 - Su) ∨
+      -(α * Su) ≤ -(19 / 1000 * n) + 9 * (1 / 25 * Sv - Su) := by
   rcases hα with ⟨_, rfl⟩ | ⟨h1, rfl⟩
   · left; rw [hn] at hsamp ⊢; nlinarith
   · right
@@ -59,19 +59,19 @@ theorem dom_real (n S0 Su Sv α : ℝ) (hn : n = S0 + s) (hS0 : 0 ≤ S0) (hs : 
       rcases hn0.lt_or_eq with h | h
       · exact h
       · rw [← h] at hsamp; simp at hsamp
-    set α := 4988 / 10000 * n / Sv with hα
+    set α := 4750 / 10000 * n / Sv with hα
     have hα0 : 0 < α := by positivity
     have hα1 : α ≤ 1 := by rw [hα, div_le_one hSv]; linarith
-    have hX : 11 / 4988 * Sv = 11 / 10000 * n / α := by
-      rw [hα]; field_simp
+    have hX : 1 / 25 * Sv = 19 / 1000 * n / α := by
+      rw [hα]; field_simp <;> ring
     rw [hX]
-    set X := 11 / 10000 * n / α - Su with hXd
-    have hXα : α * X = 11 / 10000 * n - α * Su := by rw [hXd]; field_simp
+    set X := 19 / 1000 * n / α - Su with hXd
+    have hXα : α * X = 19 / 1000 * n - α * Su := by rw [hXd]; field_simp <;> ring
     have hX0 : 0 < X := by
       by_contra h; push_neg at h
       have : α * X ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hα0.le h
       linarith
-    nlinarith
+    nlinarith [mul_nonneg (sub_nonneg.2 hα1) hX0.le]
 
 /-- Blocked sums of `u` and `v` at the phases `x`. -/
 noncomputable def Su (x : Co q d s → ZMod P) : ℝ := ∑ p : Fin q × Fin d, uR (arc 512 (x (.inl p)))
@@ -104,13 +104,13 @@ products. -/
 theorem dom (x : Co q d s → ZMod P)
     (hsamp : αq s (patOf x) * Uz (patOf x) < Δq * 2 ^ 20 * nn (q := q) (d := d) s) :
     (2 : ℝ) ^ (-((αq s (patOf x) : ℝ) * Su x)) ≤
-      (2 : ℝ) ^ (-((11 : ℝ) / 10000 * nn (q := q) (d := d) s)) *
-        ((2 : ℝ) ^ (10 * (11 / 10000 * (s : ℝ))) * ∏ p : Fin q × Fin d, f1 (arc 512 (x (.inl p))) +
+      (2 : ℝ) ^ (-((19 : ℝ) / 1000 * nn (q := q) (d := d) s)) *
+        ((2 : ℝ) ^ (9 * (19 / 1000 * (s : ℝ))) * ∏ p : Fin q × Fin d, f1 (arc 512 (x (.inl p))) +
           ∏ p : Fin q × Fin d, f2 (arc 512 (x (.inl p)))) := by
   set pt := patOf x
   set n : ℝ := ((nn (q := q) (d := d) s : ℕ) : ℝ)
   have hn : n = ((q * d : ℕ) : ℝ) + s := by simp [n, nn]
-  have hsampR : (αq s pt : ℝ) * Su x < 11 / 10000 * n := by
+  have hsampR : (αq s pt : ℝ) * Su x < 19 / 1000 * n := by
     have : ((αq s pt * Uz pt : ℚ) : ℝ) < ((Δq * 2 ^ 20 * nn (q := q) (d := d) s : ℚ) : ℝ) := by
       exact_mod_cast hsamp
     push_cast at this
@@ -118,31 +118,31 @@ theorem dom (x : Co q d s → ZMod P)
     unfold Δq at this
     have h20 : (0 : ℝ) < 2 ^ 20 := by norm_num
     rw [mul_div_assoc', div_lt_iff₀ h20]; linarith
-  have hαcase : (Sv x ≤ 4988 / 10000 * n ∧ (αq s pt : ℝ) = 1) ∨
-      (4988 / 10000 * n < Sv x ∧ (αq s pt : ℝ) = 4988 / 10000 * n / Sv x) := by
+  have hαcase : (Sv x ≤ 4750 / 10000 * n ∧ (αq s pt : ℝ) = 1) ∨
+      (4750 / 10000 * n < Sv x ∧ (αq s pt : ℝ) = 4750 / 10000 * n / Sv x) := by
     rw [← Wz_patOf x]
     unfold αq Γq
     split_ifs with h
     · left
       refine ⟨?_, by norm_num⟩
-      have : ((Wz pt : ℚ) : ℝ) ≤ ((4988 / 10000 * 2 ^ 20 * nn (q := q) (d := d) s : ℚ) : ℝ) := by
+      have : ((Wz pt : ℚ) : ℝ) ≤ ((4750 / 10000 * 2 ^ 20 * nn (q := q) (d := d) s : ℚ) : ℝ) := by
         exact_mod_cast h
       push_cast at this
       rw [div_le_iff₀ (by norm_num)]; linarith
     · right
       push_neg at h
-      have : ((4988 / 10000 * 2 ^ 20 * nn (q := q) (d := d) s : ℚ) : ℝ) < ((Wz pt : ℚ) : ℝ) := by
+      have : ((4750 / 10000 * 2 ^ 20 * nn (q := q) (d := d) s : ℚ) : ℝ) < ((Wz pt : ℚ) : ℝ) := by
         exact_mod_cast h
       push_cast at this
       refine ⟨by rw [lt_div_iff₀ (by norm_num)]; linarith, ?_⟩
       push_cast
       field_simp
-      rfl
+      first | rfl | ring
   have hS0 : (0 : ℝ) ≤ ((q * d : ℕ) : ℝ) := Nat.cast_nonneg _
   have key := dom_real (s := s) n ((q * d : ℕ) : ℝ) (Su x) (Sv x) (αq s pt) hn hS0 (Nat.cast_nonneg _)
     hαcase hsampR
-  have hprod1 : (2 : ℝ) ^ (10 * (11 / 10000 * (s : ℝ))) * ∏ p : Fin q × Fin d, f1 (arc 512 (x (.inl p))) =
-      (2 : ℝ) ^ (10 * (11 / 10000 * (s : ℝ)) + 10 * (11 / 10000 * ((q * d : ℕ) : ℝ) - Su x)) := by
+  have hprod1 : (2 : ℝ) ^ (9 * (19 / 1000 * (s : ℝ))) * ∏ p : Fin q × Fin d, f1 (arc 512 (x (.inl p))) =
+      (2 : ℝ) ^ (9 * (19 / 1000 * (s : ℝ)) + 9 * (19 / 1000 * ((q * d : ℕ) : ℝ) - Su x)) := by
     unfold f1 Su
     rw [← rpow_sum_of_pos (by norm_num), ← rpow_add (by norm_num)]
     congr 1
@@ -150,7 +150,7 @@ theorem dom (x : Co q d s → ZMod P)
       nsmul_eq_mul]
     push_cast; ring
   have hprod2 : ∏ p : Fin q × Fin d, f2 (arc 512 (x (.inl p))) =
-      (2 : ℝ) ^ (10 * (11 / 4988 * Sv x - Su x)) := by
+      (2 : ℝ) ^ (9 * (1 / 25 * Sv x - Su x)) := by
     unfold f2 Su Sv
     rw [← rpow_sum_of_pos (by norm_num)]
     congr 1
@@ -159,11 +159,11 @@ theorem dom (x : Co q d s → ZMod P)
   rcases key with k | k
   · have := rpow_le_rpow_of_exponent_le (x := (2 : ℝ)) (by norm_num) k
     rw [add_assoc] at this
-    have h0 : (0 : ℝ) ≤ (2 : ℝ) ^ (-(11 / 10000 * n) + 10 * (11 / 4988 * Sv x - Su x)) := by positivity
+    have h0 : (0 : ℝ) ≤ (2 : ℝ) ^ (-(19 / 1000 * n) + 9 * (1 / 25 * Sv x - Su x)) := by positivity
     linarith
   · have := rpow_le_rpow_of_exponent_le (x := (2 : ℝ)) (by norm_num) k
-    have h0 : (0 : ℝ) ≤ (2 : ℝ) ^ (-(11 / 10000 * n) + (10 * (11 / 10000 * (s : ℝ)) +
-      10 * (11 / 10000 * ((q * d : ℕ) : ℝ) - Su x))) := by positivity
+    have h0 : (0 : ℝ) ≤ (2 : ℝ) ^ (-(19 / 1000 * n) + (9 * (19 / 1000 * (s : ℝ)) +
+      9 * (19 / 1000 * ((q * d : ℕ) : ℝ) - Su x))) := by positivity
     linarith
 
 /-! ## The phase moment -/

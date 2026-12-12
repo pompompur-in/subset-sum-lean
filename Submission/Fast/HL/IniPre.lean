@@ -6,7 +6,7 @@ import Submission.Fast.HL.PatTab
 
 `iniPreC` computes, from `n` (register 2000), the input array 2200 and `t` (register 2005):
 2201 `log₂ n`, 2202 `30 n`, 2203 `log₂ (30 n)`, 2204 `Σ a`, 2205 `d = 2^55 (log₂ n + 1)`, 2206 `q = n / d`,
-2207 `Cc d`, 2208 `M3 d`, 2209 `nPat q d`, 2210 `m = 2 (n / 2000)`, 2211 `h = n / 2000`, 2212 `h + 1`,
+2207 `Cc d`, 2208 `M3 d`, 2209 `nPat q d`, 2210 `m = 2 (n / 50)`, 2211 `h = n / 50`, 2212 `h + 1`,
 2213 `n - m`, 2214 `2^(n - m)`, the binomials (array 2250) and the balance table (array 1452).
 `iniPreC_den` gives `IniCtx` under the word-size facts `IniFit`.
 -/
@@ -19,12 +19,12 @@ namespace SS.Fast.Impl.HL
 def iniD (n : ℕ) : ℕ := 2 ^ 55 * (Nat.log2 n + 1)
 
 /-- `L' + k'` of the alias stage. -/
-def iniLk (n : ℕ) : ℕ := 47 * (2 * (n / 2000)) / 100 + (Nat.log2 n + 3)
+def iniLk (n : ℕ) : ℕ := 47 * (2 * (n / 50)) / 100 + (Nat.log2 n + 3)
 
 /-- The window part `W2`. -/
 def iniW2 (n t S : ℕ) : ℕ := (n * (30 * n) + 1) * (S + t + 2) + 2 ^ iniLk n
 
-/-- The word-size facts the init routine needs (numeric; for the numerics layer). -/
+/-- The word-size facts the init routine needs (numeric; for the numerics fork). -/
 structure IniFit (E : Env) (n t S : ℕ) : Prop where
   n64 : 64 ≤ n
   MM : 2 ^ (2 * n) < 2 ^ E.w
@@ -50,10 +50,10 @@ structure IniCtx (E : Env) (n t : ℕ) (a : ℕ → ℕ) (σ τ : St) : Prop whe
   d : τ.reg 2205 = iniD n
   q : τ.reg 2206 = n / iniD n
   np : τ.reg 2209 = nPat (n / iniD n) (iniD n)
-  m : τ.reg 2210 = 2 * (n / 2000)
-  h : τ.reg 2211 = n / 2000
-  h1 : τ.reg 2212 = n / 2000 + 1
-  bal : ∀ k ≤ n / 2000, τ.arr 1452 k = bal n (2 * (n / 2000)) (n / 2000) k
+  m : τ.reg 2210 = 2 * (n / 50)
+  h : τ.reg 2211 = n / 50
+  h1 : τ.reg 2212 = n / 50 + 1
+  bal : ∀ k ≤ n / 50, τ.arr 1452 k = bal n (2 * (n / 50)) (n / 50) k
   arr : ∀ b, b ≠ 1452 → b ≠ 2250 → τ.arr b = σ.arr b
   reg : ∀ y, y ∉ iniPreW → τ.reg y = σ.reg y
   pos : τ.pos = σ.pos
@@ -62,7 +62,7 @@ def iniEd : Ex := .bin .shl (.bin .add (.r 2201) (.k 1)) (.k 55)
 def iniEcc : Ex := .bin .add (.bin .shl iniEd (.k 26)) (.k 1)
 def iniB1 : List (ℕ × Ex) :=
   [(2205, iniEd), (2206, .bin .div (.r 2000) iniEd), (2207, iniEcc), (2208, .bin .mul iniEcc (.bin .mul iniEcc iniEcc))]
-def iniEh : Ex := .bin .div (.r 2000) (.k 2000)
+def iniEh : Ex := .bin .div (.r 2000) (.k 50)
 def iniEm : Ex := .bin .mul (.k 2) iniEh
 def iniEnm : Ex := .bin .sub (.r 2000) iniEm
 def iniB2 : List (ℕ × Ex) :=
@@ -120,14 +120,14 @@ theorem ini_B1_ev (σ : St) (n : ℕ) (hn : σ.reg 2000 = n) (hl : σ.reg 2201 =
   rw [ev_mul e3 (ev_mul e3 e3 (by omega)) (by unfold M3 at hM; exact hM)]; rfl
 
 /-- The values of the second block. -/
-theorem ini_B2_ev (σ : St) (n : ℕ) (hn : σ.reg 2000 = n) (hnw : 2 ^ n < 2 ^ E.w) (h2000 : 2000 < 2 ^ E.w) :
-    ev E σ iniEh = n / 2000 ∧ ev E σ iniEm = 2 * (n / 2000) ∧
-      ev E σ (.bin .add iniEh (.k 1)) = n / 2000 + 1 ∧ ev E σ iniEnm = n - 2 * (n / 2000) ∧
-      ev E σ (.bin .shl (.k 1) iniEnm) = 2 ^ (n - 2 * (n / 2000)) := by
+theorem ini_B2_ev (σ : St) (n : ℕ) (hn : σ.reg 2000 = n) (hnw : 2 ^ n < 2 ^ E.w) (h50 : 50 < 2 ^ E.w) :
+    ev E σ iniEh = n / 50 ∧ ev E σ iniEm = 2 * (n / 50) ∧
+      ev E σ (.bin .add iniEh (.k 1)) = n / 50 + 1 ∧ ev E σ iniEnm = n - 2 * (n / 50) ∧
+      ev E σ (.bin .shl (.k 1) iniEnm) = 2 ^ (n - 2 * (n / 50)) := by
   have hn' : n < 2 ^ E.w := lt_trans Nat.lt_two_pow_self hnw
-  have e1 : ev E σ iniEh = n / 2000 := ev_div (ev_r' hn hn') (ev_k h2000)
-  have e2 : ev E σ iniEm = 2 * (n / 2000) := ev_mul (ev_k (by omega)) e1 (by omega)
-  have e4 : ev E σ iniEnm = n - 2 * (n / 2000) := ev_sub (ev_r' hn hn') e2 (by omega) hn'
+  have e1 : ev E σ iniEh = n / 50 := ev_div (ev_r' hn hn') (ev_k h50)
+  have e2 : ev E σ iniEm = 2 * (n / 50) := ev_mul (ev_k (by omega)) e1 (by omega)
+  have e4 : ev E σ iniEnm = n - 2 * (n / 50) := ev_sub (ev_r' hn hn') e2 (by omega) hn'
   exact ⟨e1, e2, ev_add e1 (ev_k (by omega)) (by omega), e4, ini_ev_p2 e4 (ini_pow_lt (by omega) hnw)⟩
 
 end
@@ -137,7 +137,7 @@ variable {E : Env}
 
 def iniPreCost (n : ℕ) : ℕ :=
   (18 * n + 5) + (cc 30 + 3) + (18 * (30 * n) + 5) + (10 * n + 5) + iniCostL iniB1 + (7 * (n / iniD n) + 7) +
-    iniCostL iniB2 + (25 * (2 * (n / 2000)) + 10) + ((n / 2000 + 1) * (20 * (n - 2 * (n / 2000)) + 29) + 3)
+    iniCostL iniB2 + (25 * (2 * (n / 50)) + 10) + ((n / 50 + 1) * (20 * (n - 2 * (n / 50)) + 29) + 3)
 
 theorem ini_30n {n : ℕ} (h : 64 ≤ n) : 30 * n ≤ n ^ 6 := by
   have : 30 ≤ n ^ 5 := le_trans (by norm_num) (Nat.pow_le_pow_left h 5)
@@ -153,7 +153,7 @@ theorem iniPreC_den (σ : St) (n t : ℕ) (a : ℕ → ℕ) (hn : σ.reg 2000 = 
   have h30 : 30 * n < 2 ^ E.w := lt_of_le_of_lt (ini_30n hn64) F.n6
   have hnw : n < 2 ^ E.w := by omega
   have h2n : 2 ^ n < 2 ^ E.w := ini_pow_lt (by omega) F.MM
-  have h2000 : 2000 < 2 ^ E.w := lt_of_lt_of_le (show 2000 < 2 ^ 11 by norm_num)
+  have h50 : 50 < 2 ^ E.w := lt_of_lt_of_le (show 50 < 2 ^ 11 by norm_num)
     (Nat.pow_le_pow_right (by norm_num) (by omega))
   have h55 : 55 < 2 ^ E.w := by omega
   have hS : ∑ j ∈ Finset.range n, a j < 2 ^ E.w := by
@@ -207,25 +207,25 @@ theorem iniPreC_den (σ : St) (n t : ℕ) (a : ℕ → ℕ) (hn : σ.reg 2000 = 
   -- 7. h, m, h + 1, n - m, 2^(n - m)
   have hn6 : τ6.reg 2000 = n := by
     rw [g6 _ (by decide) (by decide), g5 _ (by decide), hn4]
-  obtain ⟨w1, w2, w3, w4, w5⟩ := ini_B2_ev (E := E) τ6 n hn6 h2n h2000
+  obtain ⟨w1, w2, w3, w4, w5⟩ := ini_B2_ev (E := E) τ6 n hn6 h2n h50
   have ok2 : iniOkL (iniB2.map Prod.fst) iniB2 = true := by decide
   have d7 := iniAsgL_den (E := E) τ6 (iniB2.map Prod.fst) iniB2 τ6 (iniOkL_mem ok2) (fun _ _ => rfl)
     (fun p hp => List.mem_map_of_mem hp)
   set τ7 := iniSetL E τ6 τ6 iniB2
   have nd2 : (iniB2.map Prod.fst).Nodup := by decide
-  have r7h : τ7.reg 2211 = n / 2000 := by
+  have r7h : τ7.reg 2211 = n / 50 := by
     rw [iniSetL_lookup τ6 2211 _ iniB2 τ6 nd2 rfl, w1, Nat.mod_eq_of_lt (by omega)]
-  have r7m : τ7.reg 2210 = 2 * (n / 2000) := by
+  have r7m : τ7.reg 2210 = 2 * (n / 50) := by
     rw [iniSetL_lookup τ6 2210 _ iniB2 τ6 nd2 rfl, w2, Nat.mod_eq_of_lt (by omega)]
-  have r7h1 : τ7.reg 2212 = n / 2000 + 1 := by
+  have r7h1 : τ7.reg 2212 = n / 50 + 1 := by
     rw [iniSetL_lookup τ6 2212 _ iniB2 τ6 nd2 rfl, w3, Nat.mod_eq_of_lt (by omega)]
-  have r7nm : τ7.reg 2213 = n - 2 * (n / 2000) := by
+  have r7nm : τ7.reg 2213 = n - 2 * (n / 50) := by
     rw [iniSetL_lookup τ6 2213 _ iniB2 τ6 nd2 rfl, w4, Nat.mod_eq_of_lt (by omega)]
-  have r7p : τ7.reg 2214 = 2 ^ (n - 2 * (n / 2000)) := by
+  have r7p : τ7.reg 2214 = 2 ^ (n - 2 * (n / 50)) := by
     rw [iniSetL_lookup τ6 2214 _ iniB2 τ6 nd2 rfl, w5, Nat.mod_eq_of_lt (ini_pow_lt (by omega) h2n)]
   have g7 : ∀ y, y ∉ iniB2.map Prod.fst → τ7.reg y = τ6.reg y := fun y hy => iniSetL_out τ6 y iniB2 τ6 hy
   -- 8. binomials
-  set m := 2 * (n / 2000)
+  set m := 2 * (n / 50)
   have hmn : m ≤ n := by omega
   have hmw : 2 ^ m * (m + 1) < 2 ^ E.w := by
     have h1 : m + 1 ≤ 2 ^ m := Nat.lt_two_pow_self
@@ -241,7 +241,7 @@ theorem iniPreC_den (σ : St) (n t : ℕ) (a : ℕ → ℕ) (hn : σ.reg 2000 = 
     have : 4 ^ (n - m) * 2 ^ m = 2 ^ (2 * (n - m) + m) := by
       rw [show (4 : ℕ) = 2 ^ 2 by rfl, ← pow_mul, ← pow_add]
     rw [this]; exact ini_pow_lt (by omega) F.MM
-  obtain ⟨τ9, c9, d9, k9, b9, o9, g9, p9⟩ := iniBalC_den (E := E) τ8 n m (n / 2000)
+  obtain ⟨τ9, c9, d9, k9, b9, o9, g9, p9⟩ := iniBalC_den (E := E) τ8 n m (n / 50)
     (by rw [g8 _ (by decide), r7m]) (by rw [g8 _ (by decide), r7h]) (by rw [g8 _ (by decide), r7h1])
     (by rw [g8 _ (by decide), r7nm]) (by rw [g8 _ (by decide), r7p]) b8 (by omega) hbw (by omega) hAm
   -- the whole
@@ -250,7 +250,7 @@ theorem iniPreC_den (σ : St) (n t : ℕ) (a : ℕ → ℕ) (hn : σ.reg 2000 = 
     den_seq d1 (den_seq d2 (den_seq d3 (den_seq d4 (den_seq d5 (den_seq d6 (den_seq d7 (den_seq d8 d9)))))))
   refine ⟨τ9, _, hd, ?_, ?_⟩
   · unfold iniPreCost
-    generalize (n / 2000 + 1) * (20 * (n - m) + 29) = X at k9 ⊢
+    generalize (n / 50 + 1) * (20 * (n - m) + 29) = X at k9 ⊢
     omega
   -- frames
   have G : ∀ y, y ∉ iniPreW → τ9.reg y = σ.reg y := by

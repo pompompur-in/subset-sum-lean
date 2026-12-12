@@ -2,9 +2,9 @@ import Submission.Fast.Numbers.TimeGen
 import Submission.Fast.Numbers.NkTop
 
 /-!
-# The time bound at parameter record `nkK n b`
+# The time bound at Fork K's parameter record `nkK n b`
 
-`nkK n b` fixes `L = log₂ n + 6`, `F = 2L`, `Kb = n`, `Lc = 2n + 1`, `HB = 2^(⌊0.4999n⌋+3)`, `W1 = 2n`,
+`nkK n b` fixes `L = log₂ n + 6`, `F = 2L`, `Kb = n`, `Lc = 2n + 1`, `HB = 2^(⌊0.494n⌋+3)`, `W1 = 2n`,
 `W2 = nkW2 n b`, `Lc2 = n`, `R = nkR n`, `Fmax = Ntr·cap`; with `Z = nkZ n` and `R0 = nkR0 n`. Only `W2`
 depends on `b`, and `W2` does not enter the cost, so the per-target bound is a function of `n` alone.
 -/
@@ -36,14 +36,14 @@ theorem tm_nkZ : tmN nkZ tmAC :=
 
 theorem tm_tgNk : tmN tmTgNk (tmAC + e45) := by
   have hHB : tmN nkHB tmAC := by
-    have := tmN_two_pow_lin (fun n => 4999 * n / 10000 + 3) 10000 4999 0 30000 (by norm_num) (fun n => by omega)
+    have := tmN_two_pow_lin (fun n => 4940 * n / 10000 + 3) 10000 4940 0 30000 (by norm_num) (fun n => by omega)
     exact tmN_le (by unfold tmAC; norm_num) (tmN_mono (fun n => le_refl _) this)
   have hL : tmN nkL 0 := tmN_mono (fun n => by unfold nkL; omega) (tmN_lin 2 0)
   exact tm_tgG hL tmN_id (tmN_lin 2 1) hHB tmN_id tm_Rt tm_Fmax (tm_CoutZ tm_nkZ)
 
-/-- **The time bound at parameters**: `BigO (tmTG B N0 Ci tmTgNk nkR0) 0.49995`. -/
-theorem tm_bigO_nk (B N0 : ℕ) (Ci : ℕ → ℕ) (hCi : tmN Ci (4999 / 10000)) :
-    BigOSpeedrun.SubsetSum.BigO (tmTG B N0 Ci tmTgNk nkR0) (49995 / 100000) :=
+/-- **The time bound at Fork K's parameters**: `BigO (tmTG B N0 Ci tmTgNk nkR0) 0.4941`. -/
+theorem tm_bigO_nk (B N0 : ℕ) (Ci : ℕ → ℕ) (hCi : tmN Ci (4940 / 10000)) :
+    BigOSpeedrun.SubsetSum.BigO (tmTG B N0 Ci tmTgNk nkR0) (4941 / 10000) :=
   tm_bigO_gen B N0 Ci tmTgNk nkR0 hCi tm_tgNk tm_R0
 
 end SS.Fast.Numbers

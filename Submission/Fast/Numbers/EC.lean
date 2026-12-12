@@ -43,22 +43,22 @@ theorem card_Co_par (n : ℕ) : Fintype.card (Co (par n).q (par n).d (par n).s) 
 theorem card_LI (q d : ℕ) : Fintype.card (LI q d) = Fintype.card (Pat q d) * (Rmax d * (q * d)) := by
   simp only [LI, Fintype.card_prod, Fintype.card_fin]
 
-theorem Nc_le (n : ℕ) : ((par n).Nc : ℝ) ≤ 2 * X (4873 / 10000) n := by
+theorem Nc_le (n : ℕ) : ((par n).Nc : ℝ) ≤ 2 * X (4930 / 10000) n := by
   rw [par_Nc]; push_cast
   rw [pow_succ, mul_comm]
   refine mul_le_mul_of_nonneg_left (two_pow_le_X ?_) (by norm_num)
-  have : ((4873 * n / 10000 : ℕ) : ℝ) ≤ 4873 * n / 10000 := by
+  have : ((4930 * n / 10000 : ℕ) : ℝ) ≤ 4930 * n / 10000 := by
     rw [le_div_iff₀ (by norm_num)]
-    have := Nat.div_mul_le_self (4873 * n) 10000
+    have := Nat.div_mul_le_self (4930 * n) 10000
     exact_mod_cast this
   linarith
 
-theorem Nc_ge (n : ℕ) : X (4873 / 10000) n ≤ ((par n).Nc : ℝ) := by
+theorem Nc_ge (n : ℕ) : X (4930 / 10000) n ≤ ((par n).Nc : ℝ) := by
   rw [par_Nc]; push_cast
   rw [X_natpow]; unfold X
   refine Real.rpow_le_rpow_of_exponent_le (by norm_num) ?_
-  have := Nat.lt_div_mul_add (a := 4873 * n) (show 0 < 10000 by norm_num)
-  have h : (4873 * n : ℝ) < ((4873 * n / 10000 : ℕ) : ℝ) * 10000 + 10000 := by exact_mod_cast this
+  have := Nat.lt_div_mul_add (a := 4930 * n) (show 0 < 10000 by norm_num)
+  have h : (4930 * n : ℝ) < ((4930 * n / 10000 : ℕ) : ℝ) * 10000 + 10000 := by exact_mod_cast this
   push_cast; linarith
 
 theorem Nc_pos (n : ℕ) : (0 : ℝ) < (par n).Nc := by rw [par_Nc]; positivity
@@ -67,7 +67,7 @@ theorem Nc_pos (n : ℕ) : (0 : ℝ) < (par n).Nc := by rw [par_Nc]; positivity
 
 noncomputable def U1 (n : ℕ) : ℝ :=
   (n + X (e45) n * ((2 : ℝ) ^ (2 * E55) * (n : ℝ) ^ (2 * E55)) * n +
-    X (e45) n * (2 * X (4873 / 10000) n)) * X (-1) n
+    X (e45) n * (2 * X (4930 / 10000) n)) * X (-1) n
 
 theorem T1_le (n : ℕ) (hn : n ≠ 0) :
     1 - (1 - (1 / 2 : ℝ) ^ (par n).Kc) ^ (Fintype.card (Co (par n).q (par n).d (par n).s) +
@@ -94,18 +94,18 @@ theorem T1_le (n : ℕ) (hn : n ≠ 0) :
       (by positivity)) (mul_nonneg (Nat.cast_nonneg _) (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)))
       (X_pos _ _).le
   have h2 : (Fintype.card (Pat (par n).q (par n).d) : ℝ) * (par n).Nc ≤
-      X (e45) n * (2 * X (4873 / 10000) n) :=
+      X (e45) n * (2 * X (4930 / 10000) n) :=
     mul_le_mul hP (Nc_le n) (by positivity) (X_pos _ _).le
   linarith
 
 theorem bd_U1 : Bd U1 (1 + 2 ^ (2 * E55) + 2) (1 + (2 * E55 + 1)) (max (max 0 (e45))
-    (e45 + 4873 / 10000) + -1) := by
+    (e45 + 4930 / 10000) + -1) := by
   have a1 : Bd (fun n => (n : ℝ)) 1 1 0 := by simpa using bd_pow 1
   have a2 : Bd (fun n => X (e45) n * ((2 : ℝ) ^ (2 * E55) * (n : ℝ) ^ (2 * E55)) * n)
       (1 * (2 ^ (2 * E55) * 1) * 1) (0 + (0 + 2 * E55) + 1) (e45 + (0 + 0) + 0) :=
     ((bd_X _).mul ((bd_const ((2 : ℝ) ^ (2 * E55)) (by positivity)).mul (bd_pow _))).mul a1
-  have a3 : Bd (fun n => X (e45) n * (2 * X (4873 / 10000) n)) (1 * (2 * 1)) (0 + (0 + 0))
-      (e45 + (0 + 4873 / 10000)) := (bd_X _).mul ((bd_const 2 (by norm_num)).mul (bd_X _))
+  have a3 : Bd (fun n => X (e45) n * (2 * X (4930 / 10000) n)) (1 * (2 * 1)) (0 + (0 + 0))
+      (e45 + (0 + 4930 / 10000)) := (bd_X _).mul ((bd_const 2 (by norm_num)).mul (bd_X _))
   have := ((a1.add a2).add a3).mul (bd_X (-1))
   refine (this.weaken ?_ ?_ ?_)
   · simp
@@ -116,7 +116,7 @@ theorem small_U1 : Small U1 := by
   refine bd_U1.small ?_
   have h := e45_le
   have h0 := e45_pos
-  have : max (max 0 (e45)) (e45 + 4873 / 10000) < 1 :=
+  have : max (max 0 (e45)) (e45 + 4930 / 10000) < 1 :=
     max_lt (max_lt (by norm_num) (by linarith)) (by linarith)
   linarith
 
@@ -172,8 +172,8 @@ noncomputable def U2 (n : ℕ) : ℝ := 192 * X (-(1 / 2 ^ 20)) n
 
 noncomputable def U3 (n : ℕ) : ℝ :=
   128 * X (e45) n * (X (e45) n * X (1 / 2 ^ 20) n * 2 *
-    X (4 / 2 ^ 20 + 1 / 2 ^ 55) n * X (-(11 / 10000)) n * (2 * ((2 : ℝ) ^ (1 * E55) * (n : ℝ) ^ (1 * E55))) *
-    X (2000 / 4096) n * ((2 : ℝ) ^ (2 * E55) * (n : ℝ) ^ (2 * E55)) * X (-(4873 / 10000)) n)
+    X (4 / 2 ^ 20 + 1 / 2 ^ 55) n * X (-(19 / 1000)) n * (2 * ((2 : ℝ) ^ (1 * E55) * (n : ℝ) ^ (1 * E55))) *
+    X (2092 / 4096) n * ((2 : ℝ) ^ (2 * E55) * (n : ℝ) ^ (2 * E55)) * X (-(4930 / 10000)) n)
 
 noncomputable def U4 (n : ℕ) : ℝ := 128 * (X 2 n * (n * X (-3) n))
 
@@ -185,9 +185,9 @@ noncomputable def T3 (n : ℕ) : ℝ :=
     2 * (Fintype.card (Pat (par n).q (par n).d) : ℝ) *
         (Fintype.card (Pat (par n).q (par n).d) * (2 : ℝ) ^ ((εq : ℝ) * nn (q := (par n).q) (d := (par n).d) (par n).s) * 2 *
           (2 : ℝ) ^ (4 * (εq : ℝ) * (par n).q * (par n).d + (par n).q) *
-          (2 : ℝ) ^ (-((11 : ℝ) / 10000 * nn (q := (par n).q) (d := (par n).d) (par n).s)) *
-          ((2 : ℝ) ^ (10 * (11 / 10000 * ((par n).s : ℝ))) + 1) *
-          ((2 : ℝ) ^ ((2000 : ℝ) / 4096)) ^ ((par n).q * (par n).d) * 4 ^ (par n).s / (par n).Nc)
+          (2 : ℝ) ^ (-((19 : ℝ) / 1000 * nn (q := (par n).q) (d := (par n).d) (par n).s)) *
+          ((2 : ℝ) ^ (9 * (19 / 1000 * ((par n).s : ℝ))) + 1) *
+          ((2 : ℝ) ^ ((2092 : ℝ) / 4096)) ^ ((par n).q * (par n).d) * 4 ^ (par n).s / (par n).Nc)
 
 noncomputable def T4 (n : ℕ) : ℝ :=
     2 * (4 ^ ((par n).q * (par n).d + (par n).s) * ((par n).q *
@@ -209,25 +209,25 @@ theorem t3_le (n : ℕ) (hn : n ≠ 0) : T3 n * 64 ≤ U3 n := by
     rw [e]
     have : ((par n).q : ℝ) ≤ n / 2 ^ 55 := by rw [le_div_iff₀ (by positivity)]; exact this
     nlinarith
-  have f3 : (2 : ℝ) ^ (-((11 : ℝ) / 10000 * n)) = X (-(11 / 10000)) n := by unfold X; ring_nf
-  have f4 : (2 : ℝ) ^ (10 * (11 / 10000 * ((par n).s : ℝ))) + 1 ≤
+  have f3 : (2 : ℝ) ^ (-((19 : ℝ) / 1000 * n)) = X (-(19 / 1000)) n := by unfold X; ring_nf
+  have f4 : (2 : ℝ) ^ (9 * (19 / 1000 * ((par n).s : ℝ))) + 1 ≤
       2 * ((2 : ℝ) ^ (1 * E55) * (n : ℝ) ^ (1 * E55)) := by
-    have h1 : (2 : ℝ) ^ (10 * (11 / 10000 * ((par n).s : ℝ))) ≤ (2 : ℝ) ^ (1 * (par n).d) := by
+    have h1 : (2 : ℝ) ^ (9 * (19 / 1000 * ((par n).s : ℝ))) ≤ (2 : ℝ) ^ (1 * (par n).d) := by
       rw [X_natpow]; refine Real.rpow_le_rpow_of_exponent_le (by norm_num) ?_; push_cast; linarith
     have h2 : (1 : ℝ) ≤ (2 : ℝ) ^ (1 * (par n).d) := one_le_pow₀ (by norm_num)
     have h3 := two_pow_kd n hn 1
     generalize (2 : ℝ) ^ (1 * (par n).d) = Y at h1 h2 h3
     generalize (2 : ℝ) ^ (1 * E55) * (n : ℝ) ^ (1 * E55) = Z at h3 ⊢
-    generalize (2 : ℝ) ^ (10 * (11 / 10000 * ((par n).s : ℝ))) = W at h1 ⊢
+    generalize (2 : ℝ) ^ (9 * (19 / 1000 * ((par n).s : ℝ))) = W at h1 ⊢
     linarith
-  have f5 : ((2 : ℝ) ^ ((2000 : ℝ) / 4096)) ^ ((par n).q * (par n).d) ≤ X (2000 / 4096) n := by
+  have f5 : ((2 : ℝ) ^ ((2092 : ℝ) / 4096)) ^ ((par n).q * (par n).d) ≤ X (2092 / 4096) n := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]; unfold X
     refine Real.rpow_le_rpow_of_exponent_le (by norm_num) ?_; push_cast; nlinarith
   have f6 : (4 : ℝ) ^ (par n).s ≤ (2 : ℝ) ^ (2 * E55) * (n : ℝ) ^ (2 * E55) := by
     refine le_trans ?_ (two_pow_kd n hn 2)
     rw [pow_mul, show (2 : ℝ) ^ 2 = 4 by norm_num]
     exact pow_le_pow_right₀ (by norm_num) (s_lt n).le
-  have f7 : 1 / ((par n).Nc : ℝ) ≤ X (-(4873 / 10000)) n := by
+  have f7 : 1 / ((par n).Nc : ℝ) ≤ X (-(4930 / 10000)) n := by
     rw [X_neg]; exact one_div_le_one_div_of_le (X_pos _ _) (Nc_ge n)
   unfold U3
   rw [f1, f3, div_eq_mul_one_div _ ((par n).Nc : ℝ)]
@@ -236,7 +236,7 @@ theorem t3_le (n : ℕ) (hn : n ≠ 0) : T3 n * 64 ≤ U3 n := by
   have k1 := mul_le_mul hP (le_refl (X (1 / 2 ^ 20) n)) (X_pos _ _).le (X_pos _ _).le
   have k2 := mul_le_mul (mul_le_mul_of_nonneg_right k1 (by norm_num : (0:ℝ) ≤ 2)) f2 (by positivity)
     (by positivity)
-  have k3 := mul_le_mul_of_nonneg_right k2 (X_pos (-(11 / 10000)) n).le
+  have k3 := mul_le_mul_of_nonneg_right k2 (X_pos (-(19 / 1000)) n).le
   have k4 := mul_le_mul k3 f4 (by positivity) (by positivity)
   have k5 := mul_le_mul k4 f5 (by positivity) (by positivity)
   have k6 := mul_le_mul k5 f6 (by positivity) (by positivity)
@@ -245,8 +245,8 @@ theorem t3_le (n : ℕ) (hn : n ≠ 0) : T3 n * 64 ≤ U3 n := by
     (by norm_num : (0 : ℝ) ≤ 128)
   calc _ = 128 * (↑(Fintype.card (Pat (par n).q (par n).d)) *
         (↑(Fintype.card (Pat (par n).q (par n).d)) * X (1 / 2 ^ 20) n * 2 *
-          2 ^ (4 * (1 / 2 ^ 20 : ℝ) * ↑(par n).q * ↑(par n).d + ↑(par n).q) * X (-(11 / 10000)) n *
-          (2 ^ (10 * (11 / 10000 * ((par n).s : ℝ))) + 1) * (2 ^ ((2000 : ℝ) / 4096)) ^ ((par n).q * (par n).d) *
+          2 ^ (4 * (1 / 2 ^ 20 : ℝ) * ↑(par n).q * ↑(par n).d + ↑(par n).q) * X (-(19 / 1000)) n *
+          (2 ^ (9 * (19 / 1000 * ((par n).s : ℝ))) + 1) * (2 ^ ((2092 : ℝ) / 4096)) ^ ((par n).q * (par n).d) *
           4 ^ (par n).s * (1 / ↑(par n).Nc))) := by ring
     _ ≤ _ := k8
     _ = _ := by ring
@@ -271,9 +271,9 @@ theorem ecBound_le (n : ℕ) (hn : n ≠ 0) : ecBound (par n) (1 / 8) ≤ U1 n +
       Real.exp (-((2 : ℝ) ^ ((εq : ℝ) * (par n).d) / 2))))) = T4 n from rfl, show (2 * (Fintype.card (Pat (par n).q (par n).d) : ℝ) *
         (Fintype.card (Pat (par n).q (par n).d) * (2 : ℝ) ^ ((εq : ℝ) * nn (q := (par n).q) (d := (par n).d) (par n).s) * 2 *
           (2 : ℝ) ^ (4 * (εq : ℝ) * (par n).q * (par n).d + (par n).q) *
-          (2 : ℝ) ^ (-((11 : ℝ) / 10000 * nn (q := (par n).q) (d := (par n).d) (par n).s)) *
-          ((2 : ℝ) ^ (10 * (11 / 10000 * ((par n).s : ℝ))) + 1) *
-          ((2 : ℝ) ^ ((2000 : ℝ) / 4096)) ^ ((par n).q * (par n).d) * 4 ^ (par n).s / (par n).Nc)) = T3 n from rfl]
+          (2 : ℝ) ^ (-((19 : ℝ) / 1000 * nn (q := (par n).q) (d := (par n).d) (par n).s)) *
+          ((2 : ℝ) ^ (9 * (19 / 1000 * ((par n).s : ℝ))) + 1) *
+          ((2 : ℝ) ^ ((2092 : ℝ) / 4096)) ^ ((par n).q * (par n).d) * 4 ^ (par n).s / (par n).Nc)) = T3 n from rfl]
   refine add_le_add (T1_le n hn) ?_
   have hden : ((1 : ℝ) / 4 - 1 / 8) ^ 2 = 1 / 64 := by norm_num
   rw [hden, t2_eq]
@@ -295,14 +295,14 @@ theorem bd_U2 : Bd U2 192 0 (-(1 / 2 ^ 20)) := by
 
 theorem bd_U3 : Bd U3 (128 * 1 * (1 * 1 * 2 * 1 * 1 * (2 * (2 ^ (1 * E55) * 1)) * 1 * (2 ^ (2 * E55) * 1) * 1))
     (0 + 0 + (0 + 0 + 0 + 0 + 0 + (0 + (0 + 1 * E55)) + 0 + (0 + 2 * E55) + 0))
-    (0 + e45 + (e45 + 1 / 2 ^ 20 + 0 + (4 / 2 ^ 20 + 1 / 2 ^ 55) + -(11 / 10000) + (0 + (0 + 0)) + 2000 / 4096 +
-      (0 + 0) + -(4873 / 10000))) := by
+    (0 + e45 + (e45 + 1 / 2 ^ 20 + 0 + (4 / 2 ^ 20 + 1 / 2 ^ 55) + -(19 / 1000) + (0 + (0 + 0)) + 2092 / 4096 +
+      (0 + 0) + -(4930 / 10000))) := by
   have c2 := bd_const (2 : ℝ) (by norm_num)
   have p1 := (bd_const ((2 : ℝ) ^ (1 * E55)) (by positivity)).mul (bd_pow (1 * E55))
   have p2 := (bd_const ((2 : ℝ) ^ (2 * E55)) (by positivity)).mul (bd_pow (2 * E55))
   exact ((bd_const (128 : ℝ) (by norm_num)).mul (bd_X e45)).mul
     (((((((((bd_X e45).mul (bd_X (1 / 2 ^ 20))).mul c2).mul (bd_X (4 / 2 ^ 20 + 1 / 2 ^ 55))).mul
-      (bd_X (-(11 / 10000)))).mul (c2.mul p1)).mul (bd_X (2000 / 4096))).mul p2).mul (bd_X (-(4873 / 10000))))
+      (bd_X (-(19 / 1000)))).mul (c2.mul p1)).mul (bd_X (2092 / 4096))).mul p2).mul (bd_X (-(4930 / 10000))))
 
 theorem bd_U4 : Bd U4 (128 * (1 * (1 * 1))) (0 + (0 + (1 + 0))) (0 + (2 + (0 + -3))) := by
   have a1 : Bd (fun n => (n : ℝ)) 1 1 0 := by simpa using bd_pow 1
@@ -316,7 +316,7 @@ theorem bd_UEC : ∃ C K, Bd UEC C K (-(1 / 2 ^ 20)) := by
   refine ⟨_, _, h.weaken le_rfl le_rfl ?_⟩
   have h1 : e45 ≤ 1 / 2 ^ 40 := by rw [e45_eq]; norm_num
   have h2 := e45_pos
-  have hm : max (max 0 e45) (e45 + 4873 / 10000) ≤ 1 / 2 :=
+  have hm : max (max 0 e45) (e45 + 4930 / 10000) ≤ 1 / 2 :=
     max_le (max_le (by norm_num) (by linarith)) (by linarith)
   refine max_le (by linarith) (max_le (max_le le_rfl ?_) ?_)
   · norm_num; linarith

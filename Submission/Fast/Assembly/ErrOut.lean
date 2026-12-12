@@ -4,12 +4,12 @@ import Submission.Fast.Numbers.Hyp
 import Submission.Fast.Det.OutM
 
 /-!
-# The checksum output's accuracy
+# The checksum output's accuracy (Fork M)
 
 `er_hout`: the machine's checksum output `spOutC` meets `full_err_low`'s `hout` with any `η` that bounds
 `out_err`'s right side.  `er_acc`: at the fixed-point precision `F = L = erL n = 5n/2` that bound is `≤ 1/8`
 at `par n` (for `2^100 ≤ n`).  At the low precision `F = 2(log n + 6)`, `L = log n + 6` it is far above `1/8`,
-since `MM = 2^(2n)` and `2^n/P ≈ 2^(0.4997 n)` multiply the per-term rounding error.
+since `MM = 2^(2n)` and `2^n/P ≈ 2^(0.4875 n)` multiply the per-term rounding error.
 -/
 
 open Finset SS.Prob SS.Prob.Prog SS.Fast SS.Fast.Checksum SS.Fast.Det SS.Fast.Impl.HL
@@ -30,11 +30,11 @@ theorem er_Mc (n : ℕ) (hn : 2 ^ 20 ≤ n) (P : ℕ) [NeZero P]
   -- the cap
   have hα0 := αq_nonneg (s := (par n).s) pt
   have hα1 := αq_le_one (s := (par n).s) pt
-  have hU : -((Uz pt : ℝ)) ≤ 567045 * (par n).d * (par n).q := by
-    have : -(Uz pt) ≤ 567045 * (par n).d * (par n).q := by
+  have hU : -((Uz pt : ℝ)) ≤ 545000 * (par n).d * (par n).q := by
+    have : -(Uz pt) ≤ 545000 * (par n).d * (par n).q := by
       unfold Uz TD TA TE
       rw [← sum_add_distrib, ← sum_sub_distrib]
-      have : ∑ j, (SD pt j - (SA pt j + SE pt j)) ≤ ∑ _j : Fin (par n).q, (567045 * (par n).d : ℤ) :=
+      have : ∑ j, (SD pt j - (SA pt j + SE pt j)) ≤ ∑ _j : Fin (par n).q, (545000 * (par n).d : ℤ) :=
         sum_le_sum fun j _ => by have := ht j; linarith
       rw [sum_const, card_univ, Fintype.card_fin] at this
       simp only [nsmul_eq_mul] at this
@@ -45,17 +45,17 @@ theorem er_Mc (n : ℕ) (hn : 2 ^ 20 ≤ n) (P : ℕ) [NeZero P]
   have hqd := qd_le n
   have hqdR : ((par n).q : ℝ) * (par n).d ≤ n := by exact_mod_cast hqd
   have hq := q_le n
-  have hαU : -((αq (par n).s pt : ℝ) * (Uz pt : ℝ) / 2 ^ 20) ≤ 567045 / 2 ^ 20 * n := by
+  have hαU : -((αq (par n).s pt : ℝ) * (Uz pt : ℝ) / 2 ^ 20) ≤ 545000 / 2 ^ 20 * n := by
     have ha0 : (0 : ℝ) ≤ αq (par n).s pt := by exact_mod_cast hα0
     have ha1 : (αq (par n).s pt : ℝ) ≤ 1 := by exact_mod_cast hα1
     rcases le_or_gt 0 (Uz pt : ℝ) with h | h
     · have : 0 ≤ (αq (par n).s pt : ℝ) * (Uz pt : ℝ) := mul_nonneg ha0 h
       have : (0 : ℝ) ≤ n := by linarith
-      have : 0 ≤ 567045 / 2 ^ 20 * (n : ℝ) := by positivity
+      have : 0 ≤ 545000 / 2 ^ 20 * (n : ℝ) := by positivity
       have : (0 : ℝ) ≤ (αq (par n).s pt : ℝ) * (Uz pt : ℝ) / 2 ^ 20 := by positivity
       linarith
     · have h2 : -((αq (par n).s pt : ℝ) * (Uz pt : ℝ)) ≤ -(Uz pt : ℝ) := by nlinarith
-      have h3 : -(Uz pt : ℝ) ≤ 567045 * n := by nlinarith
+      have h3 : -(Uz pt : ℝ) ≤ 545000 * n := by nlinarith
       have : -((αq (par n).s pt : ℝ) * (Uz pt : ℝ) / 2 ^ 20) = -((αq (par n).s pt : ℝ) * (Uz pt : ℝ)) / 2 ^ 20 := by
         ring
       rw [this, div_le_iff₀ (by norm_num)]; nlinarith
@@ -66,30 +66,30 @@ theorem er_Mc (n : ℕ) (hn : 2 ^ 20 ≤ n) (P : ℕ) [NeZero P]
     unfold capM
     rw [nn_par, εq_real]
     have hexp : -((αq (par n).s pt : ℝ) * (Uz pt : ℝ) / 2 ^ 20) + 4 * ((εq : ℚ) : ℝ) * (par n).q * (par n).d +
-        (par n).q ≤ 567045 / 2 ^ 20 * n + 4 / 2 ^ 20 * n + 1 / 2 ^ 20 * n := by
+        (par n).q ≤ 545000 / 2 ^ 20 * n + 4 / 2 ^ 20 * n + 1 / 2 ^ 20 * n := by
       rw [εq_real]
       have : (0 : ℝ) ≤ (par n).q := Nat.cast_nonneg _
       nlinarith
-    have hP2 : (2 : ℝ) * P ≤ 2 ^ ((501 / 1000 : ℝ) * n + 2) := by
-      have : (ηq : ℝ) = 501 / 1000 := by norm_num [ηq]
+    have hP2 : (2 : ℝ) * P ≤ 2 ^ ((513 / 1000 : ℝ) * n + 2) := by
+      have : (ηq : ℝ) = 513 / 1000 := by norm_num [ηq]
       rw [this] at hP
       rw [Real.rpow_add (by norm_num), Real.rpow_two]
-      have h2 : (2 : ℝ) ^ ((501 / 1000 : ℝ) * n + 1) = 2 ^ ((501 / 1000 : ℝ) * n) * 2 := by
+      have h2 : (2 : ℝ) ^ ((513 / 1000 : ℝ) * n + 1) = 2 ^ ((513 / 1000 : ℝ) * n) * 2 := by
         rw [Real.rpow_add (by norm_num), Real.rpow_one]
       rw [h2] at hP; nlinarith
     have hE : (2 : ℝ) ^ (-((αq (par n).s pt : ℝ) * (Uz pt : ℝ) / 2 ^ 20) + 4 * ((εq : ℚ) : ℝ) * (par n).q *
-        (par n).d + (par n).q) ≤ 2 ^ (567045 / 2 ^ 20 * (n : ℝ) + 4 / 2 ^ 20 * n + 1 / 2 ^ 20 * n) :=
+        (par n).d + (par n).q) ≤ 2 ^ (545000 / 2 ^ 20 * (n : ℝ) + 4 / 2 ^ 20 * n + 1 / 2 ^ 20 * n) :=
       Real.rpow_le_rpow_of_exponent_le (by norm_num) hexp
     have hε : (2 : ℝ) ^ (1 / 2 ^ 20 * (n : ℝ)) = (2 : ℝ) ^ (1 / 2 ^ 20 * (n : ℝ)) := rfl
     calc (Fintype.card (Pat (par n).q (par n).d) : ℝ) * (2 : ℝ) ^ (1 / 2 ^ 20 * (n : ℝ)) *
           (2 * P * 2 ^ (-((αq (par n).s pt : ℝ) * (Uz pt : ℝ) / 2 ^ 20) + 4 * (1 / 2 ^ 20) * (par n).q *
             (par n).d + (par n).q))
         ≤ (2 : ℝ) ^ (e45 * n) * (2 : ℝ) ^ (1 / 2 ^ 20 * (n : ℝ)) *
-          (2 ^ ((501 / 1000 : ℝ) * n + 2) * 2 ^ (567045 / 2 ^ 20 * (n : ℝ) + 4 / 2 ^ 20 * n + 1 / 2 ^ 20 * n)) := by
+          (2 ^ ((513 / 1000 : ℝ) * n + 2) * 2 ^ (545000 / 2 ^ 20 * (n : ℝ) + 4 / 2 ^ 20 * n + 1 / 2 ^ 20 * n)) := by
           rw [εq_real] at hE
           apply mul_le_mul (mul_le_mul_of_nonneg_right hcard (by positivity))
             (mul_le_mul hP2 hE (by positivity) (by positivity)) (by positivity) (by positivity)
-      _ = (2 : ℝ) ^ ((e45 + 1 / 2 ^ 20 + 501 / 1000 + 567050 / 2 ^ 20) * n + 2) := by
+      _ = (2 : ℝ) ^ ((e45 + 1 / 2 ^ 20 + 513 / 1000 + 545005 / 2 ^ 20) * n + 2) := by
           rw [← Real.rpow_add (by norm_num), ← Real.rpow_add (by norm_num), ← Real.rpow_add (by norm_num)]
           congr 1; ring
       _ ≤ (2 : ℝ) ^ (21 * n / 20) := by
@@ -158,7 +158,7 @@ theorem er_accN {n : ℕ} (hn : 2 ^ 100 ≤ n) {P : ℕ} (hP : P ∈ primeSet (p
     rw [show (8 : ℕ) = 2 ^ 3 by norm_num, pow_add 2 3]
     exact Nat.mul_le_mul_left _ (nk_mul (nk_mul hC le_rfl) hQ)
   refine hL.trans ?_
-  have hR : 2 ^ (5003 * n / 10000 + 1 + erL n) ≤ P * 2 ^ erL n := by
+  have hR : 2 ^ (5125 * n / 10000 + 1 + erL n) ≤ P * 2 ^ erL n := by
     rw [pow_add]; exact Nat.mul_le_mul_right _ hPl.le
   refine le_trans (Nat.pow_le_pow_right (by norm_num) ?_) hR
   norm_num at hl

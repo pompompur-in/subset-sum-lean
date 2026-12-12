@@ -5,7 +5,7 @@ import Submission.Fast.Assembly.Final2
 # The exact routine for small numbers, at the statement's word length
 
 `dkS2 := comp dpkC`. When `12 · x.bits < 5 n`, `t + 1 ≤ 2^x.bits ≤ dkP n := 2^((5n - 1)/12)`, so the table runs in
-`dkCd n = n (29 dkP n + 11) + 8 dkP n + 40` steps, a bound in `n` alone of rate `5/12 < 0.4999`. These are exactly
+`dkCd n = n (29 dkP n + 11) + 8 dkP n + 40` steps, a bound in `n` alone of rate `5/12 < 0.4940`. These are exactly
 the three hypotheses of `solved_split`.
 -/
 
@@ -60,7 +60,7 @@ theorem dk_hs2 (n : ℕ) (x : Instance n) (hn : 2 ^ 100 ≤ n) (hsmall : 12 * x.
   have hm : n * ((x.t + 1) * 29 + 8 + 3) ≤ n * (dkP n * 29 + 11) := Nat.mul_le_mul_left _ (by omega)
   unfold dkCd; omega
 
-theorem dk_hCd : tmN dkCd (4999 / 10000) := by
+theorem dk_hCd : tmN dkCd (4940 / 10000) := by
   have hP : tmN dkP ((5 : ℕ) / (12 : ℕ)) := tmN_two_pow_lin (fun n => (5 * n - 1) / 12) 12 5 0 0 (by norm_num)
     (fun n => by omega)
   have h := tmN_add (tmN_add (tmN_mul tmN_id (tmN_add (tmN_mul hP (tmN_c 29)) (tmN_c 11))) (tmN_mul hP (tmN_c 8)))

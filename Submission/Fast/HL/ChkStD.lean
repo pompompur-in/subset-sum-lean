@@ -27,7 +27,7 @@ structure GH (E : Env) (P q d s n : ℕ) (e : Fin n ≃ Co q d s) (F L N MM K Kb
   CA : E.A * (4 * CL + 4) ≤ 2 ^ (E.w - 1)
   M3w : M3 d < 2 ^ E.w
   nPw : nPat q d < 2 ^ E.w
-  Sw : q * Cc d + 2 ^ 25 * d + 2 ^ 20 * d + 567045 * d + 2 * Cc d < 2 ^ E.w
+  Sw : q * Cc d + 2 ^ 25 * d + 2 ^ 20 * d + 545000 * d + 2 * Cc d < 2 ^ E.w
   hdw : 2 ^ 25 * d < 2 ^ E.w
   zB : ∀ pt : Pat q d, Checksum.Valid pt → TabOK pt → P + 2 ^ eB s pt < 2 ^ E.w
   zK : ∀ pt : Pat q d, Checksum.Valid pt → TabOK pt → Hc P (Bz s pt) * Rmax d ^ q * Bz s pt < 2 ^ E.w

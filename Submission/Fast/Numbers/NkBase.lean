@@ -2,7 +2,7 @@ import Submission.Fast.Numbers.Caps
 import Submission.Fast.HL.SuAll
 
 /-!
-# Word-size side conditions: basic tools
+# Word-size side conditions: basic tools (Fork K)
 
 Every side condition `x < 2^w`, `A x ≤ 2^(w-1)` reduces to `x ≤ 2^e` with `e` a little below `4n`,
 since `w = wordLength n b ≥ 4n + 4b + 7`. For `2^100 ≤ n` the block size `d = 2^55 (log₂ n + 1)` satisfies
@@ -138,7 +138,7 @@ theorem nk_capL (hn : 2 ^ 100 ≤ n) : (par n).capL ≤ 2 ^ (n / 2 + 8) := by
   rw [par_capL, ← par_q, ← par_d]
   have hP' : (Cc (par n).d * (Cc (par n).d * Cc (par n).d)) ^ (par n).q ≤ 2 ^ (n / 2 ^ 20) := hP
   have := nk_mul (nk_mul hP' (le_refl (2 ^ (n / 2 ^ 20 + 1))))
-    (le_refl (2 ^ (4999 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + (par n).q + 2)))
+    (le_refl (2 ^ (4940 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + (par n).q + 2)))
   refine nk_mono this ?_
   norm_num at hq ⊢; omega
 
@@ -151,9 +151,9 @@ theorem nk_logn (hn : 2 ^ 100 ≤ n) : 2 ^ 90 * (Nat.log2 n + 1) ≤ n := by
   have hd : (par n).d = 2 ^ 55 * (Nat.log2 n + 1) := by rw [par_d]; rfl
   rw [hd, ← mul_assoc, ← pow_add] at h; exact h
 
-/-- Main primes: `P ≤ 2^(L0+k0)` with `L0 + k0 ≤ 5004 n / 10000`. -/
+/-- Main primes: `P ≤ 2^(L0+k0)` with `L0 + k0 ≤ 5126 n / 10000`. -/
 theorem nk_P (hn : 2 ^ 100 ≤ n) {P : ℕ} (hP : P ∈ primeSet (par n).L0 (par n).k0) :
-    P ≤ 2 ^ (5004 * n / 10000) := by
+    P ≤ 2 ^ (5126 * n / 10000) := by
   refine nk_mono (mem_primeSet hP).2.2 ?_
   have hL := nk_logn n hn
   rw [par_L0, par_k0]; omega

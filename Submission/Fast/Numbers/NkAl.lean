@@ -1,10 +1,10 @@
 import Submission.Fast.Numbers.NkChk
 
 /-!
-# The output stage `outFA_spec` side conditions at `par n`
+# The output stage `outFA_spec` side conditions at `par n` (Fork K)
 
 * `nk_bal_lo`, `nk_bal_hi`: `n - 2m ≤ 2 bal ≤ n + 1` for every `k ≤ h`.
-* `nkZ n = 2^(m + n/4 + m/2 + 2)` meets `hZ`; this keeps the output cost at `2^(0.2515 n)`.
+* `nkZ n = 2^(m + n/4 + m/2 + 2)` meets `hZ`; this keeps the output cost at `2^(0.31 n)`.
 * `W = P (2n) + (2^(L'+k') + n C)` with `C` a bound on `|c i|` and `|t|` meets `hWT`, `hcW`, `hWw`, `hW3`, `hTw`,
   `htw`, `hKw`.
 -/
@@ -48,8 +48,8 @@ theorem nk_hZ (n : ℕ) (hn : 2 ^ 20 ≤ n) : ∀ k ≤ (par n).h,
     2 ^ ((par n).m + (bal n (par n).m (par n).h k - bal n (par n).m (par n).h k / 2)) ≤ nkZ n ∧
     2 ^ ((par n).m + (n - bal n (par n).m (par n).h k - (n - bal n (par n).m (par n).h k) / 2)) ≤ nkZ n := by
   intro k hk
-  have hm : (par n).m = 2 * (n / 2000) := par_m n
-  have hh : (par n).h = n / 2000 := par_h n
+  have hm : (par n).m = 2 * (n / 50) := par_m n
+  have hh : (par n).h = n / 50 := par_h n
   have h1 := nk_bal_hi n (par n).m (par n).h k (by omega) (by omega)
   have h2 := nk_bal_lo n (par n).m (par n).h k hk (by omega) (by omega)
   unfold nkZ
@@ -58,13 +58,13 @@ theorem nk_hZ (n : ℕ) (hn : 2 ^ 20 ≤ n) : ∀ k ≤ (par n).h,
 section
 variable (n : ℕ)
 
-theorem nk_Z_le (hn : 2 ^ 100 ≤ n) : nkZ n ≤ 2 ^ (2516 * n / 10000) := by
+theorem nk_Z_le (hn : 2 ^ 100 ≤ n) : nkZ n ≤ 2 ^ (3101 * n / 10000) := by
   unfold nkZ; apply Nat.pow_le_pow_right (by norm_num); rw [par_m]; omega
 
-theorem nk_Lk (hn : 2 ^ 100 ≤ n) : (par n).L' + (par n).k' ≤ n / 1000 := by
+theorem nk_Lk (hn : 2 ^ 100 ≤ n) : (par n).L' + (par n).k' ≤ n / 25 := by
   have := nk_logn n hn; rw [par_Lp, par_kp]; omega
 
-theorem nk_cap_le : (par n).cap ≤ 2 ^ (4999 * n / 10000 + 1) := by rw [par_cap]
+theorem nk_cap_le : (par n).cap ≤ 2 ^ (4940 * n / 10000 + 1) := by rw [par_cap]
 
 theorem nk_Ntr (hn : 2 ^ 100 ≤ n) : (par n).Ntr ≤ 2 ^ (n / 1000) := by
   rw [par_Ntr]
@@ -100,7 +100,7 @@ theorem nk_outFA_plain (hn : 2 ^ 100 ≤ n) {w A : ℕ} (hw : 4 * n + 4 ≤ w) (
   have hh : (par n).h ≤ 2 ^ n := le_trans (by rw [par_h]; omega) hnn
   have h4 : ∀ x e, x ≤ 2 ^ e → 4 * x + 4 ≤ 2 ^ (2 + (e + 1)) := fun x e hx => by
     rw [show 4 * x + 4 = 2 ^ 2 * (x + 1) by ring]; exact nk_mul (le_refl _) (nk_succ hx)
-  have hF : (par n).Ntr * (par n).cap ≤ 2 ^ (n / 1000 + (4999 * n / 10000 + 1)) := nk_mul hNt hcap
+  have hF : (par n).Ntr * (par n).cap ≤ 2 ^ (n / 1000 + (4940 * n / 10000 + 1)) := nk_mul hNt hcap
   have e1 : n + 1 < w := by omega
   refine ⟨by omega, by omega, nk_pw (nk_succ (le_refl (2 ^ n))) e1, nk_pwA hA (nk_succ hnn) (by omega),
     nk_pw hh (by omega), nk_pwA hA (nk_succ hh) (by omega),
@@ -108,12 +108,12 @@ theorem nk_outFA_plain (hn : 2 ^ 100 ≤ n) {w A : ℕ} (hw : 4 * n + 4 ≤ w) (
     nk_pwA hA (h4 _ _ hcap) (by omega), nk_pw (nk_succ hF) (by omega), nk_pwA hA (nk_succ hF) (by omega),
     nk_pwA hA (h4 _ _ hZ) (by omega),
     nk_pw (nk_mul (nk_succ (le_refl (2 ^ ((par n).L' + (par n).k')))) (nk_succ hZ)) (by omega),
-    nk_pw (show (par n).cap + 1 + nkZ n ≤ 2 ^ (4999 * n / 10000 + 1 + 1 + 1) from
+    nk_pw (show (par n).cap + 1 + nkZ n ≤ 2 ^ (4940 * n / 10000 + 1 + 1 + 1) from
       nk_add (nk_succ hcap) (nk_mono hZ (by omega))) (by omega)⟩
 
 /-- The conditions of `outFA_spec` that involve `W = P (2n) + (2^(L'+k') + n C)`. -/
 theorem nk_outFA_W (hn : 2 ^ 100 ≤ n) {w : ℕ} (b : ℕ) (hw : 4 * n + 4 * b + 4 ≤ w)
-    {P0 C : ℕ} (hP0 : P0 ≤ 2 ^ (5004 * n / 10000)) (hC : C ≤ 2 ^ (n / 1000 + b))
+    {P0 C : ℕ} (hP0 : P0 ≤ 2 ^ (5126 * n / 10000)) (hC : C ≤ 2 ^ (n / 1000 + b))
     (c : Fin n → ℤ) (t T : ℤ) (hc : ∀ i, |c i| ≤ C) (hbr : ∀ i, |bred c (P0 : ℤ) i| ≤ P0)
     (hT : |T| ≤ n * P0) (ht : |t| ≤ C) :
     let W := P0 * (2 * n) + (2 ^ ((par n).L' + (par n).k') + n * C)
@@ -132,7 +132,7 @@ theorem nk_outFA_W (hn : 2 ^ 100 ≤ n) {w : ℕ} (b : ℕ) (hw : 4 * n + 4 * b 
   have hsc : ∑ i, |c i| ≤ n * C := by
     calc ∑ i, |c i| ≤ ∑ _i : Fin n, (C : ℤ) := sum_le_sum fun i _ => hc i
       _ = n * C := by simp
-  set e := 5004 * n / 10000 + n / 1000 + b + n / 1000 + 4 with he
+  set e := 5126 * n / 10000 + n / 1000 + b + n / 1000 + 4 with he
   have hn2 : n ≤ 2 ^ (Nat.log2 n + 1) := nk_log n
   have hW1 : P0 * (2 * n) ≤ 2 ^ e := nk_mono (nk_mul hP0 (show 2 * n ≤ 2 ^ (Nat.log2 n + 2) by
       rw [pow_succ]; omega)) (by omega)

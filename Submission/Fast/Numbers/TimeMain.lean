@@ -4,8 +4,8 @@ import Submission.Fast.Alias.Balance
 /-!
 # The whole-run time bound
 
-`tm_bigO`: `BigO (tmT B N0 Ci) (49995/100000)` for every constant `B`, threshold `N0`, and init cost `Ci` of rate
-`0.4999`. The rate of `tmT` is `0.4999 + 6/2^20 + 2^(-45) < 0.49995`.
+`tm_bigO`: `BigO (tmT B N0 Ci) (4941/10000)` for every constant `B`, threshold `N0`, and init cost `Ci` of rate
+`0.494`. The rate of `tmT` is `0.494 + 6/2^20 + 2^(-45) < 0.4941`.
 -/
 
 open Filter Topology SS.Fast.Checksum SS.Fast.Det
@@ -96,8 +96,8 @@ theorem tm_main : tmN tmMain (tmAC + e45) := by
   · tm_go
   · tm_ineq
 
-/-- The whole-run bound has rate `tmAC + 2^(-45)` when the init routine has rate `0.4999`. -/
-theorem tm_T (B N0 : ℕ) (Ci : ℕ → ℕ) (hCi : tmN Ci (4999 / 10000)) : tmN (tmT B N0 Ci) (tmAC + e45) := by
+/-- The whole-run bound has rate `tmAC + 2^(-45)` when the init routine has rate `0.494`. -/
+theorem tm_T (B N0 : ℕ) (Ci : ℕ → ℕ) (hCi : tmN Ci (4940 / 10000)) : tmN (tmT B N0 Ci) (tmAC + e45) := by
   have hm := tm_main
   have hCi' : tmN Ci tmAC := tmN_le (by unfold tmAC; norm_num) hCi
   have h : tmN (fun n => B + 23 * n + Ci n + tmMain n) (tmAC + e45) := by
@@ -108,18 +108,18 @@ theorem tm_T (B N0 : ℕ) (Ci : ℕ → ℕ) (hCi : tmN Ci (4999 / 10000)) : tmN
   filter_upwards [eventually_ge_atTop N0] with n hn
   unfold tmT; rw [if_neg (by omega : ¬ n < N0)]
 
-theorem tm_rat_den : (49995 / 100000 : ℚ).den = 20000 := by norm_num
+theorem tm_rat_den : (4941 / 10000 : ℚ).den = 10000 := by norm_num
 
-theorem tm_rat_num : (49995 / 100000 : ℚ).num.toNat = 9999 := by
-  have : (49995 / 100000 : ℚ).num = 9999 := by
-    rw [show (49995 / 100000 : ℚ) = ((9999 : ℤ) : ℚ) / ((20000 : ℤ) : ℚ) by norm_num]
+theorem tm_rat_num : (4941 / 10000 : ℚ).num.toNat = 4941 := by
+  have : (4941 / 10000 : ℚ).num = 4941 := by
+    rw [show (4941 / 10000 : ℚ) = ((4941 : ℤ) : ℚ) / ((10000 : ℤ) : ℚ) by norm_num]
     rw [Rat.num_div_eq_of_coprime] <;> norm_num
   rw [this]; rfl
 
-/-- **The time bound**: `T n ^ 20000 ≤ K 2^(9999 n)`, i.e. `BigO T 0.49995`. -/
-theorem tm_bigO (B N0 : ℕ) (Ci : ℕ → ℕ) (hCi : tmN Ci (4999 / 10000)) :
-    BigOSpeedrun.SubsetSum.BigO (tmT B N0 Ci) (49995 / 100000) := by
-  obtain ⟨K, hK⟩ := tm_bigO_of 9999 20000 (by norm_num) (tm_T B N0 Ci hCi) (by
+/-- **The time bound**: `T n ^ 10000 ≤ K 2^(4941 n)`, i.e. `BigO T 0.4941`. -/
+theorem tm_bigO (B N0 : ℕ) (Ci : ℕ → ℕ) (hCi : tmN Ci (4940 / 10000)) :
+    BigOSpeedrun.SubsetSum.BigO (tmT B N0 Ci) (4941 / 10000) := by
+  obtain ⟨K, hK⟩ := tm_bigO_of 4941 10000 (by norm_num) (tm_T B N0 Ci hCi) (by
     have := tmA_lt; push_cast; linarith)
   refine ⟨K, fun n _ => ?_⟩
   rw [tm_rat_den, tm_rat_num]
@@ -127,7 +127,7 @@ theorem tm_bigO (B N0 : ℕ) (Ci : ℕ → ℕ) (hCi : tmN Ci (4999 / 10000)) :
 
 /-- An init routine of cost `C (n+1)^k 2^(n/4) + C` qualifies. -/
 theorem tm_init_ok (Ci : ℕ → ℕ) (C k : ℕ) (h : ∀ n, Ci n ≤ C * (n + 1) ^ k * 2 ^ (n / 4) + C) :
-    tmN Ci (4999 / 10000) := by
+    tmN Ci (4940 / 10000) := by
   have h4 := tmN_two_pow_lin (fun n => n / 4) 4 1 0 0 (by norm_num) (fun n => by omega)
   have hp : tmN (fun n => (n + 1) ^ k) 0 := by
     refine tmN_mono (fun n => ?_) (tmN_add' (tmN_cpow (2 ^ k) k) (tmN_c 1))
@@ -192,26 +192,26 @@ theorem tm_P_le (n P : ℕ) (hP : P ∈ primeSet (par n).L0 (par n).k0) : P ≤ 
   omega
 
 theorem tm_eB_bounds (n : ℕ) (pt : Pat (par n).q (par n).d) (hv : SS.Fast.Checksum.Valid pt) :
-    11 * n / 10000 ≤ eB (par n).s pt ∧ eB (par n).s pt ≤ 4999 * n / 10000 + 1 := by
+    190 * n / 10000 ≤ eB (par n).s pt ∧ eB (par n).s pt ≤ 4940 * n / 10000 + 1 := by
   obtain ⟨h1, h2⟩ := eB_bounds (s := (par n).s) pt hv
   rw [nn_par] at h1 h2
   have hα := mul_nonneg (αq_nonneg (s := (par n).s) pt) (TD_sub_TA pt hv)
   constructor
-  · have hc : ((11 * n / 10000 : ℕ) : ℚ) ≤ (11 * n : ℚ) / 10000 := by
-      have := Nat.cast_div_le (α := ℚ) (m := 11 * n) (n := 10000); push_cast at this ⊢; exact this
-    have : ((11 * n / 10000 : ℕ) : ℚ) ≤ (eB (par n).s pt : ℚ) := by
+  · have hc : ((190 * n / 10000 : ℕ) : ℚ) ≤ (190 * n : ℚ) / 10000 := by
+      have := Nat.cast_div_le (α := ℚ) (m := 190 * n) (n := 10000); push_cast at this ⊢; exact this
+    have : ((190 * n / 10000 : ℕ) : ℚ) ≤ (eB (par n).s pt : ℚ) := by
       refine hc.trans (le_trans ?_ h1)
-      have : (ηq - τq : ℚ) = 11 / 10000 := by norm_num [ηq, τq]
+      have : (ηq - τq : ℚ) = 190 / 10000 := by norm_num [ηq, τq]
       rw [this]
       have : (0 : ℚ) ≤ αq (par n).s pt * ((TD pt : ℚ) - TA pt) / 2 ^ 20 := by positivity
       linarith
     exact_mod_cast this
-  · have hl : 4999 * n < (4999 * n / 10000) * 10000 + 10000 := Nat.lt_div_mul_add (by norm_num)
-    have hl' : ((4999 * n : ℕ) : ℚ) < ((4999 * n / 10000) * 10000 + 10000 : ℕ) := by exact_mod_cast hl
+  · have hl : 4940 * n < (4940 * n / 10000) * 10000 + 10000 := Nat.lt_div_mul_add (by norm_num)
+    have hl' : ((4940 * n : ℕ) : ℚ) < ((4940 * n / 10000) * 10000 + 10000 : ℕ) := by exact_mod_cast hl
     push_cast at hl'
-    have ht : (τq : ℚ) = 4999 / 10000 := rfl
+    have ht : (τq : ℚ) = 4940 / 10000 := rfl
     rw [ht] at h2
-    have : (eB (par n).s pt : ℚ) < ((4999 * n / 10000 + 1 + 1 : ℕ) : ℚ) := by push_cast; linarith
+    have : (eB (par n).s pt : ℚ) < ((4940 * n / 10000 + 1 + 1 : ℕ) : ℚ) := by push_cast; linarith
     have := (Nat.cast_lt (α := ℚ)).mp this
     omega
 
@@ -224,8 +224,8 @@ theorem tm_zH (n P : ℕ) (hP : P ∈ primeSet (par n).L0 (par n).k0) (pt : Pat 
   set E := (par n).L0 + (par n).k0
   have hB : Bz (par n).s pt = 2 ^ e := rfl
   have hBpos : 0 < 2 ^ e := by positivity
-  have hBle : 2 ^ e ≤ 2 ^ (4999 * n / 10000 + 1) := Nat.pow_le_pow_right (by norm_num) hhi
-  have hH : Hc P (2 ^ e) ≤ 2 ^ (E - 11 * n / 10000) := by
+  have hBle : 2 ^ e ≤ 2 ^ (4940 * n / 10000 + 1) := Nat.pow_le_pow_right (by norm_num) hhi
+  have hH : Hc P (2 ^ e) ≤ 2 ^ (E - 190 * n / 10000) := by
     unfold Hc
     by_cases he : e ≤ E
     · have hsplit : 2 ^ E = 2 ^ (E - e) * 2 ^ e := by rw [← pow_add]; congr 1; omega
@@ -233,14 +233,14 @@ theorem tm_zH (n P : ℕ) (hP : P ∈ primeSet (par n).L0 (par n).k0) (pt : Pat 
         rw [Nat.div_lt_iff_lt_mul hBpos]
         have : (2 ^ (E - e) + 1) * 2 ^ e = 2 ^ E + 2 ^ e := by rw [hsplit]; ring
         omega
-      have : 2 ^ (E - e) ≤ 2 ^ (E - 11 * n / 10000) := Nat.pow_le_pow_right (by norm_num) (by omega)
+      have : 2 ^ (E - e) ≤ 2 ^ (E - 190 * n / 10000) := Nat.pow_le_pow_right (by norm_num) (by omega)
       omega
     · have hEe : 2 ^ E < 2 ^ e := Nat.pow_lt_pow_right (by norm_num) (by omega)
       have : (P + 2 ^ e - 1) / 2 ^ e < 2 := by
         rw [Nat.div_lt_iff_lt_mul hBpos]; omega
-      have : 1 ≤ 2 ^ (E - 11 * n / 10000) := Nat.one_le_two_pow
+      have : 1 ≤ 2 ^ (E - 190 * n / 10000) := Nat.one_le_two_pow
       omega
-  have hT : tmHB n = 2 ^ (4999 * n / 10000 + 1) + 2 ^ (E - 11 * n / 10000) + 1 := rfl
+  have hT : tmHB n = 2 ^ (4940 * n / 10000 + 1) + 2 ^ (E - 190 * n / 10000) + 1 := rfl
   rw [hB, hT]
   omega
 

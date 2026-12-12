@@ -6,7 +6,7 @@ import Submission.Fast.HL.AlMath
 import Submission.Fast.HL.DecMath
 
 /-!
-# The error of the concrete algorithm is at most `1/3`
+# The error of the concrete algorithm is at most `1/3` (Fork M)
 
 `er_main`: for all large `n`, every `b ≤ 2^(n/2^20)` and every input with `a i, t < 2^b`, the algorithm
 `fullRun` at `par n` and word length `wordLength n b`, with the concrete deterministic parts
@@ -81,8 +81,8 @@ theorem er_Bmax {n b : ℕ} (hn : 2 ^ 100 ≤ n) (hb : b ≤ 2 ^ (n / 2 ^ 20)) :
 
 theorem er_xN {n : ℕ} (hn : 2 ^ 20 ≤ n) : 0 < xN n := by
   unfold xN; rw [par_m]
-  have : 0 < 2 * (n / 2000) := by omega
-  have : (0 : ℝ) < ((2 * (n / 2000) : ℕ) : ℝ) := by exact_mod_cast this
+  have : 0 < 2 * (n / 50) := by omega
+  have : (0 : ℝ) < ((2 * (n / 50) : ℕ) : ℝ) := by exact_mod_cast this
   positivity
 
 /-- The low mean-deficiency case. -/
@@ -124,7 +124,7 @@ theorem er_low {n b : ℕ} (hn : 2 ^ 100 ≤ n) (hb : b ≤ 2 ^ (n / 2 ^ 20)) (a
     (erB n b) (er_hB hn a s ha' hs') (BdN n) (hBd_ok n) (cover_par_pos n hn20) (cover_par_le n hn20)
     (SN n) (XN n) (hS_par n) (XN_nonneg n) (hX_par n) (by rw [par_cap]; positivity)
     (UES n) (esBound_le n hn20 _ (er_Bmax hn hb)) (UES_nonneg n)
-    1000 (hKb_par n) (by norm_num) ((n : ℝ) / 100) (hAx_par n hn20) hlow
+    25 (hKb_par n) (by norm_num) ((n : ℝ) / 100) (hAx_par n hn20) hlow
 
 /-- **The concrete algorithm errs with probability at most `1/3`**, for all large `n`, every bit length
 `b ≤ 2^(n/2^20)`, every input `a i, t < 2^b` and every equivalence `e`. -/

@@ -16,7 +16,7 @@ open Classical in
 theorem prepC_run {q d : ℕ} (A : GA) (pt : Pat q d) (σ : St)
     (hq : σ.reg rQ = q) (hd : σ.reg rD = d) (hcp : σ.reg cP = (ePat q d pt).val)
     (hMw : M3 d < 2 ^ E.w) (hpw : (ePat q d pt).val < 2 ^ E.w)
-    (hSw : q * Cc d + 2 ^ 25 * d + 2 ^ 20 * d + 567045 * d + 2 * Cc d < 2 ^ E.w) (hA : E.A * q ≤ 2 ^ (E.w - 1))
+    (hSw : q * Cc d + 2 ^ 25 * d + 2 ^ 20 * d + 545000 * d + 2 * Cc d < 2 ^ E.w) (hA : E.A * q ≤ 2 ^ (E.w - 1))
     (hw : 30 ≤ E.w) :
     Runs E (prepC A) σ fun τ c => c ≤ q * 203 + 410 ∧
       τ.reg rSD = ∑ j : Fin q, (pt j).1.val ∧ τ.reg rSA = ∑ j : Fin q, (pt j).2.1.val ∧

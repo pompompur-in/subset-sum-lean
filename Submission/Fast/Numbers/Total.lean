@@ -138,11 +138,11 @@ theorem hcap_par (n : ℕ) : (2 : ℝ) ^ (((n - n / 2 : ℕ) : ℝ) - (n : ℝ) 
   have e1 : ((n - n / 2 - n / 111 : ℕ) : ℝ) = ((n - n / 2 : ℕ) : ℝ) - ((n / 111 : ℕ) : ℝ) := Nat.cast_sub (by omega)
   rw [e1]; linarith
 
-theorem hAx_par (n : ℕ) (hn : 2 ^ 20 ≤ n) : (n : ℝ) / 100 / ((1000 : ℕ) : ℝ) ≤ xN n / 2 := by
+theorem hAx_par (n : ℕ) (hn : 2 ^ 20 ≤ n) : (n : ℝ) / 100 / ((25 : ℕ) : ℝ) ≤ xN n / 2 := by
   rw [xN_eq]; have := h_ge n
   have hnR : (2 ^ 20 : ℝ) ≤ n := by exact_mod_cast hn
   push_cast; nlinarith
 
-theorem hKb_par (n : ℕ) : 1000 * (par n).h ≤ n / 2 := by rw [par_h]; omega
+theorem hKb_par (n : ℕ) : 25 * (par n).h ≤ n / 2 := by rw [par_h]; omega
 
 end SS.Fast.Numbers

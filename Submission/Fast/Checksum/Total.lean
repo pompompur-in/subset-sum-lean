@@ -29,8 +29,8 @@ noncomputable def Mc1 (pt : Pat q d) : ℕ := max (Mc b φ ω pt) 1
 
 end
 
-/-- Patterns whose blocks respect the arc tables' spread `D - A - E ≤ 567045` (all occurring patterns do). -/
-def TabOK (pt : Pat q d) : Prop := ∀ j, SD pt j - SA pt j - SE pt j ≤ 567045 * d
+/-- Patterns whose blocks respect the arc tables' spread `D - A - E ≤ 545000` (all occurring patterns do). -/
+def TabOK (pt : Pat q d) : Prop := ∀ j, SD pt j - SA pt j - SE pt j ≤ 545000 * d
 
 section
 variable (b φ : Co q d s → ZMod P) (ω : LI q d → Option (ZMod P)) (ρ : ZMod P)

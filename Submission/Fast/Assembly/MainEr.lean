@@ -3,7 +3,7 @@ import Submission.Fast.Assembly.Err
 import Submission.Fast.Numbers.TimeNk
 
 /-!
-# The main branch at the error-analysis precision
+# The main branch at the error-analysis precision (Fork N)
 
 The machine's fixed-point precision is now `F = L = 8n/5` (`nkF = nkL = erL`), so `mb_main`'s `fullRun` term is
 exactly `er_main`'s: `mb_outA_eq` identifies the carry-stage output routines, and `mb_mainEr` restates `mb_main`
@@ -48,11 +48,11 @@ theorem mb_iniCost_le (n : ℕ) :
   generalize tabsCost = A4
   generalize iniCostL iniL = A5
   have h1 : n / iniD n ≤ n := Nat.div_le_self _ _
-  have h2 : n / 2000 ≤ n := Nat.div_le_self _ _
-  have h3 : n - 2 * (n / 2000) ≤ n := Nat.sub_le _ _
+  have h2 : n / 50 ≤ n := Nat.div_le_self _ _
+  have h3 : n - 2 * (n / 50) ≤ n := Nat.sub_le _ _
   have h4 : 8 * n / 5 ≤ 2 * n := by omega
   generalize n / iniD n = x1 at h1
-  generalize n / 2000 = x2 at h2 h3 ⊢
+  generalize n / 50 = x2 at h2 h3 ⊢
   generalize n - 2 * x2 = x3 at h3 ⊢
   generalize 8 * n / 5 = x4 at h4
   have hp : 1 ≤ 2 ^ (n / 4) := Nat.one_le_two_pow
@@ -65,11 +65,11 @@ theorem mb_iniCost_le (n : ℕ) :
   nlinarith
 
 /-- **The init cost meets `tm_bigO_gen`'s rate.** -/
-theorem tm_iniCost : tmN iniCost (4999 / 10000) := tm_init_ok iniCost _ 2 mb_iniCost_le
+theorem tm_iniCost : tmN iniCost (4940 / 10000) := tm_init_ok iniCost _ 2 mb_iniCost_le
 
 /-- **The time bound** for the init cost `iniCost`, at the machine's `tg` and `R0`. -/
 theorem tm_bigO_main (B N0 : ℕ) :
-    BigOSpeedrun.SubsetSum.BigO (tmTG B N0 iniCost tmTgNk nkR0) (49995 / 100000) :=
+    BigOSpeedrun.SubsetSum.BigO (tmTG B N0 iniCost tmTgNk nkR0) (4941 / 10000) :=
   tm_bigO_nk B N0 iniCost tm_iniCost
 
 end SS.Fast.Impl.HL

@@ -61,10 +61,10 @@ theorem tm_divd (n : ℕ) : ((n / dN n : ℕ) : ℝ) ≤ n / 2 ^ 55 := by
 
 theorem tm_CL : tmN (fun n => (par n).capL) tmAC := by
   have hr := tmE_rpow (fun n : ℕ => e45 * n + ((n / 2 ^ 20 + 1 : ℕ) : ℝ) +
-      ((4999 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2 : ℕ) : ℝ)) (a := tmAC) (b := 6)
+      ((4940 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2 : ℕ) : ℝ)) (a := tmAC) (b := 6)
     (Eventually.of_forall fun n => by
       have h1 := Nat.cast_div_le (α := ℝ) (m := n) (n := 2 ^ 20)
-      have h2 := Nat.cast_div_le (α := ℝ) (m := 4999 * n) (n := 10000)
+      have h2 := Nat.cast_div_le (α := ℝ) (m := 4940 * n) (n := 10000)
       have h3 := Nat.cast_div_le (α := ℝ) (m := 4 * n) (n := 2 ^ 20)
       have h4 := tm_divd n
       push_cast at h1 h2 h3 ⊢
@@ -88,12 +88,12 @@ theorem tm_CL : tmN (fun n => (par n).capL) tmAC := by
   gcongr
 
 theorem tm_cap : tmN (fun n => (par n).cap) tmAC := by
-  have := tmN_two_pow_lin (fun n => 4999 * n / 10000 + 1) 10000 4999 0 10000 (by norm_num) (fun n => by omega)
+  have := tmN_two_pow_lin (fun n => 4940 * n / 10000 + 1) 10000 4940 0 10000 (by norm_num) (fun n => by omega)
   refine tmN_le ?_ (tmN_mono (fun n => by rw [par_cap]) this)
   unfold tmAC; norm_num
 
 theorem tm_Nc : tmN (fun n => (par n).Nc) tmAC := by
-  have := tmN_two_pow_lin (fun n => 4873 * n / 10000 + 1) 10000 4873 0 10000 (by norm_num) (fun n => by omega)
+  have := tmN_two_pow_lin (fun n => 4930 * n / 10000 + 1) 10000 4930 0 10000 (by norm_num) (fun n => by omega)
   refine tmN_le ?_ (tmN_mono (fun n => by rw [par_Nc]) this)
   unfold tmAC; norm_num
 
@@ -103,25 +103,25 @@ theorem tm_cap0 : tmN (fun n => (par n).cap0) tmAC := by
   unfold tmAC; norm_num
 
 theorem tm_Z : tmN tmZ tmAC := by
-  have := tmN_two_pow_lin tmZe 4000 1006 0 12000 (by norm_num) (fun n => by unfold tmZe; rw [par_m]; omega)
+  have := tmN_two_pow_lin tmZe 4000 1240 0 12000 (by norm_num) (fun n => by unfold tmZe; rw [par_m]; omega)
   refine tmN_le ?_ (tmN_mono (fun n => le_refl _) this)
   unfold tmAC; norm_num
 
 theorem tm_Rt : tmN tmRt tmAC := by
-  have := tmN_two_pow_lin (fun n => ((par n).L' + (par n).k') / 2 + 1) 200000 94 100000 600000 (by norm_num)
+  have := tmN_two_pow_lin (fun n => ((par n).L' + (par n).k') / 2 + 1) 200000 1880 100000 600000 (by norm_num)
     (fun n => by rw [par_Lp, par_kp]; omega)
   refine tmN_le ?_ (tmN_mono (fun n => le_refl _) this)
   unfold tmAC; norm_num
 
 theorem tm_R0 : tmN tmR0 tmAC := by
-  have := tmN_two_pow_lin (fun n => ((par n).L0 + (par n).k0) / 2 + 1) 20000 5003 10000 100000 (by norm_num)
+  have := tmN_two_pow_lin (fun n => ((par n).L0 + (par n).k0) / 2 + 1) 20000 5125 10000 100000 (by norm_num)
     (fun n => by rw [par_L0, par_k0]; omega)
   refine tmN_le ?_ (tmN_mono (fun n => le_refl _) this)
   unfold tmAC; norm_num
 
 theorem tm_HB : tmN tmHB tmAC := by
-  have h1 := tmN_two_pow_lin (fun n => 4999 * n / 10000 + 1) 10000 4999 0 10000 (by norm_num) (fun n => by omega)
-  have h2 := tmN_two_pow_lin (fun n => (par n).L0 + (par n).k0 - 11 * n / 10000) 10000 4992 10000 50000
+  have h1 := tmN_two_pow_lin (fun n => 4940 * n / 10000 + 1) 10000 4940 0 10000 (by norm_num) (fun n => by omega)
+  have h2 := tmN_two_pow_lin (fun n => (par n).L0 + (par n).k0 - 190 * n / 10000) 10000 4935 10000 50000
     (by norm_num) (fun n => by rw [par_L0, par_k0]; omega)
   have := tmN_add (tmN_add h1 h2) (tmN_c 1)
   refine tmN_le ?_ (tmN_mono (fun n => le_refl _) this)

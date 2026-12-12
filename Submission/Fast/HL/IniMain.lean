@@ -46,8 +46,8 @@ structure IniPost (E : Env) (n t : ℕ) (aN : ℕ → ℕ) (HB Fmax : ℕ) (σ �
   i_VL : τ.reg 1804 = Nat.log2 (30 * n) + 1
   i_VK : τ.reg 1805 = n
   i_Vn : τ.reg 1806 = n
-  i_tA : τ.reg 1807 = 2 ^ (5003 * n / 10000 + 1)
-  i_tB : τ.reg 1808 = 2 ^ (5003 * n / 10000 + 1 + (Nat.log2 n + 3))
+  i_tA : τ.reg 1807 = 2 ^ (5125 * n / 10000 + 1)
+  i_tB : τ.reg 1808 = 2 ^ (5125 * n / 10000 + 1 + (Nat.log2 n + 3))
   i_tR : τ.reg 1809 = iniR0 n
   i_tK : τ.reg 1810 = n ^ 2
   i_tN : τ.reg 1801 = n * (30 * n) + 1
@@ -62,7 +62,7 @@ section
 variable (n t S HB Fmax : ℕ)
 theorem iniK_F : (iniK n t S HB Fmax).F = 8 * n / 5 := by simp only [iniK, spK]
 theorem iniK_L : (iniK n t S HB Fmax).L = 8 * n / 5 := by simp only [iniK, spK]
-theorem iniK_N : (iniK n t S HB Fmax).N = 2 ^ (4873 * n / 10000 + 1) := by
+theorem iniK_N : (iniK n t S HB Fmax).N = 2 ^ (4930 * n / 10000 + 1) := by
   simp only [iniK, spK, SS.Fast.Numbers.par_Nc]
 theorem iniK_MM : (iniK n t S HB Fmax).MM = 2 ^ (2 * n) := by simp only [iniK, spK, SS.Fast.Numbers.par_MM]
 theorem iniK_K : (iniK n t S HB Fmax).K = n := by simp only [iniK, spK, SS.Fast.Numbers.par_Kc]
@@ -70,13 +70,13 @@ theorem iniK_Kb : (iniK n t S HB Fmax).Kb = n := by simp only [iniK, spK]
 theorem iniK_Lc : (iniK n t S HB Fmax).Lc = 2 * n + 1 := by simp only [iniK, spK]
 theorem iniK_CL : (iniK n t S HB Fmax).CL = (SS.Fast.Numbers.par n).capL := by simp only [iniK, spK]
 theorem iniK_CD : (iniK n t S HB Fmax).CD = (SS.Fast.Numbers.par n).capD := by simp only [iniK, spK]
-theorem iniK_m : (iniK n t S HB Fmax).m = 2 * (n / 2000) := by simp only [iniK, spK, SS.Fast.Numbers.par_m]
-theorem iniK_h : (iniK n t S HB Fmax).h = n / 2000 := by simp only [iniK, spK, SS.Fast.Numbers.par_h]
-theorem iniK_cap : (iniK n t S HB Fmax).cap = 2 ^ (4999 * n / 10000 + 1) := by
+theorem iniK_m : (iniK n t S HB Fmax).m = 2 * (n / 50) := by simp only [iniK, spK, SS.Fast.Numbers.par_m]
+theorem iniK_h : (iniK n t S HB Fmax).h = n / 50 := by simp only [iniK, spK, SS.Fast.Numbers.par_h]
+theorem iniK_cap : (iniK n t S HB Fmax).cap = 2 ^ (4940 * n / 10000 + 1) := by
   simp only [iniK, spK, SS.Fast.Numbers.par_cap]
 theorem iniK_W1 : (iniK n t S HB Fmax).W1 = 2 * n := by simp only [iniK, spK]
 theorem iniK_W2 : (iniK n t S HB Fmax).W2 = iniW2 n t S := by simp only [iniK, spK]
-theorem iniK_Lp : (iniK n t S HB Fmax).L' = 47 * (2 * (n / 2000)) / 100 := by
+theorem iniK_Lp : (iniK n t S HB Fmax).L' = 47 * (2 * (n / 50)) / 100 := by
   simp only [iniK, spK, SS.Fast.Numbers.par_Lp]
 theorem iniK_kp : (iniK n t S HB Fmax).k' = Nat.log2 n + 3 := by simp only [iniK, spK, SS.Fast.Numbers.par_kp]
 theorem iniK_Ka : (iniK n t S HB Fmax).Ka = n ^ 2 := by simp only [iniK, spK, SS.Fast.Numbers.par_Ka]

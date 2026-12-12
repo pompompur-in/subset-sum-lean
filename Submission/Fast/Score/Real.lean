@@ -282,8 +282,8 @@ theorem row_facts (j : ℕ) (hj : j < 512) :
       ((nsum (row j) fun e => whi e * (-e.2.2.2.2.1).toNat : ℕ) : ℝ) / 4096 * cpR /
         (nsum (row j) wlo : ℝ) ∧
     0 ≤ Dt j ∧ At j ≤ Dt j ∧ Et j ≤ Dt j ∧ powHi (lj.getD j 0) (hiL.getD j 0) = true ∧
-    10 * ((11 : ℝ) / 10000 - (At j + Et j - Dt j)) ≤ (R1.getD j 0 : ℝ) / 4096 ∧
-    10 * ((11 : ℝ) / 4988 * (2 * Dt j - At j - Et j) - (At j + Et j - Dt j)) ≤ (R2.getD j 0 : ℝ) / 4096 := by
+    9 * ((19 : ℝ) / 1000 - (At j + Et j - Dt j)) ≤ (R1.getD j 0 : ℝ) / 4096 ∧
+    9 * ((1 : ℝ) / 25 * (2 * Dt j - At j - Et j) - (At j + Et j - Dt j)) ≤ (R2.getD j 0 : ℝ) / 4096 := by
   have h := rowAt_ok j hj
   simp only [rowAt, rowOk, Bool.and_eq_true, decide_eq_true_eq] at h
   obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩, h8⟩, h9⟩, h10⟩, h11⟩ := h
@@ -481,10 +481,108 @@ theorem zip_eq : (List.range 512).zip (h1.zip h2) =
     simp only [List.getElem_zip, List.getElem_map, List.getElem_range]
     rw [getD_eq _ _ _ (by rw [l1]; exact hb), getD_eq _ _ _ (by rw [l2]; exact hb)]
 
+/-! The sharper cosine bound `cosUB` of the moment check (Score/Data). -/
+
+theorem cos_le_cosTay (y : ℚ) (h0 : 0 ≤ y) (h1 : (y : ℝ) ≤ 1) : cos (y : ℝ) ≤ (cosTay y : ℝ) := by
+  have h0' : (0 : ℝ) ≤ y := by exact_mod_cast h0
+  have hb := cos_bound (x := (y : ℝ)) (by rw [abs_of_nonneg h0']; exact h1)
+  rw [abs_of_nonneg h0'] at hb
+  have := (abs_le.mp hb).2
+  unfold cosTay; push_cast; linarith
+
+theorem cos_le_cosDbl (k : ℕ) : ∀ y : ℚ, 0 ≤ y → (y : ℝ) ≤ 2 ^ k → (y : ℝ) ≤ π / 2 →
+    cos (y : ℝ) ≤ (cosDbl k y : ℝ) := by
+  induction k with
+  | zero =>
+    intro y h0 h1 _
+    show cos (y : ℝ) ≤ ((cosTay y : ℚ) : ℝ)
+    exact cos_le_cosTay y h0 (by simpa using h1)
+  | succ k ih =>
+    intro y h0 h1 h2
+    have h0' : (0 : ℝ) ≤ y := by exact_mod_cast h0
+    have e : ((y / 2 : ℚ) : ℝ) = (y : ℝ) / 2 := by push_cast; ring
+    have h1' : (y : ℝ) ≤ 2 ^ k * 2 := by rw [pow_succ] at h1; exact h1
+    have ih' := ih (y / 2) (div_nonneg h0 (by norm_num)) (by rw [e]; linarith)
+      (by rw [e]; linarith [pi_pos])
+    rw [e] at ih'
+    have hc0 : 0 ≤ cos ((y : ℝ) / 2) := cos_nonneg_of_mem_Icc ⟨by linarith [pi_pos], by linarith⟩
+    have hsq : cos ((y : ℝ) / 2) ^ 2 ≤ ((cosDbl k (y / 2) : ℚ) : ℝ) ^ 2 := pow_le_pow_left₀ hc0 ih' 2
+    have hd : cos (y : ℝ) = 2 * cos ((y : ℝ) / 2) ^ 2 - 1 := by
+      rw [← cos_two_mul]; congr 1; ring
+    show cos (y : ℝ) ≤ ((2 * cosDbl k (y / 2) ^ 2 - 1 : ℚ) : ℝ)
+    rw [hd]; push_cast; linarith
+
+theorem cos_le_cosUB (y : ℚ) (h0 : 0 ≤ y) (hy : (y : ℝ) ≤ π / 2) : cos (y : ℝ) ≤ (cosUB y : ℝ) := by
+  have h32 : (y : ℝ) ≤ 2 ^ 5 := by have := pi_le_four; norm_num; linarith
+  unfold cosUB
+  rw [Rat.cast_min]
+  exact le_min (cos_le_CU y h0 hy) (cos_le_cosDbl 5 y h0 h32 hy)
+
+/-- `cos_sq_arc` (Filter/Cos) with `cosUB` in place of `CU`; same proof. -/
+theorem cos_sq_arcB (M : ℕ) (hM : 0 < M) (x : ZMod P) :
+    (2 * cos (π * x.val / P)) ^ 2 ≤ 4 * ((cosUB (yL M (arc M x)) : ℚ) : ℝ) ^ 2 := by
+  have hP : (0 : ℝ) < P := cast_P_pos
+  have hMr : (0 : ℝ) < M := by exact_mod_cast hM
+  set j := arc M x with hj
+  set v := x.val with hv
+  have hjM : j < M := arc_lt M hM x
+  have hlo : j * P ≤ v * M := by rw [hj]; unfold arc; exact Nat.div_mul_le_self _ _
+  have hhi : v * M < (j + 1) * P := by
+    rw [hj]; unfold arc
+    have := Nat.lt_mul_div_succ (v * M) (P_pos (P := P))
+    calc v * M < P * (v * M / P + 1) := this
+      _ = (v * M / P + 1) * P := Nat.mul_comm _ _
+  have hlo' : (j : ℝ) * P ≤ v * M := by exact_mod_cast hlo
+  have hhi' : (v : ℝ) * M ≤ (j + 1) * P := by exact_mod_cast hhi.le
+  set k := min j (M - 1 - j) with hk
+  have hkj : (k : ℝ) ≤ j := by exact_mod_cast min_le_left _ _
+  have hkM : (k : ℝ) ≤ M - 1 - j := by
+    have : k ≤ M - 1 - j := min_le_right _ _
+    have e : ((M - 1 - j : ℕ) : ℝ) = M - 1 - j := by
+      rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; simp
+    rw [← e]; exact_mod_cast this
+  have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg _
+  have hpiL := piL_lt
+  have hpiL0 : (0 : ℝ) ≤ ((piL : ℚ) : ℝ) := by unfold piL; push_cast; norm_num
+  have hy0 : ((yL M j : ℚ) : ℝ) = ((piL : ℚ) : ℝ) * k / M := by
+    show ((piL * (k : ℕ) / M : ℚ) : ℝ) = _; push_cast; ring
+  set θ := π * v / P with hθ
+  have hyk : ((yL M j : ℚ) : ℝ) ≤ π * k / M := by
+    rw [hy0]; apply div_le_div_of_nonneg_right _ hMr.le
+    exact mul_le_mul_of_nonneg_right hpiL.le hk0
+  have h1 : π * k / M ≤ θ := by
+    rw [hθ, div_le_div_iff₀ hMr hP]
+    have : (k : ℝ) * P ≤ v * M := le_trans (mul_le_mul_of_nonneg_right hkj hP.le) hlo'
+    nlinarith [pi_pos]
+  have h2 : π * k / M ≤ π - θ := by
+    have : π - θ = π * (P - v) / P := by rw [hθ]; field_simp
+    rw [this, div_le_div_iff₀ hMr hP]
+    have : (k : ℝ) * P ≤ (P - v) * M := by nlinarith
+    nlinarith [pi_pos]
+  set y0 : ℝ := ((yL M j : ℚ) : ℝ) with hy0d
+  have y0nn : 0 ≤ y0 := by rw [hy0]; positivity
+  set φ := min θ (π - θ) with hφ
+  have hφθ : cos θ ^ 2 = cos φ ^ 2 := by
+    rcases min_choice θ (π - θ) with h | h <;> rw [hφ, h]
+    rw [cos_pi_sub]; ring
+  have hyφ : y0 ≤ φ := le_min (le_trans hyk h1) (le_trans hyk h2)
+  have hφ2 : φ ≤ π / 2 := by
+    rcases le_total θ (π - θ) with h | h
+    · have : φ = θ := min_eq_left h
+      linarith
+    · have : φ = π - θ := min_eq_right h
+      linarith
+  have hφc : 0 ≤ cos φ := cos_nonneg_of_mem_Icc ⟨by linarith [pi_pos], hφ2⟩
+  have hcc : cos φ ≤ cos y0 := cos_le_cos_of_nonneg_of_le_pi y0nn (by linarith [pi_pos]) hyφ
+  have hCB : cos y0 ≤ ((cosUB (yL M j) : ℚ) : ℝ) :=
+    cos_le_cosUB _ (Rat.cast_nonneg.mp y0nn) (by linarith)
+  have : cos φ ^ 2 ≤ ((cosUB (yL M j) : ℚ) : ℝ) ^ 2 := pow_le_pow_left₀ hφc (hcc.trans hCB) 2
+  rw [mul_pow, hφθ]; nlinarith
+
 theorem moment_facts :
-    (∑ j ∈ range 512, 4 * ((CU (yL 512 j) : ℚ) : ℝ) ^ 2 * (h1.getD j 0 : ℝ)) * (1 + ρ) ≤ 512 * lm ∧
-    (∑ j ∈ range 512, 4 * ((CU (yL 512 j) : ℚ) : ℝ) ^ 2 * (h2.getD j 0 : ℝ)) * (1 + ρ) ≤ 512 * lm ∧
-    lm ^ 4096 ≤ 2 ^ ((2000 : ℤ) + 40 * 4096).toNat := by
+    (∑ j ∈ range 512, 4 * ((cosUB (yL 512 j) : ℚ) : ℝ) ^ 2 * (h1.getD j 0 : ℝ)) * (1 + ρ) ≤ 512 * lm ∧
+    (∑ j ∈ range 512, 4 * ((cosUB (yL 512 j) : ℚ) : ℝ) ^ 2 * (h2.getD j 0 : ℝ)) * (1 + ρ) ≤ 512 * lm ∧
+    lm ^ 4096 ≤ 2 ^ ((2092 : ℤ) + 40 * 4096).toNat := by
   have h := moment_ok
   simp only [momentOk, Bool.and_eq_true, decide_eq_true_eq, zip_eq, List.map_map] at h
   obtain ⟨⟨a, b⟩, c⟩ := h
@@ -500,45 +598,46 @@ theorem moment_facts :
 theorem moment_gen (hP : 2 ^ 40 ≤ P) (hh : List ℕ) (R : List ℤ) (e : ℕ → ℝ)
     (hpow : ∀ j < 512, powHi (R.getD j 0) (hh.getD j 0) = true)
     (he : ∀ j < 512, e j ≤ (R.getD j 0 : ℝ) / 4096)
-    (hs : (∑ j ∈ range 512, 4 * ((CU (yL 512 j) : ℚ) : ℝ) ^ 2 * (hh.getD j 0 : ℝ)) * (1 + ρ) ≤ 512 * lm) :
+    (hs : (∑ j ∈ range 512, 4 * ((cosUB (yL 512 j) : ℚ) : ℝ) ^ 2 * (hh.getD j 0 : ℝ)) * (1 + ρ) ≤ 512 * lm) :
     cavg (fun x : ZMod P => (2 * cos (π * x.val / P)) ^ 2 * (2 : ℝ) ^ e (arc 512 x)) ≤
-      (2 : ℝ) ^ ((2000 : ℝ) / 4096) := by
-  set V : ℕ → ℝ := fun j => 4 * ((CU (yL 512 j) : ℚ) : ℝ) ^ 2 * ((hh.getD j 0 : ℝ) / 2 ^ 40) with hV
+      (2 : ℝ) ^ ((2092 : ℝ) / 4096) := by
+  set V : ℕ → ℝ := fun j => 4 * ((cosUB (yL 512 j) : ℚ) : ℝ) ^ 2 * ((hh.getD j 0 : ℝ) / 2 ^ 40) with hV
   have hV0 : ∀ j, 0 ≤ V j := fun j => by positivity
   have hpt : ∀ x : ZMod P, (2 * cos (π * x.val / P)) ^ 2 * (2 : ℝ) ^ e (arc 512 x) ≤ V (arc 512 x) := by
     intro x
     have hj := arc_lt (P := P) 512 (by norm_num) x
-    have c1 := cos_sq_arc (P := P) 512 (by norm_num) x
+    have c1 := cos_sq_arcB (P := P) 512 (by norm_num) x
     have c2 : (2 : ℝ) ^ e (arc 512 x) ≤ (hh.getD (arc 512 x) 0 : ℝ) / 2 ^ 40 :=
       (rpow_le_rpow_of_exponent_le (by norm_num) (he _ hj)).trans (powHi_spec _ _ (hpow _ hj))
     exact mul_le_mul c1 c2 (rpow_pos_of_pos (by norm_num) _).le (by positivity)
   refine (cavg_le _ _ hpt).trans ((cavg_arc_le hP V hV0).trans ?_)
-  have hlm : (lm : ℝ) / 2 ^ 40 ≤ (2 : ℝ) ^ (((2000 : ℤ) : ℝ) / 4096) := lo_le 2000 lm moment_facts.2.2 (by norm_num)
+  have hlm : (lm : ℝ) / 2 ^ 40 ≤ (2 : ℝ) ^ (((2092 : ℤ) : ℝ) / 4096) := lo_le 2092 lm moment_facts.2.2 (by norm_num)
   push_cast at hlm
   refine le_trans ?_ hlm
   have e : ∑ j ∈ range 512, V j =
-      (∑ j ∈ range 512, 4 * ((CU (yL 512 j) : ℚ) : ℝ) ^ 2 * (hh.getD j 0 : ℝ)) / 2 ^ 40 := by
+      (∑ j ∈ range 512, 4 * ((cosUB (yL 512 j) : ℚ) : ℝ) ^ 2 * (hh.getD j 0 : ℝ)) / 2 ^ 40 := by
     rw [sum_div]; refine sum_congr rfl fun j _ => ?_; rw [hV]; ring
   rw [e, show ∀ S : ℝ, (1 + ρ) / 512 * (S / 2 ^ 40) = S * (1 + ρ) / 512 / 2 ^ 40 from fun S => by ring]
   refine div_le_div_of_nonneg_right ?_ (by positivity)
   rw [div_le_iff₀ (by norm_num)]
   linarith
 
-/-- (Mo1) the first moment: `avg_x |1 + e(x/P)|² 2^{c(Δ - u)} ≤ 2^{m*}`, `c = 10`, `m* = 2000/4096`. -/
+/-- (Mo1) the first moment: `avg_x |1 + e(x/P)|² 2^{c(Δ - u)} ≤ 2^{m*}`, `c = 9`, `Δ = 19/1000`,
+`m* = 2092/4096`. -/
 theorem moment1 (hP : 2 ^ 40 ≤ P) :
     cavg (fun x : ZMod P => (2 * cos (π * x.val / P)) ^ 2 *
-      (2 : ℝ) ^ (10 * ((11 : ℝ) / 10000 - (At (arc 512 x) + Et (arc 512 x) - Dt (arc 512 x))))) ≤
-      (2 : ℝ) ^ ((2000 : ℝ) / 4096) :=
-  moment_gen hP h1 R1 (fun j => 10 * ((11 : ℝ) / 10000 - (At j + Et j - Dt j)))
+      (2 : ℝ) ^ (9 * ((19 : ℝ) / 1000 - (At (arc 512 x) + Et (arc 512 x) - Dt (arc 512 x))))) ≤
+      (2 : ℝ) ^ ((2092 : ℝ) / 4096) :=
+  moment_gen hP h1 R1 (fun j => 9 * ((19 : ℝ) / 1000 - (At j + Et j - Dt j)))
     (fun j hj => by have h := powAt_ok j hj; simp only [powAt, Bool.and_eq_true] at h; exact h.1.2)
     (fun j hj => (row_facts j hj).2.2.2.2.2.2.2.2.2.1) moment_facts.1
 
-/-- (Mo2) the second moment: `avg_x |1 + e(x/P)|² 2^{c(a v - u)} ≤ 2^{m*}`, `a = Δ/Γ = 11/4988`. -/
+/-- (Mo2) the second moment: `avg_x |1 + e(x/P)|² 2^{c(a v - u)} ≤ 2^{m*}`, `a = Δ/Γ = 1/25`. -/
 theorem moment2 (hP : 2 ^ 40 ≤ P) :
     cavg (fun x : ZMod P => (2 * cos (π * x.val / P)) ^ 2 *
-      (2 : ℝ) ^ (10 * ((11 : ℝ) / 4988 * (2 * Dt (arc 512 x) - At (arc 512 x) - Et (arc 512 x)) -
-        (At (arc 512 x) + Et (arc 512 x) - Dt (arc 512 x))))) ≤ (2 : ℝ) ^ ((2000 : ℝ) / 4096) :=
-  moment_gen hP h2 R2 (fun j => 10 * ((11 : ℝ) / 4988 * (2 * Dt j - At j - Et j) - (At j + Et j - Dt j)))
+      (2 : ℝ) ^ (9 * ((1 : ℝ) / 25 * (2 * Dt (arc 512 x) - At (arc 512 x) - Et (arc 512 x)) -
+        (At (arc 512 x) + Et (arc 512 x) - Dt (arc 512 x))))) ≤ (2 : ℝ) ^ ((2092 : ℝ) / 4096) :=
+  moment_gen hP h2 R2 (fun j => 9 * ((1 : ℝ) / 25 * (2 * Dt j - At j - Et j) - (At j + Et j - Dt j)))
     (fun j hj => by have h := powAt_ok j hj; simp only [powAt, Bool.and_eq_true] at h; exact h.2)
     (fun j hj => (row_facts j hj).2.2.2.2.2.2.2.2.2.2) moment_facts.2.1
 

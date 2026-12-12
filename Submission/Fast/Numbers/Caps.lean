@@ -19,14 +19,14 @@ theorem div_succ_real (a c : ℕ) (hc : 0 < c) : (a : ℝ) / c ≤ ((a / c + 1 :
 
 theorem capC_eq (n : ℕ) : ((par n).capL : ℝ) = (Fintype.card (Pat (par n).q (par n).d) : ℝ) *
     (2 : ℝ) ^ ((n / 2 ^ 20 + 1 : ℕ) : ℝ) *
-    (2 : ℝ) ^ ((4999 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2 : ℕ) : ℝ) := by
+    (2 : ℝ) ^ ((4940 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2 : ℕ) : ℝ) := by
   rw [← X_natpow, ← X_natpow, par_capL, Det.card_Pat_eq, Det.nPat, par_q, par_d]
   push_cast; ring
 
 theorem exp_main (n : ℕ) :
     (τq : ℝ) * n + 4 * (εq : ℝ) * (par n).q * (par n).d + (par n).q + 2 ≤
-      ((4999 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2 : ℕ) : ℝ) := by
-  have h1 := div_succ_real (4999 * n) 10000 (by norm_num)
+      ((4940 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2 : ℕ) : ℝ) := by
+  have h1 := div_succ_real (4940 * n) 10000 (by norm_num)
   have h2 := div_succ_real (4 * n) (2 ^ 20) (by positivity)
   have hqd : (((par n).q * (par n).d : ℕ) : ℝ) ≤ n := by exact_mod_cast qd_le n
   have hq : ((par n).q : ℝ) = ((n / dN n : ℕ) : ℝ) := by rw [par_q]
@@ -37,7 +37,7 @@ theorem exp_main (n : ℕ) :
       norm_num [εq]; ring
     rw [this]; gcongr
     norm_num
-  have ht : (τq : ℝ) * n = 4999 * (n : ℝ) / 10000 := by norm_num [τq]; ring
+  have ht : (τq : ℝ) * n = 4940 * (n : ℝ) / 10000 := by norm_num [τq]; ring
   linarith
 
 theorem hCL_par (n : ℕ) : capS (par n).q (par n).d (par n).s ≤ (par n).capL := by
@@ -81,7 +81,7 @@ theorem hCD_par (n : ℕ) (hn : 2 ^ 20 ≤ n) : ∀ P ∈ primeSet (par n).L0 (p
   have hPpos : (0 : ℝ) ≤ P := by positivity
   have key2 : 2 * ((P : ℝ) * (2 : ℝ) ^ (-((αq (par n).s pt : ℝ) * (Uz pt : ℝ) / 2 ^ 20) +
           4 * (εq : ℝ) * (par n).q * (par n).d + (par n).q))
-        ≤ (2 : ℝ) ^ (((4999 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2 : ℕ) : ℝ)) := by
+        ≤ (2 : ℝ) ^ (((4940 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2 : ℕ) : ℝ)) := by
     calc 2 * ((P : ℝ) * (2 : ℝ) ^ (-((αq (par n).s pt : ℝ) * (Uz pt : ℝ) / 2 ^ 20) +
           4 * (εq : ℝ) * (par n).q * (par n).d + (par n).q))
         ≤ 2 * ((2 : ℝ) ^ ((ηq : ℝ) * n + 1) * (2 : ℝ) ^ (-((Δq : ℝ) * n) +
@@ -108,8 +108,8 @@ theorem hCD_par (n : ℕ) (hn : 2 ^ 20 ≤ n) : ∀ P ∈ primeSet (par n).L0 (p
     linarith
   have := mul_le_mul_of_nonneg_left (mul_le_mul key1 key2 (by positivity) (by positivity)) hP
   linarith [show (Fintype.card (Pat (par n).q (par n).d) : ℝ) * ((2 : ℝ) ^ (((n / 2 ^ 20 + 1 : ℕ) : ℝ)) *
-      (2 : ℝ) ^ (((4999 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2 : ℕ) : ℝ))) =
+      (2 : ℝ) ^ (((4940 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2 : ℕ) : ℝ))) =
       (Fintype.card (Pat (par n).q (par n).d) : ℝ) * (2 : ℝ) ^ (((n / 2 ^ 20 + 1 : ℕ) : ℝ)) *
-      (2 : ℝ) ^ (((4999 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2 : ℕ) : ℝ)) by ring]
+      (2 : ℝ) ^ (((4940 * n / 10000 + 1 + (4 * n / 2 ^ 20 + 1) + n / dN n + 2 : ℕ) : ℝ)) by ring]
 
 end SS.Fast.Numbers

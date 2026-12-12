@@ -3,12 +3,12 @@ import Submission.Fast.HL.Dp2
 import Submission.Fast.Assembly.MainEr
 
 /-!
-# `SolvedInTime 0.49995` up to one command for small numbers
+# `SolvedInTime 0.4941` up to one command for small numbers
 
 The main case of the dispatcher is split once more: `s := dpSplit mbS s2` runs the main branch `mbS` when
 `5 n ≤ 12 · x.bits` (where `mb_mainE` and `er_main` apply) and a command `s2` otherwise. `solved_split`: if `s2`
 decides the instance exactly (`v = true ↔ x.yes`) within `Cd n` steps from the state the input reader leaves,
-whenever `2^100 ≤ n` and `12 · x.bits < 5 n`, and `Cd` has rate `0.4999`, then `SolvedInTime (49995/100000)`.
+whenever `2^100 ≤ n` and `12 · x.bits < 5 n`, and `Cd` has rate `0.4940`, then `SolvedInTime (4941/10000)`.
 -/
 
 open BigOSpeedrun.SubsetSum SS.Prob SS.Prob.Prog Finset
@@ -37,15 +37,15 @@ noncomputable def spPm (n : ℕ) (x : Instance n) : Prog (BitVec (wordLength n x
   else .ret (decide x.yes)
 
 open Classical in
-/-- **`SolvedInTime 0.49995` given a command for small numbers.** -/
+/-- **`SolvedInTime 0.4941` given a command for small numbers.** -/
 theorem solved_split (s2 : Stmt) (Cd : ℕ → ℕ)
     (hwf2 : ∀ (n : ℕ) (x : Instance n) ρ, WF (brE (wordLength n x.bits) (brMi x) ρ) s2)
     (hs2 : ∀ (n : ℕ) (x : Instance n), 2 ^ 100 ≤ n → 12 * x.bits < 5 * n →
       ∀ ρ (m : St), m.reg 0 = 0 → m.reg 1 = 1 → m.reg 2000 = n → m.reg 2005 = x.t →
         (∀ k < n, m.arr 2200 k = dpaN x k) → m.pos = 0 →
         ∃ v : Bool, (v = true ↔ x.yes) ∧ Hl (brE (wordLength n x.bits) (brMi x) ρ) s2 m v (Cd n))
-    (hCd : tmN Cd (4999 / 10000)) :
-    SolvedInTime (49995 / 100000) := by
+    (hCd : tmN Cd (4940 / 10000)) :
+    SolvedInTime (4941 / 10000) := by
   obtain ⟨N1, hN1⟩ := er_main
   refine solved_of (dpSplit mbS s2) (fun n => 14 * n + 202 + iniCost n + Cd n) spPm
     (fun n x ρ => dpSplit_wf br_tlay (by show 2300 ≤ brA; rw [brA_eq]) (by show bB ≤ brS; rw [brS_eq, bB_eq]; omega)

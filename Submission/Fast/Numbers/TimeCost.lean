@@ -5,7 +5,7 @@ import Submission.Fast.Det.Enum
 # The cost terms as functions of `n`, and their growth rates
 
 The remaining machine parameters are chosen here as functions of `n` alone (no dependence on `b` or `w`):
-`L = log₂ n + 6`, `F = 2L + 10`, `Kb = 2n + 10`, `Lc = 2n`, `HB = 2^(⌊0.4999n⌋+1) + 2^(L0+k0-⌊0.0011n⌋) + 1`,
+`L = log₂ n + 6`, `F = 2L + 10`, `Kb = 2n + 10`, `Lc = 2n`, `HB = 2^(⌊0.494n⌋+1) + 2^(L0+k0-⌊0.019n⌋) + 1`,
 `Lc2 = L' + k' + n`, `R = 2^((L'+k')/2+1)` (trials), `R0 = 2^((L0+k0)/2+1)` (prime), `Fmax = Ntr·cap`,
 `Z = 2^(m + (n+2m)/4 + 3)`, `Cout = 2Z(700n+800) + cap(600n+1000) + 200n + 3000`.
 
@@ -96,7 +96,7 @@ def tmL (n : ℕ) : ℕ := Nat.log2 n + 6
 def tmF (n : ℕ) : ℕ := 2 * tmL n + 10
 def tmKb (n : ℕ) : ℕ := 2 * n + 10
 def tmLc (n : ℕ) : ℕ := 2 * n
-def tmHB (n : ℕ) : ℕ := 2 ^ (4999 * n / 10000 + 1) + 2 ^ ((par n).L0 + (par n).k0 - 11 * n / 10000) + 1
+def tmHB (n : ℕ) : ℕ := 2 ^ (4940 * n / 10000 + 1) + 2 ^ ((par n).L0 + (par n).k0 - 190 * n / 10000) + 1
 def tmLc2 (n : ℕ) : ℕ := (par n).L' + (par n).k' + n
 def tmRt (n : ℕ) : ℕ := 2 ^ (((par n).L' + (par n).k') / 2 + 1)
 def tmR0 (n : ℕ) : ℕ := 2 ^ (((par n).L0 + (par n).k0) / 2 + 1)
@@ -155,12 +155,12 @@ def tmT (B N0 : ℕ) (Ci : ℕ → ℕ) (n : ℕ) : ℕ := B + 23 * n + Ci n + (
 
 /-! ## The rates used -/
 
-/-- The rate of the list caps: `0.4999 + 6/2^20`. -/
-noncomputable def tmAC : ℝ := 4999 / 10000 + 6 / 2 ^ 20
+/-- The rate of the list caps: `0.494 + 6/2^20`. -/
+noncomputable def tmAC : ℝ := 4940 / 10000 + 6 / 2 ^ 20
 
 theorem tmAC_nonneg : 0 ≤ tmAC := by unfold tmAC; norm_num
 
-/-- The overall rate: `tmAC + 2^(-45) < 0.49995`. -/
-theorem tmA_lt : tmAC + e45 < 9999 / 20000 := by rw [e45_eq]; unfold tmAC; norm_num
+/-- The overall rate: `tmAC + 2^(-45) < 0.4941`. -/
+theorem tmA_lt : tmAC + e45 < 4941 / 10000 := by rw [e45_eq]; unfold tmAC; norm_num
 
 end SS.Fast.Numbers

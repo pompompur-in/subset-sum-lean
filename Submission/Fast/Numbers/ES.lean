@@ -51,26 +51,38 @@ theorem log2_small (n : ℕ) (hn : 2 ^ 20 ≤ n) : 2000 * Nat.log2 n ≤ n := by
   have h20 : 20 ≤ Nat.log2 n := (Nat.le_log2 hn0).mpr hn
   exact (log2_small_aux _ h20).trans (Nat.log2_self_le hn0)
 
-theorem h_le (n : ℕ) : ((par n).h : ℝ) ≤ n / 2000 := by rw [par_h]; exact Nat.cast_div_le
+theorem log2_small5_aux : ∀ L, 20 ≤ L → 5000 * L ≤ 2 ^ L := by
+  intro L hL
+  induction L, hL using Nat.le_induction with
+  | base => norm_num
+  | succ L hL ih => rw [pow_succ]; omega
 
-theorem h_ge (n : ℕ) : (n : ℝ) / 2000 - 1 ≤ (par n).h := by
+/-- A sharper form of `log2_small`, used for the main prime's upper bound `P ≤ 2^(ηq n + 1)`. -/
+theorem log2_small5 (n : ℕ) (hn : 2 ^ 20 ≤ n) : 5000 * Nat.log2 n ≤ n := by
+  have hn0 : n ≠ 0 := by omega
+  have h20 : 20 ≤ Nat.log2 n := (Nat.le_log2 hn0).mpr hn
+  exact (log2_small5_aux _ h20).trans (Nat.log2_self_le hn0)
+
+theorem h_le (n : ℕ) : ((par n).h : ℝ) ≤ n / 50 := by rw [par_h]; exact Nat.cast_div_le
+
+theorem h_ge (n : ℕ) : (n : ℝ) / 50 - 1 ≤ (par n).h := by
   rw [par_h]
-  have : n < 2000 * (n / 2000) + 2000 := by omega
-  have h' : (n : ℝ) < 2000 * ((n / 2000 : ℕ) : ℝ) + 2000 := by exact_mod_cast this
+  have : n < 50 * (n / 50) + 50 := by omega
+  have h' : (n : ℝ) < 50 * ((n / 50 : ℕ) : ℝ) + 50 := by exact_mod_cast this
   linarith
 
 theorem m_eq (n : ℕ) : (par n).m = 2 * (par n).h := by rw [par_m, par_h]
 
 theorem Lp_le (n : ℕ) : ((par n).L' : ℝ) ≤ 94 / 100 * (par n).h := by
   rw [par_Lp, par_h]
-  have : 100 * (47 * (2 * (n / 2000)) / 100) ≤ 94 * (n / 2000) := by omega
-  have : (100 : ℝ) * ((47 * (2 * (n / 2000)) / 100 : ℕ) : ℝ) ≤ 94 * ((n / 2000 : ℕ) : ℝ) := by exact_mod_cast this
+  have : 100 * (47 * (2 * (n / 50)) / 100) ≤ 94 * (n / 50) := by omega
+  have : (100 : ℝ) * ((47 * (2 * (n / 50)) / 100 : ℕ) : ℝ) ≤ 94 * ((n / 50 : ℕ) : ℝ) := by exact_mod_cast this
   linarith
 
 theorem Lp_ge (n : ℕ) : 94 / 100 * ((par n).h : ℝ) - 1 ≤ (par n).L' := by
   rw [par_Lp, par_h]
-  have : 94 * (n / 2000) < 100 * (47 * (2 * (n / 2000)) / 100) + 100 := by omega
-  have : (94 : ℝ) * ((n / 2000 : ℕ) : ℝ) < 100 * ((47 * (2 * (n / 2000)) / 100 : ℕ) : ℝ) + 100 := by
+  have : 94 * (n / 50) < 100 * (47 * (2 * (n / 50)) / 100) + 100 := by omega
+  have : (94 : ℝ) * ((n / 50 : ℕ) : ℝ) < 100 * ((47 * (2 * (n / 50)) / 100 : ℕ) : ℝ) + 100 := by
     exact_mod_cast this
   linarith
 
@@ -95,20 +107,20 @@ theorem hk_ok (n : ℕ) (L : ℕ) (hL : L ≤ n) (hn : 2 ^ 20 ≤ n) : 2 * (L + 
   rw [show Nat.log2 n + 3 = Nat.log2 n + 1 + 2 by ring, pow_add]
   omega
 
-theorem L0_ge (n : ℕ) : X (5003 / 10000) n ≤ (2 : ℝ) ^ (par n).L0 := by
+theorem L0_ge (n : ℕ) : X (5125 / 10000) n ≤ (2 : ℝ) ^ (par n).L0 := by
   apply X_le_two_pow
   rw [par_L0]
-  have : 5003 * n < 10000 * (5003 * n / 10000 + 1) := by omega
-  have : (5003 : ℝ) * n < 10000 * ((5003 * n / 10000 + 1 : ℕ) : ℝ) := by exact_mod_cast this
+  have : 5125 * n < 10000 * (5125 * n / 10000 + 1) := by omega
+  have : (5125 : ℝ) * n < 10000 * ((5125 * n / 10000 + 1 : ℕ) : ℝ) := by exact_mod_cast this
   linarith
 
 theorem L0_two (n : ℕ) (hn : 2 ^ 20 ≤ n) : 2 ≤ (par n).L0 := by rw [par_L0]; omega
 
-theorem cap_ge (n : ℕ) : X (4999 / 10000) n ≤ ((par n).cap : ℝ) := by
+theorem cap_ge (n : ℕ) : X (4940 / 10000) n ≤ ((par n).cap : ℝ) := by
   rw [par_cap]; push_cast
   apply X_le_two_pow
-  have : 4999 * n < 10000 * (4999 * n / 10000 + 1) := by omega
-  have : (4999 : ℝ) * n < 10000 * ((4999 * n / 10000 + 1 : ℕ) : ℝ) := by exact_mod_cast this
+  have : 4940 * n < 10000 * (4940 * n / 10000 + 1) := by omega
+  have : (4940 : ℝ) * n < 10000 * ((4940 * n / 10000 + 1 : ℕ) : ℝ) := by exact_mod_cast this
   linarith
 
 /-- The prime-window size of the deficiency bound. -/
@@ -379,14 +391,14 @@ theorem es3_le (n : ℕ) (hn : 2 ^ 20 ≤ n) :
 
 /-! ## The divisibility term and the first term of `esBound` -/
 
-theorem m_le (n : ℕ) : ((par n).m : ℝ) ≤ n / 1000 := by
+theorem m_le (n : ℕ) : ((par n).m : ℝ) ≤ n / 25 := by
   rw [m_eq]; push_cast; have := h_le n; linarith
 
-theorem m_ge (n : ℕ) : (n : ℝ) / 1000 - 2 ≤ (par n).m := by
+theorem m_ge (n : ℕ) : (n : ℝ) / 25 - 2 ≤ (par n).m := by
   rw [m_eq]; push_cast; have := h_ge n; linarith
 
 theorem beta_le (n : ℕ) (hn : 2 ^ 20 ≤ n) (B : ℕ) :
-    (B : ℝ) / ((par n).L0 * ((2 : ℝ) ^ (par n).L0 - 2)) ≤ B * X (-(5003 / 10000)) n := by
+    (B : ℝ) / ((par n).L0 * ((2 : ℝ) ^ (par n).L0 - 2)) ≤ B * X (-(5125 / 10000)) n := by
   have hL := L0_two n hn
   have h4 : (4 : ℝ) ≤ 2 ^ (par n).L0 := by
     have : (2 : ℝ) ^ 2 ≤ 2 ^ (par n).L0 := pow_le_pow_right₀ (by norm_num) hL
@@ -395,46 +407,44 @@ theorem beta_le (n : ℕ) (hn : 2 ^ 20 ≤ n) (B : ℕ) :
   have hden : (2 : ℝ) ^ (par n).L0 ≤ (par n).L0 * ((2 : ℝ) ^ (par n).L0 - 2) := by nlinarith
   have hX := L0_ge n
   have hB : (0 : ℝ) ≤ B := Nat.cast_nonneg _
-  calc (B : ℝ) / ((par n).L0 * ((2 : ℝ) ^ (par n).L0 - 2)) ≤ B / X (5003 / 10000) n :=
+  calc (B : ℝ) / ((par n).L0 * ((2 : ℝ) ^ (par n).L0 - 2)) ≤ B / X (5125 / 10000) n :=
         div_le_div_of_nonneg_left hB (X_pos _ _) (hX.trans hden)
-    _ = B * X (-(5003 / 10000)) n := by rw [X_neg]; ring
+    _ = B * X (-(5125 / 10000)) n := by rw [X_neg]; ring
 
 theorem sum_choose_par (n : ℕ) :
-    ∑ j ∈ range ((par n).m + 1), (n.choose j : ℝ) ≤ 2 * X (1 / 100 + 1 / 512) n := by
+    ∑ j ∈ range ((par n).m + 1), (n.choose j : ℝ) ≤ 2 * X (1 / 5 + 1 / 21) n := by
   set m := (par n).m
   have hmn : m ≤ n := by simp only [m]; rw [par_m]; omega
-  have hS := sum_choose_le n m (1 / 1024) (by norm_num) (by norm_num) hmn
-  set a := n / 512
-  have hp : (1 / 2 : ℝ) ≤ (1 - 1 / 1024) ^ 512 := by
-    have := one_add_mul_le_pow (show (-2 : ℝ) ≤ -(1 / 1024) by norm_num) 512
-    norm_num at this ⊢; linarith
-  have hq1 : (1 - 1 / 1024 : ℝ) ^ (512 * (a + 1)) ≤ (1 - 1 / 1024) ^ (n - m) :=
+  have hS := sum_choose_le n m (1 / 32) (by norm_num) (by norm_num) hmn
+  set a := n / 21
+  have hp : (1 / 2 : ℝ) ≤ (1 - 1 / 32) ^ 21 := by norm_num
+  have hq1 : (1 - 1 / 32 : ℝ) ^ (21 * (a + 1)) ≤ (1 - 1 / 32) ^ (n - m) :=
     pow_le_pow_of_le_one (by norm_num) (by norm_num) (by simp only [a]; omega)
-  have hq2 : (1 / 2 : ℝ) ^ (a + 1) ≤ (1 - 1 / 1024) ^ (512 * (a + 1)) := by
+  have hq2 : (1 / 2 : ℝ) ^ (a + 1) ≤ (1 - 1 / 32) ^ (21 * (a + 1)) := by
     rw [pow_mul]; exact pow_le_pow_left₀ (by norm_num) hp _
-  have hpm : ((1 : ℝ) / 1024) ^ m = 1 / 2 ^ (10 * m) := by
+  have hpm : ((1 : ℝ) / 32) ^ m = 1 / 2 ^ (5 * m) := by
     rw [pow_mul, div_pow, one_pow]; norm_num
-  have hP : 1 / (2 : ℝ) ^ (10 * m) * (1 / 2) ^ (a + 1) ≤ (1 / 1024) ^ m * (1 - 1 / 1024) ^ (n - m) := by
+  have hP : 1 / (2 : ℝ) ^ (5 * m) * (1 / 2) ^ (a + 1) ≤ (1 / 32) ^ m * (1 - 1 / 32) ^ (n - m) := by
     rw [hpm]; exact mul_le_mul_of_nonneg_left (hq2.trans hq1) (by positivity)
-  have hU : (2 : ℝ) ^ (10 * m) * 2 ^ (a + 1) ≤ 2 * X (1 / 100 + 1 / 512) n := by
-    have e1 : (2 : ℝ) ^ (10 * m) * 2 ^ (a + 1) = 2 * ((2 : ℝ) ^ (10 * m) * 2 ^ a) := by rw [pow_succ]; ring
+  have hU : (2 : ℝ) ^ (5 * m) * 2 ^ (a + 1) ≤ 2 * X (1 / 5 + 1 / 21) n := by
+    have e1 : (2 : ℝ) ^ (5 * m) * 2 ^ (a + 1) = 2 * ((2 : ℝ) ^ (5 * m) * 2 ^ a) := by rw [pow_succ]; ring
     rw [e1, ← X_mul]
     apply mul_le_mul_of_nonneg_left _ (by norm_num)
     apply mul_le_mul (two_pow_le_X _) (two_pow_le_X _) (by positivity) (X_pos _ _).le
     · have := m_le n; push_cast; linarith
-    · have : (a : ℝ) ≤ n / 512 := by simp only [a]; exact Nat.cast_div_le
+    · have : (a : ℝ) ≤ n / 21 := by simp only [a]; exact Nat.cast_div_le
       linarith
   have hS0 : 0 ≤ ∑ j ∈ range (m + 1), (n.choose j : ℝ) := by positivity
-  have hPpos : 0 < 1 / (2 : ℝ) ^ (10 * m) * (1 / 2) ^ (a + 1) := by positivity
-  have key : (∑ j ∈ range (m + 1), (n.choose j : ℝ)) * (1 / (2 : ℝ) ^ (10 * m) * (1 / 2) ^ (a + 1)) ≤ 1 :=
+  have hPpos : 0 < 1 / (2 : ℝ) ^ (5 * m) * (1 / 2) ^ (a + 1) := by positivity
+  have key : (∑ j ∈ range (m + 1), (n.choose j : ℝ)) * (1 / (2 : ℝ) ^ (5 * m) * (1 / 2) ^ (a + 1)) ≤ 1 :=
     le_trans (mul_le_mul_of_nonneg_left hP hS0) hS
-  have e : 1 / (2 : ℝ) ^ (10 * m) * (1 / 2) ^ (a + 1) = 1 / ((2 : ℝ) ^ (10 * m) * 2 ^ (a + 1)) := by
+  have e : 1 / (2 : ℝ) ^ (5 * m) * (1 / 2) ^ (a + 1) = 1 / ((2 : ℝ) ^ (5 * m) * 2 ^ (a + 1)) := by
     rw [one_div_pow]; field_simp
   rw [e, mul_one_div, div_le_one (by positivity)] at key
   linarith
 
 /-- The first term's monomial bound. -/
-noncomputable def U5 (n : ℕ) (B : ℕ) : ℝ := (2 * X (1 / 100 + 1 / 512) n) ^ 2 * (B * X (-(5003 / 10000)) n)
+noncomputable def U5 (n : ℕ) (B : ℕ) : ℝ := (2 * X (1 / 5 + 1 / 21) n) ^ 2 * (B * X (-(5125 / 10000)) n)
 
 theorem es1_le (n : ℕ) (hn : 2 ^ 20 ≤ n) (B : ℕ) :
     (∑ j ∈ range ((par n).m + 1), (n.choose j : ℝ)) ^ 2 *
@@ -482,19 +492,19 @@ theorem hX_par (n : ℕ) : (4 : ℝ) ^ (par n).m + 4 * (2 ^ (n - (par n).m) * SN
   have h4 : (0 : ℝ) ≤ 2 ^ m * ((2 : ℝ) ^ ((n - m + 1) / 2) * (77 / 25 : ℝ) ^ h) := by positivity
   rw [e1]; nlinarith
 
-theorem two_pow_nm_le (n : ℕ) : (2 : ℝ) ^ (n - (par n).m) ≤ 4 * X (999 / 1000) n := by
+theorem two_pow_nm_le (n : ℕ) : (2 : ℝ) ^ (n - (par n).m) ≤ 4 * X (24 / 25) n := by
   have hmn : (par n).m ≤ n := by rw [par_m]; omega
   have hm := m_ge n
-  have e : (2 : ℝ) ^ (n - (par n).m) * 1 ≤ 2 ^ 2 * X (999 / 1000) n := by
+  have e : (2 : ℝ) ^ (n - (par n).m) * 1 ≤ 2 ^ 2 * X (24 / 25) n := by
     rw [mul_one]
-    calc (2 : ℝ) ^ (n - (par n).m) ≤ 2 ^ (2 : ℝ) * X (999 / 1000) n := by
+    calc (2 : ℝ) ^ (n - (par n).m) ≤ 2 ^ (2 : ℝ) * X (24 / 25) n := by
           rw [X, ← Real.rpow_add (by norm_num), X_natpow]
           apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
           rw [Nat.cast_sub hmn]; linarith
-      _ = 2 ^ 2 * X (999 / 1000) n := by norm_num
+      _ = 2 ^ 2 * X (24 / 25) n := by norm_num
   linarith
 
-theorem SN_le (n : ℕ) : SN n ≤ X (325 / 100 * (1 / 2000)) n := by
+theorem SN_le (n : ℕ) : SN n ≤ X (325 / 100 * (1 / 50)) n := by
   unfold SN
   have hb : (256 / 27 : ℝ) ^ 100 ≤ (2 : ℝ) ^ 325 := by
     rw [show (100 : ℕ) = 20 * 5 by rfl, show (325 : ℕ) = 65 * 5 by rfl, pow_mul, pow_mul]
@@ -503,7 +513,7 @@ theorem SN_le (n : ℕ) : SN n ≤ X (325 / 100 * (1 / 2000)) n := by
   have := h_le n; linarith
 
 /-- The exponent of `X`. -/
-noncomputable def eX : ℝ := 4995 / 10000 + 163 / 100 * (1 / 2000)
+noncomputable def eX : ℝ := 48 / 100 + 163 / 100 * (1 / 50)
 
 theorem XN_le (n : ℕ) : XN n ≤ 9 * X eX n := by
   unfold XN YN
@@ -513,25 +523,25 @@ theorem XN_le (n : ℕ) : XN n ≤ 9 * X eX n := by
     apply two_pow_le_X; have := m_le n; unfold eX
     have : (0 : ℝ) ≤ n := Nat.cast_nonneg _
     linarith
-  have a2 : (2 : ℝ) ^ ((n - (par n).m + 1) / 2) ≤ 4 * X (4995 / 10000) n := by
-    have hk : (((n - (par n).m + 1) / 2 : ℕ) : ℝ) ≤ 4995 / 10000 * n + 2 := by
+  have a2 : (2 : ℝ) ^ ((n - (par n).m + 1) / 2) ≤ 4 * X (48 / 100) n := by
+    have hk : (((n - (par n).m + 1) / 2 : ℕ) : ℝ) ≤ 48 / 100 * n + 2 := by
       have : 2 * ((n - (par n).m + 1) / 2) ≤ n - (par n).m + 1 := Nat.mul_div_le _ _
       have : (2 : ℝ) * (((n - (par n).m + 1) / 2 : ℕ) : ℝ) ≤ ((n - (par n).m + 1 : ℕ) : ℝ) := by exact_mod_cast this
       rw [Nat.cast_add, Nat.cast_sub hmn] at this; push_cast at this; linarith
-    calc (2 : ℝ) ^ ((n - (par n).m + 1) / 2) ≤ 2 ^ (2 : ℝ) * X (4995 / 10000) n := by
+    calc (2 : ℝ) ^ ((n - (par n).m + 1) / 2) ≤ 2 ^ (2 : ℝ) * X (48 / 100) n := by
           rw [X, ← Real.rpow_add (by norm_num), X_natpow]
           exact Real.rpow_le_rpow_of_exponent_le (by norm_num) (by linarith)
-      _ = 4 * X (4995 / 10000) n := by norm_num
-  have a3 : (77 / 25 : ℝ) ^ (par n).h ≤ X (163 / 100 * (1 / 2000)) n :=
+      _ = 4 * X (48 / 100) n := by norm_num
+  have a3 : (77 / 25 : ℝ) ^ (par n).h ≤ X (163 / 100 * (1 / 50)) n :=
     base_pow_le_X (by norm_num) 163 (by norm_num) (by norm_num) _ n (by have := h_le n; linarith)
   have a4 : (2 : ℝ) ^ ((n - (par n).m + 1) / 2) * (77 / 25 : ℝ) ^ (par n).h ≤ 4 * X eX n := by
-    calc _ ≤ 4 * X (4995 / 10000) n * X (163 / 100 * (1 / 2000)) n := mul_le_mul a2 a3 (by positivity) (by positivity)
+    calc _ ≤ 4 * X (48 / 100) n * X (163 / 100 * (1 / 50)) n := mul_le_mul a2 a3 (by positivity) (by positivity)
       _ = 4 * X eX n := by rw [mul_assoc, X_mul]; rfl
   linarith
 
 theorem D_par_le (n : ℕ) (hn : 2 ^ 20 ≤ n) :
     ((((par n).h : ℝ) + 1) / (2 : ℝ) ^ (((par n).h : ℝ) - xN n) +
-      (BdN n : ℝ) / ((par n).L' * ((2 : ℝ) ^ (par n).L' - 2))) ≤ 10 * n * X (-(47 / 100000)) n := by
+      (BdN n : ℝ) / ((par n).L' * ((2 : ℝ) ^ (par n).L' - 2))) ≤ 10 * n * X (-(47 / 2500)) n := by
   have hL := Lp_two n hn
   have h4 : (4 : ℝ) ≤ 2 ^ (par n).L' := by
     have : (2 : ℝ) ^ 2 ≤ 2 ^ (par n).L' := pow_le_pow_right₀ (by norm_num) hL
@@ -543,36 +553,36 @@ theorem D_par_le (n : ℕ) (hn : 2 ^ 20 ≤ n) :
     exact_mod_cast this
   have hhg := h_ge n
   -- first part
-  have b1 : 1 / (2 : ℝ) ^ (((par n).h : ℝ) - xN n) ≤ 2 * X (-(47 / 100000)) n := by
+  have b1 : 1 / (2 : ℝ) ^ (((par n).h : ℝ) - xN n) ≤ 2 * X (-(47 / 2500)) n := by
     rw [xN_eq, one_div, ← Real.rpow_neg (by norm_num), X]
-    calc (2 : ℝ) ^ (-(((par n).h : ℝ) - 42 / 1000 * (par n).h)) ≤ 2 ^ ((1 : ℝ) + -(47 / 100000) * n) :=
+    calc (2 : ℝ) ^ (-(((par n).h : ℝ) - 42 / 1000 * (par n).h)) ≤ 2 ^ ((1 : ℝ) + -(47 / 2500) * n) :=
           Real.rpow_le_rpow_of_exponent_le (by norm_num) (by linarith)
-      _ = 2 * 2 ^ (-(47 / 100000) * (n : ℝ)) := by rw [Real.rpow_add (by norm_num), Real.rpow_one]
-  have p1 : (((par n).h : ℝ) + 1) / (2 : ℝ) ^ (((par n).h : ℝ) - xN n) ≤ n * (2 * X (-(47 / 100000)) n) := by
+      _ = 2 * 2 ^ (-(47 / 2500) * (n : ℝ)) := by rw [Real.rpow_add (by norm_num), Real.rpow_one]
+  have p1 : (((par n).h : ℝ) + 1) / (2 : ℝ) ^ (((par n).h : ℝ) - xN n) ≤ n * (2 * X (-(47 / 2500)) n) := by
     rw [div_eq_mul_one_div]
     exact mul_le_mul hh1 b1 (by positivity) (by positivity)
   -- second part
   have hLg := Lp_ge n
-  have b2 : 1 / (2 : ℝ) ^ (par n).L' ≤ 4 * X (-(47 / 100000)) n := by
+  have b2 : 1 / (2 : ℝ) ^ (par n).L' ≤ 4 * X (-(47 / 2500)) n := by
     rw [X_natpow, one_div, ← Real.rpow_neg (by norm_num), X]
-    calc (2 : ℝ) ^ (-((par n).L' : ℝ)) ≤ 2 ^ ((2 : ℝ) + -(47 / 100000) * n) :=
+    calc (2 : ℝ) ^ (-((par n).L' : ℝ)) ≤ 2 ^ ((2 : ℝ) + -(47 / 2500) * n) :=
           Real.rpow_le_rpow_of_exponent_le (by norm_num) (by linarith)
-      _ = 4 * 2 ^ (-(47 / 100000) * (n : ℝ)) := by rw [Real.rpow_add (by norm_num)]; norm_num
+      _ = 4 * 2 ^ (-(47 / 2500) * (n : ℝ)) := by rw [Real.rpow_add (by norm_num)]; norm_num
   have hden : (0 : ℝ) < (par n).L' * ((2 : ℝ) ^ (par n).L' - 2) := by nlinarith
-  have p2 : (BdN n : ℝ) / ((par n).L' * ((2 : ℝ) ^ (par n).L' - 2)) ≤ n * (8 * X (-(47 / 100000)) n) := by
+  have p2 : (BdN n : ℝ) / ((par n).L' * ((2 : ℝ) ^ (par n).L' - 2)) ≤ n * (8 * X (-(47 / 2500)) n) := by
     have hle : (2 : ℝ) ^ (par n).L' / 2 ≤ (par n).L' * ((2 : ℝ) ^ (par n).L' - 2) := by nlinarith
     have hB0 : (0 : ℝ) ≤ BdN n := Nat.cast_nonneg _
     calc (BdN n : ℝ) / ((par n).L' * ((2 : ℝ) ^ (par n).L' - 2)) ≤ (BdN n : ℝ) / ((2 : ℝ) ^ (par n).L' / 2) :=
           div_le_div_of_nonneg_left hB0 (by positivity) hle
       _ = BdN n * 2 * (1 / (2 : ℝ) ^ (par n).L') := by field_simp
-      _ ≤ n * 2 * (4 * X (-(47 / 100000)) n) := mul_le_mul (by linarith) b2 (by positivity) (by positivity)
-      _ = n * (8 * X (-(47 / 100000)) n) := by ring
+      _ ≤ n * 2 * (4 * X (-(47 / 2500)) n) := mul_le_mul (by linarith) b2 (by positivity) (by positivity)
+      _ = n * (8 * X (-(47 / 2500)) n) := by ring
   nlinarith
 
 /-- The second term's monomial bound (for an instance bound `B`). -/
 noncomputable def U6 (n : ℕ) (B : ℝ) : ℝ :=
-  320 * (n : ℝ) ^ 4 * (18 * X eX n + 4 * X (999 / 1000) n * X (325 / 100 * (1 / 2000)) n *
-    (B * X (-(5003 / 10000)) n)) * (X (-(47 / 100000)) n * X (-(4999 / 10000)) n)
+  320 * (n : ℝ) ^ 4 * (18 * X eX n + 4 * X (24 / 25) n * X (325 / 100 * (1 / 50)) n *
+    (B * X (-(5125 / 10000)) n)) * (X (-(47 / 2500)) n * X (-(4940 / 10000)) n)
 
 theorem es2_le (n : ℕ) (hn : 2 ^ 20 ≤ n) (B : ℕ) :
     (2 * XN n + 2 ^ (n - (par n).m) * SN n * (B / ((par n).L0 * ((2 : ℝ) ^ (par n).L0 - 2)))) /
@@ -603,15 +613,15 @@ theorem es2_le (n : ℕ) (hn : 2 ^ 20 ≤ n) (B : ℕ) :
     have h1 := XN_nonneg n
     have h2 : (0 : ℝ) ≤ 2 ^ (n - (par n).m) * SN n := by unfold SN; positivity
     exact add_nonneg (by linarith) (mul_nonneg h2 hβ0)
-  have hnum : num ≤ 18 * X eX n + 4 * X (999 / 1000) n * X (325 / 100 * (1 / 2000)) n *
-      (B * X (-(5003 / 10000)) n) := by
+  have hnum : num ≤ 18 * X eX n + 4 * X (24 / 25) n * X (325 / 100 * (1 / 50)) n *
+      (B * X (-(5125 / 10000)) n) := by
     have a1 := XN_le n
     have a2 := two_pow_nm_le n
     have a3 := SN_le n
-    have a4 : 2 ^ (n - (par n).m) * SN n ≤ 4 * X (999 / 1000) n * X (325 / 100 * (1 / 2000)) n := by
+    have a4 : 2 ^ (n - (par n).m) * SN n ≤ 4 * X (24 / 25) n * X (325 / 100 * (1 / 50)) n := by
       unfold SN at *; exact mul_le_mul a2 a3 (by positivity) (by positivity)
-    have a5 : 2 ^ (n - (par n).m) * SN n * β ≤ 4 * X (999 / 1000) n * X (325 / 100 * (1 / 2000)) n *
-        (B * X (-(5003 / 10000)) n) := mul_le_mul a4 hβ hβ0 (by positivity)
+    have a5 : 2 ^ (n - (par n).m) * SN n * β ≤ 4 * X (24 / 25) n * X (325 / 100 * (1 / 50)) n *
+        (B * X (-(5125 / 10000)) n) := mul_le_mul a4 hβ hβ0 (by positivity)
     simp only [num]; linarith
   have e : num / (2 ^ (par n).L' * (par n).cap) / (A / (2 * (((par n).h : ℝ) + 1) * (D * 2 ^ (par n).L' * 2 ^ (par n).k')) / 2)
       = num * (4 * (((par n).h : ℝ) + 1) * D * 2 ^ (par n).k') * (1 / (A * (par n).cap)) := by
@@ -624,20 +634,20 @@ theorem es2_le (n : ℕ) (hn : 2 ^ 20 ≤ n) (B : ℕ) :
     have : (par n).m + 1 ≤ n := by rw [par_m]; omega
     exact_mod_cast this
   have hk := kp_le n hn0
-  have hinv : 1 / (A * (par n).cap) ≤ n * X (-(4999 / 10000)) n := by
+  have hinv : 1 / (A * (par n).cap) ≤ n * X (-(4940 / 10000)) n := by
     have h1 : 1 / (n : ℝ) ≤ A := le_trans (one_div_le_one_div_of_le (by positivity) hm1) hA
-    have h2 : X (4999 / 10000) n / n ≤ A * (par n).cap := by
+    have h2 : X (4940 / 10000) n / n ≤ A * (par n).cap := by
       rw [div_eq_mul_one_div, mul_comm]; exact mul_le_mul h1 hcap (X_pos _ _).le hA0.le
-    calc 1 / (A * (par n).cap) ≤ 1 / (X (4999 / 10000) n / n) :=
+    calc 1 / (A * (par n).cap) ≤ 1 / (X (4940 / 10000) n / n) :=
           one_div_le_one_div_of_le (div_pos (X_pos _ _) (by linarith)) h2
-      _ = n * X (-(4999 / 10000)) n := by rw [X_neg]; field_simp
-  have hF : 4 * (((par n).h : ℝ) + 1) * D * 2 ^ (par n).k' ≤ 4 * n * (10 * n * X (-(47 / 100000)) n) * (8 * n) := by
+      _ = n * X (-(4940 / 10000)) n := by rw [X_neg]; field_simp
+  have hF : 4 * (((par n).h : ℝ) + 1) * D * 2 ^ (par n).k' ≤ 4 * n * (10 * n * X (-(47 / 2500)) n) * (8 * n) := by
     have : (0 : ℝ) ≤ 4 * (((par n).h : ℝ) + 1) := by positivity
     apply mul_le_mul (mul_le_mul (by linarith) hD hD0.le (by positivity)) hk (by positivity) (by positivity)
   have hF0 : 0 ≤ 4 * (((par n).h : ℝ) + 1) * D * 2 ^ (par n).k' := by positivity
   calc num * (4 * (((par n).h : ℝ) + 1) * D * 2 ^ (par n).k') * (1 / (A * (par n).cap))
-      ≤ (18 * X eX n + 4 * X (999 / 1000) n * X (325 / 100 * (1 / 2000)) n * (B * X (-(5003 / 10000)) n)) *
-          (4 * n * (10 * n * X (-(47 / 100000)) n) * (8 * n)) * (n * X (-(4999 / 10000)) n) :=
+      ≤ (18 * X eX n + 4 * X (24 / 25) n * X (325 / 100 * (1 / 50)) n * (B * X (-(5125 / 10000)) n)) *
+          (4 * n * (10 * n * X (-(47 / 2500)) n) * (8 * n)) * (n * X (-(4940 / 10000)) n) :=
         mul_le_mul (mul_le_mul hnum hF hF0 (by positivity)) hinv (by positivity) (by positivity)
     _ = U6 n B := by unfold U6; ring
 
@@ -646,7 +656,7 @@ theorem es2_le (n : ℕ) (hn : 2 ^ 20 ≤ n) (B : ℕ) :
 /-- The instance-size bound on the fast path: `B ≤ 32 n 2^(n/2^16)`. -/
 noncomputable def Bmax (n : ℕ) : ℝ := 32 * n * X (1 / 65536) n
 
-noncomputable def U5r (n : ℕ) (B : ℝ) : ℝ := (2 * X (1 / 100 + 1 / 512) n) ^ 2 * (B * X (-(5003 / 10000)) n)
+noncomputable def U5r (n : ℕ) (B : ℝ) : ℝ := (2 * X (1 / 5 + 1 / 21) n) ^ 2 * (B * X (-(5125 / 10000)) n)
 
 /-- The stage's error bound in monomial form. -/
 noncomputable def UES (n : ℕ) : ℝ := U5r n (Bmax n) + U6 n (Bmax n) + X (-1) n
@@ -672,12 +682,12 @@ theorem bd_id : Bd (fun n => (n : ℝ)) 1 1 0 := by simpa using bd_pow 1
 
 theorem small_UES : Small UES := by
   have bB := ((bd_const (32 : ℝ) (by norm_num)).mul bd_id).mul (bd_X (1 / 65536))
-  have b5 := (((bd_const (2 : ℝ) (by norm_num)).mul (bd_X (1 / 100 + 1 / 512))).mul
-    ((bd_const (2 : ℝ) (by norm_num)).mul (bd_X (1 / 100 + 1 / 512)))).mul (bB.mul (bd_X (-(5003 / 10000))))
+  have b5 := (((bd_const (2 : ℝ) (by norm_num)).mul (bd_X (1 / 5 + 1 / 21))).mul
+    ((bd_const (2 : ℝ) (by norm_num)).mul (bd_X (1 / 5 + 1 / 21)))).mul (bB.mul (bd_X (-(5125 / 10000))))
   have b6 := (((bd_const (320 : ℝ) (by norm_num)).mul (bd_pow 4)).mul
     (((bd_const (18 : ℝ) (by norm_num)).mul (bd_X eX)).add
-      ((((bd_const (4 : ℝ) (by norm_num)).mul (bd_X (999 / 1000))).mul (bd_X (325 / 100 * (1 / 2000)))).mul
-        (bB.mul (bd_X (-(5003 / 10000))))))).mul ((bd_X (-(47 / 100000))).mul (bd_X (-(4999 / 10000))))
+      ((((bd_const (4 : ℝ) (by norm_num)).mul (bd_X (24 / 25))).mul (bd_X (325 / 100 * (1 / 50)))).mul
+        (bB.mul (bd_X (-(5125 / 10000))))))).mul ((bd_X (-(47 / 2500))).mul (bd_X (-(4940 / 10000))))
   have b := ((b5.add b6).add (bd_X (-1)))
   have b' := b.congr (f := UES) (fun n => by unfold UES U5r U6 Bmax; ring)
   refine b'.small ?_

@@ -1,7 +1,7 @@
 import Submission.Fast.Det.Out
 
 /-!
-# `out_err` with any bound `M` on the match counts
+# `out_err` with any bound `M` on the match counts (Fork M)
 
 The per-term rounding error is scaled by the match count `Mc` (in `vS`), not by the draw range `MM`; so the
 output error is `|Pat| (2^n/P) M ((n+1) Dz' + 4/2^F)` for any `M ≥ Mc1` on valid patterns.

@@ -6,7 +6,7 @@ import Submission.Fast.Checksum.Good
 In the sampling branch (`α U < Δ n`, scaled by `2^20`) and on the good event, the per-pattern
 mean squared error is at most `capM π / N · Σ_{k ∈ π} |J(k)|²/P²` (`mse_pattern`). Summed over patterns this is
 `Sbound`, and by domination and the phase moments,
-`E_φ Sbound ≤ 2 |Pat| 2^{ε n + 4 ε q d + q} 2^{-Δ n} (2^{10 Δ s} + 1) (2^{2000/4096})^{q d} 4^s / N`.
+`E_φ Sbound ≤ 2 |Pat| 2^{ε n + 4 ε q d + q} 2^{-Δ n} (2^{9 Δ s} + 1) (2^{2092/4096})^{q d} 4^s / N`.
 -/
 
 open Finset Real SS.Fast.Filter SS.Fast.Score
@@ -66,8 +66,8 @@ theorem Sbound_eq (N : ℕ) (b φ : Co q d s → ZMod P) (ρ : ZMod P) :
 theorem term_le (N : ℕ) (b φ : Co q d s → ZMod P) (ρ k : ZMod P) (hS : Samp s (patOf (xk b φ k))) :
     capM P q d s (patOf (xk b φ k)) / N * (Complex.normSq (Jc b φ ρ k) / (P : ℝ) ^ 2) ≤
       Fintype.card (Pat q d) * (2 : ℝ) ^ ((εq : ℝ) * nn (q := q) (d := d) s) * 2 *
-        (2 : ℝ) ^ (4 * (εq : ℝ) * q * d + q) * (2 : ℝ) ^ (-((11 : ℝ) / 10000 * nn (q := q) (d := d) s)) / (N * P) *
-        ((2 : ℝ) ^ (10 * (11 / 10000 * (s : ℝ))) * Gm f1 b φ k + Gm f2 b φ k) := by
+        (2 : ℝ) ^ (4 * (εq : ℝ) * q * d + q) * (2 : ℝ) ^ (-((19 : ℝ) / 1000 * nn (q := q) (d := d) s)) / (N * P) *
+        ((2 : ℝ) ^ (9 * (19 / 1000 * (s : ℝ))) * Gm f1 b φ k + Gm f2 b φ k) := by
   set x := xk b φ k
   have hP := hP0 (P := P)
   have hd := dom x hS
@@ -89,10 +89,10 @@ theorem term_le (N : ℕ) (b φ : Co q d s → ZMod P) (ρ k : ZMod P) (hS : Sam
   -- rewrite the right side using `hJ1`, `hJ2`
   rw [← hJ1, ← hJ2]
   set A := (2 : ℝ) ^ (-((αq s (patOf x) : ℝ) * Su x))
-  set E := (2 : ℝ) ^ (-((11 : ℝ) / 10000 * nn (q := q) (d := d) s))
+  set E := (2 : ℝ) ^ (-((19 : ℝ) / 1000 * nn (q := q) (d := d) s))
   set Q1 := ∏ p : Fin q × Fin d, f1 (arc 512 (x (.inl p)))
   set Q2 := ∏ p : Fin q × Fin d, f2 (arc 512 (x (.inl p)))
-  set Fs := (2 : ℝ) ^ (10 * (11 / 10000 * (s : ℝ)))
+  set Fs := (2 : ℝ) ^ (9 * (19 / 1000 * (s : ℝ)))
   set K := (Fintype.card (Pat q d) : ℝ) * (2 : ℝ) ^ ((εq : ℝ) * nn (q := q) (d := d) s)
   have hc4 : 0 ≤ (2 : ℝ) ^ c4 := by positivity
   have key : K * (2 * P * (A * (2 : ℝ) ^ c4)) / N * (J / (P : ℝ) ^ 2) =
@@ -109,15 +109,15 @@ open Classical in
 theorem samp_total (hP : 2 ^ 40 ≤ P) (N : ℕ) (b : Co q d s → ZMod P) (ρ : ZMod P) :
     PE (unifP (P := P) (Co q d s)) (fun φ => Sbound N b φ ρ) ≤
       Fintype.card (Pat q d) * (2 : ℝ) ^ ((εq : ℝ) * nn (q := q) (d := d) s) * 2 *
-        (2 : ℝ) ^ (4 * (εq : ℝ) * q * d + q) * (2 : ℝ) ^ (-((11 : ℝ) / 10000 * nn (q := q) (d := d) s)) *
-        ((2 : ℝ) ^ (10 * (11 / 10000 * (s : ℝ))) + 1) *
-        ((2 : ℝ) ^ ((2000 : ℝ) / 4096)) ^ (q * d) * 4 ^ s / N := by
+        (2 : ℝ) ^ (4 * (εq : ℝ) * q * d + q) * (2 : ℝ) ^ (-((19 : ℝ) / 1000 * nn (q := q) (d := d) s)) *
+        ((2 : ℝ) ^ (9 * (19 / 1000 * (s : ℝ))) + 1) *
+        ((2 : ℝ) ^ ((2092 : ℝ) / 4096)) ^ (q * d) * 4 ^ s / N := by
   have hU := unifP_law (P := P) (Co q d s)
   have hPr := hP0 (P := P)
   set C := Fintype.card (Pat q d) * (2 : ℝ) ^ ((εq : ℝ) * nn (q := q) (d := d) s) * 2 *
-        (2 : ℝ) ^ (4 * (εq : ℝ) * q * d + q) * (2 : ℝ) ^ (-((11 : ℝ) / 10000 * nn (q := q) (d := d) s)) / (N * P)
-  set Fs := (2 : ℝ) ^ (10 * (11 / 10000 * (s : ℝ)))
-  set Mq := ((2 : ℝ) ^ ((2000 : ℝ) / 4096)) ^ (q * d) * 4 ^ s
+        (2 : ℝ) ^ (4 * (εq : ℝ) * q * d + q) * (2 : ℝ) ^ (-((19 : ℝ) / 1000 * nn (q := q) (d := d) s)) / (N * P)
+  set Fs := (2 : ℝ) ^ (9 * (19 / 1000 * (s : ℝ)))
+  set Mq := ((2 : ℝ) ^ ((2092 : ℝ) / 4096)) ^ (q * d) * 4 ^ s
   have hC : 0 ≤ C := by positivity
   have pw : ∀ φ, Sbound N b φ ρ ≤ ∑ k : ZMod P, C * (Fs * Gm f1 b φ k + Gm f2 b φ k) := by
     intro φ

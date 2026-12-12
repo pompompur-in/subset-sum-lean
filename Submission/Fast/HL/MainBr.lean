@@ -6,7 +6,7 @@ import Submission.Fast.HL.AlFastSpec
 import Submission.Fast.Numbers.TimeNk
 
 /-!
-# The main branch on the machine
+# The main branch on the machine (Fork L)
 
 `mbS := comp iniC ; mainS 2200 … 2206 (blkC (suCode 2200 2206) suJ tgO (suTg outFA))`.
 `mb_main`: from any machine state that the input reader leaves (`BrPost`, the `hs` shape of `br_main`), for
@@ -118,7 +118,7 @@ theorem mb_hO (hn : 2 ^ 100 ≤ n) (b : ℕ) (E : Env) (hw : 4 * n + 4 * b + 4 �
     (hA : E.A ≤ 2 ^ 12) (W2 : ℕ) (a : Fin n → ℤ) (ha : ∀ i, 0 ≤ a i ∧ a i < 2 ^ b) (tS : ℤ)
     (htS : 0 ≤ tS ∧ tS < 2 ^ b) (hW2a : 2 ^ ((par n).L' + (par n).k') ≤ W2)
     (hW2c : ∀ u : Fin n → Fin ((par n).Nv + 1), ∑ i, |cOf (par n).Nv a u i| ≤ W2)
-    (hW2 : W2 ≤ 2 ^ (5004 * n / 10000 + n / 1000 + b + n / 1000 + 5)) :
+    (hW2 : W2 ≤ 2 ^ (5126 * n / 10000 + n / 25 + b + n / 25 + 5)) :
     ∀ u P (_ : NeZero P), P ∈ primeSet (par n).L0 (par n).k0 → ∀ j ≤ n * (par n).Nv, ∀ r < n,
       OSpec E n (nkKW n W2).m (nkKW n W2).h (nkKW n W2).L' (nkKW n W2).k' outFA zaFnd
         (outBal (nkKW n W2).m (nkKW n W2).h (nkKW n W2).cap (cOf (par n).Nv a u) P (tOf n (par n).Nv tS j)
@@ -139,7 +139,7 @@ theorem mb_hO (hn : 2 ^ 100 ≤ n) (b : ℕ) (E : Env) (hw : 4 * n + 4 * b + 4 �
       _ = _ := by simp
   have hsc' : ∑ i, |cOf (par n).Nv a u i| ≤ ((n * ((n * (par n).Nv + 1) * 2 ^ b) : ℕ) : ℤ) := by
     push_cast at hsc ⊢; exact hsc
-  obtain ⟨w1, w2, w3, w4, w5, w6, w7⟩ := mb_outFA_W hn b hw hPb hC (cOf (par n).Nv a u)
+  obtain ⟨w1, w2, w3, w4, w5, w6, w7⟩ := mb_outFA_W hn b hw hPb (nk_mono hC (by omega)) (cOf (par n).Nv a u)
     (tOf n (par n).Nv tS j) (tOf n (par n).Nv tS j % P + r * P) hsc' (fun i => nk_bred _ hPpos i)
     (nk_T _ hPpos hr) (nk_tOf tS j htS hj) hW2a (hW2c u) hW2
   have hZ := nk_hZ n (le_trans (Nat.pow_le_pow_right (by norm_num) (by norm_num)) hn)
@@ -183,9 +183,7 @@ theorem mb_W2c (t : ℕ) (a : Fin n → ℤ) (aN : ℕ → ℕ) (hinN : ∀ i : 
   nlinarith [mul_nonneg (add_nonneg h3 zero_le_one) (add_nonneg h2 zero_le_two)]
 
 theorem mb_W2le (hn : 2 ^ 100 ≤ n) (b t S : ℕ) (hS : S < n * 2 ^ b) (ht : t < 2 ^ b) :
-    iniW2 n t S ≤ 2 ^ (n / 500 + b + 2) := by
-  have hlog := nk_logn n hn
-  exact nk_mono (mb_iniW2 hn b t S hS ht) (by omega)
+    iniW2 n t S ≤ 2 ^ (n / 25 + b + 2) := mb_iniW2 hn b t S hS ht
 
 /-- `SuNP` at the record that `iniC` leaves. -/
 theorem mb_hNP (hn : 2 ^ 100 ≤ n) (b t S : ℕ) (hS : S < n * 2 ^ b) (ht : t < 2 ^ b) (E : Env)
@@ -193,7 +191,8 @@ theorem mb_hNP (hn : 2 ^ 100 ≤ n) (b t S : ℕ) (hS : S < n * 2 ^ b) (ht : t <
     (hρ : ∀ p, E.ρ p < 2 ^ E.w) (a : Fin n → ℤ) :
     ∀ u P (hP : NeZero P), P ∈ primeSet (par n).L0 (par n).k0 →
       @SuNP E P hP n _ _ _ (mb_e n) (nkKW n (iniW2 n t S)) (cOf (par n).Nv a u) := fun u P _ hPm =>
-  nk_SuNPW n hn b _ (mb_W2le hn b t S hS ht) E hw hA1 hA hPm (mb_e n) (mb_lay n) _ hρ
+  nk_SuNPW n hn b _ (mb_iniW2 hn b t S hS ht) E hw hA1 hA hPm
+    (mb_e n) (mb_lay n) _ hρ
     (mb_vZ hn _ E hw hb5 hPm _ _)
 
 end
@@ -250,7 +249,7 @@ theorem mb_mainE (hn : 2 ^ 100 ≤ n) (E : Env) (ρw : ℕ → BitVec E.w) (hρ 
   have hS' : bB ≤ E.S := hES
   have hW2a : 2 ^ ((par n).L' + (par n).k') ≤ W2 := by
     rw [hW2def]; unfold iniW2 iniLk; rw [par_Lp, par_kp]; exact Nat.le_add_left _ _
-  have hW2b : W2 ≤ 2 ^ (5004 * n / 10000 + n / 1000 + b + n / 1000 + 5) := nk_mono hWb (by omega)
+  have hW2b : W2 ≤ 2 ^ (5126 * n / 10000 + n / 25 + b + n / 25 + 5) := nk_mono hWb (by omega)
   have ha : ∀ i, 0 ≤ a i ∧ a i < 2 ^ b := fun i => by
     rw [hinN]; exact ⟨by positivity, by exact_mod_cast haN i i.isLt⟩
   have htS : (0 : ℤ) ≤ t ∧ (t : ℤ) < 2 ^ b := ⟨by positivity, by exact_mod_cast ht⟩

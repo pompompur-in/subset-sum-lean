@@ -21,10 +21,10 @@ namespace SS.Fast.Checksum
 
 /-! ## Constants -/
 
-def τq : ℚ := 4999 / 10000
-def ηq : ℚ := 501 / 1000
-def Δq : ℚ := 11 / 10000
-def Γq : ℚ := 4988 / 10000
+def τq : ℚ := 4940 / 10000
+def ηq : ℚ := 513 / 1000
+def Δq : ℚ := 190 / 10000
+def Γq : ℚ := 4750 / 10000
 def εq : ℚ := 1 / 2 ^ 20
 
 theorem Δq_eq : Δq = ηq - τq := by norm_num [Δq, ηq, τq]
